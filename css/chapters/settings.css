@@ -1,0 +1,138 @@
+/* Chapter 14. Under the words the list of everything that can be set, in the voice of the shelves in chapter 1: a name in the
+   page's serif, under it the value in italic, a hairline, and an accent rule under the one the phone is showing.
+   It is read down the columns, in the app's own order. Phone: .stage-phone in place.css. */
+#settings { --row: 3.25rem; }
+/* "Show me" and "See the player" stand under each other where they do not fit side by side. */
+#settings .chapter__showcase { min-height: 108px; }
+@media (min-width: 384px) and (max-width: 699.98px) { :lang(en) #settings .chapter__showcase { min-height: 48px; } }
+#settings [data-slot="setup"] { container-type: inline-size; margin-top: var(--gap-text); }
+/* The list's room until it arrives. */
+.js #settings [data-slot="setup"]:empty::before { content: ""; display: block; height: calc(14 * var(--row)); }
+
+/* Columns are alike, except that none is narrower than its longest name: a name never wraps. */
+.setup__list { display: grid; grid-auto-flow: column; grid-template: repeat(14, var(--row)) / minmax(0, 1fr); column-gap: clamp(18px, 3cqi, 32px); margin: 0; padding: 0; list-style: none; }
+.setup__list > li { position: relative; min-width: 0; border-bottom: 1px solid var(--page-outline); }
+.setup__row { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%; padding: 2px 0 0; border: 0; background: none; color: var(--page-ink); font-family: var(--font-book); text-align: start; cursor: pointer; touch-action: manipulation; }
+.setup__row::after { content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--page-accent-text); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--dur-medium) var(--ease-out); }
+.setup__name { font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; white-space: nowrap; transition: transform var(--dur-press) var(--ease-out), color var(--dur-small) var(--ease-out); }
+.setup__value { display: flex; align-items: center; gap: 7px; font: italic 400 var(--text-small) / 1.2 var(--font-book); font-variant-numeric: lining-nums; white-space: nowrap; color: var(--page-muted); }
+/* A filled dot before a value that differs from the app's: a shape, not only a colour. */
+.setup__value > i { display: none; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--page-accent-text); transition: transform var(--dur-small) var(--ease-out), opacity var(--dur-small) var(--ease-out); }
+.setup__value > i[data-on] { display: block; @starting-style { opacity: 0; transform: scale(.6); } }
+.setup__value > i[data-on] + span { color: var(--page-ink); }
+.setup__row[data-now] > .setup__name { color: var(--page-accent-text); }
+.setup__row[data-now]::after { transform: none; }
+.setup__row:active > .setup__name { transform: translateX(3px); }
+.setup__row:focus-visible, .setup__reset:focus-visible { outline-offset: -1px; }
+@media (hover: hover) and (pointer: fine) { .setup__row:hover > .setup__name { color: var(--page-accent-text); } }
+
+/* The last place in the list: what a press does, or the way back once something differs. */
+.setup__foot { display: grid; align-items: center; contain: inline-size; }
+.setup__foot > * { grid-area: 1 / 1; transition: opacity var(--dur-small) var(--ease-out); }
+.setup__hint { font-size: var(--text-small); font-style: italic; line-height: 1.25; color: var(--page-muted); }
+.setup__reset { justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--page-accent-text); font: 600 var(--text-small) / 1.25 var(--font-book); text-align: start; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer; }
+.setup__list:not([data-changed]) .setup__reset, .setup__list[data-changed] .setup__hint { opacity: 0; visibility: hidden; }
+
+/* Both labels share one cell, so the button keeps its width. */
+.setup__toggle { display: inline-grid; justify-items: center; }
+.setup__toggle > span { grid-area: 1 / 1; visibility: hidden; }
+.setup__toggle > [data-on] { visibility: visible; }
+
+/* The browser's text size raised: a name may take two lines, and its row grows. */
+@container (max-width: 17.4rem) {
+  .setup__list { grid-template-rows: repeat(14, minmax(var(--row), auto)); }
+  .setup__name { white-space: normal; }
+}
+
+/* Fourteen cells: 14, 7 and 7, or 5, 5 and 4. From where the longest names stand side by side; the Polish ones are longer. */
+@container (min-width: 27.75rem) {
+  :lang(en) .setup__list { grid-template: repeat(7, var(--row)) / repeat(2, minmax(max-content, 1fr)); }
+  .js:lang(en) #settings [data-slot="setup"]:empty::before { height: calc(7 * var(--row)); }
+}
+@container (min-width: 36.5rem) {
+  :lang(en) .setup__list { grid-template: repeat(5, var(--row)) / repeat(3, minmax(max-content, 1fr)); }
+  .js:lang(en) #settings [data-slot="setup"]:empty::before { height: calc(5 * var(--row)); }
+}
+@container (min-width: 35rem) { /* 574 px on a tablet on its side; the names need 556 */
+  :lang(pl) .setup__list { grid-template: repeat(7, var(--row)) / repeat(2, minmax(max-content, 1fr)); }
+  .js:lang(pl) #settings [data-slot="setup"]:empty::before { height: calc(7 * var(--row)); }
+}
+@container (min-width: 45.25rem) {
+  :lang(pl) .setup__list { grid-template: repeat(5, var(--row)) / repeat(3, minmax(max-content, 1fr)); }
+  .js:lang(pl) #settings [data-slot="setup"]:empty::before { height: calc(5 * var(--row)); }
+}
+
+/* Two columns, the list longer than the phone: the phone stays in the window while the list goes by. */
+@media (min-width: 700px) and (max-width: 1023.98px) and (min-height: 700px) {
+  #settings .chapter__stage { align-self: start; position: sticky; top: 24px; }
+}
+@media (min-width: 1024px) {
+  #settings .chapter__showcase { min-height: 48px; }
+  /* While a demonstration speaks, its sentence has the row. */
+  #settings .showcase { flex-wrap: nowrap; min-height: 48px; }
+  #settings .showcase:has([data-state="running"][data-on]) > .setup__toggle { display: none; }
+  #settings .chapter__inner { grid-template-columns: minmax(0, 1fr) max(var(--phone-least, 300px), (var(--stage-phone) - 32px) * .4746); padding-bottom: 40px; }
+  #settings .chapter__words { grid-column: 1; padding-bottom: 32px; } /* the phone's empty note line: centred on what is seen */
+  #settings .chapter__stage { grid-column: 2; }
+  #settings .chapter__lead { max-width: 36em; } /* at most 80 characters a line */
+  :lang(pl) #settings .chapter__lead { max-width: 37.5em; }
+  #settings .chapter__aside { max-width: 36em; }
+}
+@media (min-width: 1024px) and (min-height: 860px) {
+  #settings { --land: 40px; }
+}
+@media (min-width: 1024px) and (max-height: 859.98px) {
+  #settings { --land: 25px; }
+  #settings .chapter__inner { gap: 40px 36px; padding-bottom: 48px; }
+}
+@media (min-width: 1024px) and (hover: none), (min-width: 1024px) and (pointer: coarse) { #settings { --phone-least: 312px; } }
+@media (prefers-reduced-motion: reduce) {
+  .setup__value > i, .setup__name, .setup__row::after, .setup__foot > * { transition: none; }
+  .setup__row:active > .setup__name { transform: none; }
+}
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  #settings .showcase:not(:has([data-state="running"][data-on])) > .showcase__caption { display: none; }
+}
+/* The narrowest of these windows: the phone leaves the list room for its two columns. */
+@media (min-width: 1024px) and (max-width: 1099.98px) { #settings { --stage-phone: clamp(592px, 100svh - 112px, 664px); } }
+@media (min-width: 1100px) and (max-width: 1199.98px) { #settings { --stage-phone: clamp(592px, 100svh - 112px, 836px); } }
+/* The gaps between the words are the page's; in a low window the rows give the room. */
+@media (min-width: 1024px) and (max-height: 939.98px) { #settings { --row: 3.0625rem; } } /* with the hairline: a button is never under 48 px */
+/* Seven rows: the aside goes below the list, in view and clear of the dock. */
+@media (min-width: 1024px) and (max-width: 1279.98px), (min-width: 1280px) and (max-width: 1365.98px) and (min-height: 800px), (min-width: 1280px) and (max-width: 1365.98px) and (max-height: 759.98px) {
+  #settings .chapter__words { display: flex; flex-direction: column; align-self: start; }
+  #settings .chapter__stage { align-self: start; }
+  #settings .chapter__text { display: contents; }
+  #settings .chapter__lead { margin-top: var(--gap-text); }
+  #settings .chapter__aside { order: 1; }
+}
+/* A tablet on its side: smaller gaps and tighter lines (layout.css) make the room, so that the aside ends above the dock too. */
+@media (min-width: 1024px) and (max-width: 1279.98px) and (min-height: 760px) and (max-height: 839.98px) {
+  #settings { --land: 24.5px; }
+  #settings [data-slot="setup"] { margin-top: 12px; }
+}
+/* No room for it above the dock: it is the chapter's last line, just below the window. */
+@media (min-width: 1024px) and (max-width: 1365.98px) and (max-height: 759.98px) {
+  #settings .chapter__words { min-height: calc(100svh + 44px); padding-bottom: 0; }
+  #settings .chapter__aside { margin-top: auto; }
+}
+/* A low window, seven rows of 48 px in Polish: smaller gaps. Under a title of two lines the last row still goes 16 px under the dock at 720 px high. */
+@media (min-width: 1024px) and (max-width: 1199.98px) and (max-height: 759.98px) {
+  :lang(pl) #settings { --land: 24px; }
+  :lang(pl) #settings .chapter__lead, :lang(pl) #settings .chapter__showcase { margin-top: 12px; }
+  :lang(pl) #settings [data-slot="setup"] { margin-top: 8px; }
+}
+/* Seven rows of 48 px, in Polish under a longer lead: the aside is the last line below the window, or the chapter begins a little higher. */
+@media (min-width: 1024px) and (max-width: 1199.98px) and (min-height: 760px) and (max-height: 859.98px) {
+  :lang(pl) #settings .chapter__words { min-height: calc(100svh + 44px); padding-bottom: 0; }
+  :lang(pl) #settings .chapter__aside { margin-top: auto; }
+}
+@media (min-width: 1024px) and (max-width: 1199.98px) and (min-height: 860px) and (max-height: 939.98px) {
+  :lang(pl) #settings { --land: 24.5px; }
+  :lang(pl) #settings [data-slot="setup"] { margin-top: calc(var(--gap-text) - 8px); }
+}
+/* A tablet's phone is wider and its aside a line longer: there it stands below the window. */
+@media (min-width: 1024px) and (max-width: 1199.98px) and (min-height: 760px) and (max-height: 939.98px) and (pointer: coarse) {
+  #settings .chapter__words { min-height: calc(100svh + 72px); padding-bottom: 0; }
+  #settings .chapter__aside { margin-top: auto; }
+}

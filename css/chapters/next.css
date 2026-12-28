@@ -1,0 +1,89 @@
+/* Chapter 7. The phone right; under the words the same queue as covers standing on a line, the first one large.
+   Every cover is laid out at the large size and only transformed into its place: --i is its number in the queue. */
+#next { --big: 132px; --small: .5; --between: 12px; --row: 18px; --name: 1.25rem; }
+@media (min-width: 376px) { #next { --name: 1.375rem; } }
+#next [data-slot="queue"] {
+  --wide: calc(.72 * var(--big)); --step: calc(var(--wide) * var(--small) + var(--between)); --tall: calc(var(--big) * var(--small));
+  container-type: inline-size; min-height: calc(var(--big) + var(--row) + var(--tall)); margin-top: var(--gap-text);
+}
+.no-js #next [data-slot="queue"] { display: none; }
+
+.queue-line { position: relative; height: calc(var(--big) + var(--row) + var(--tall)); }
+.queue-line > ol { margin: 0; }
+.queue-cover {
+  --s: var(--small); --x: calc((var(--i) - 1) * var(--step)); --y: 0px;
+  position: absolute; bottom: 0; left: 0; width: var(--wide); height: var(--big); padding: 0; border: 0; border-radius: calc(4px / var(--s)); background: none;
+  transform: translate(var(--x), var(--y)) scale(var(--s)); transform-origin: 0 100%; cursor: pointer; touch-action: manipulation;
+}
+.queue-cover[data-first] { --s: 1; --x: 0px; --y: calc(-1 * (var(--row) + var(--tall))); z-index: 1; cursor: default; }
+.queue-cover > .lib-cover { width: 100%; height: 100%; border-radius: inherit; transition: transform var(--dur-press) var(--ease-out); }
+.queue-cover > .lib-cover > .ap-serif { font-size: calc(.09 * var(--big)); line-height: 1.1; } /* on a generated cover: the longest word stays whole */
+.queue-cover:focus-visible { outline-width: calc(3px / var(--s)); outline-offset: calc(3px / var(--s)); }
+.queue-cover:not([data-first]):active > .lib-cover { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) {
+  .queue-cover:not([data-first]):hover > .lib-cover { transform: translateY(-6px); }
+  .queue-cover:not([data-first]):active > .lib-cover { transform: scale(.97); }
+}
+
+.queue-line__first { position: absolute; top: 0; left: calc(var(--wide) + 18px); right: 0; height: var(--big); display: flex; flex-direction: column; justify-content: flex-end; }
+.queue-line[data-empty] > .queue-line__first { left: 0; right: 0; justify-content: flex-start; }
+.queue-line__first > p { flex: none; }
+.queue-line__label { color: var(--page-accent-text); font-style: italic; line-height: 1.3; }
+.queue-line__title { margin-top: 4px; font-size: var(--name); line-height: 1.12; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: -.14em; padding-bottom: .14em; /* a descender on the last line */ }
+.queue-line__title:empty, .queue-line__more:empty { display: none; }
+.queue-line__reason, .queue-line__more { margin-top: 6px; color: var(--page-muted); font-size: var(--text-small); font-variant-numeric: lining-nums; line-height: 1.35; }
+.queue-line__more { margin-top: 0; }
+
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  #next { --big: 116px; --small: .55; --row: 12px; --name: 1.25rem; }
+}
+/* From 1024 px all of them stand on one line, the words of the first between it and the others. */
+@media (min-width: 1024px) {
+  #next { --lift: 8px; --big: 148px; --small: .5; --between: 10px; --row: 0px; }
+  #next .chapter__inner { padding-bottom: var(--lift); }
+  #next .chapter__words { grid-column: 1 / 8; padding-bottom: 32px; } /* the phone's empty note line: centred on what is seen */
+  #next .chapter__stage { grid-column: 8 / -1; }
+  #next .chapter__stage > .stage-phone { margin-inline: auto 0; }
+  #next [data-slot="queue"] { min-height: var(--big); max-width: 760px; } /* wider, the first would lose its line */
+  .queue-line { height: var(--big); }
+  .queue-cover { --x: calc(100cqi - (6 - var(--i)) * var(--step) + var(--between)); }
+  .queue-cover[data-first] { --y: 0px; }
+  .queue-line:not([data-empty]) > .queue-line__first { right: calc(5 * var(--step) + 8px); }
+}
+@media (min-width: 1400px) {
+  #next { --big: 156px; --small: .54; --between: 12px; }
+}
+/* Low windows: the words have all the width the phone leaves, so they need fewer lines. */
+@media (min-width: 1024px) and (max-height: 859.98px) {
+  #next { --lift: 12px; --phone-w: var(--phone-wide); --big: 112px; --small: .58; --between: 6px; --name: 1.125rem; --land: 28px; }
+  #next .chapter__inner { grid-template-columns: minmax(0, 1fr) var(--phone-w); }
+  #next .chapter__words { grid-column: 1; }
+  #next .chapter__stage { grid-column: 2; }
+  #next .chapter__lead { max-width: 36em; } /* wide, but never over 80 characters a line */
+  #next .chapter__aside { max-width: 34em; }
+}
+@media (min-width: 1024px) and (max-height: 759.98px) {
+  #next { --big: 100px; --small: .64; }
+}
+@media (min-width: 1024px) and (max-height: 859.98px) and (hover: hover) and (pointer: fine) {
+  #next { --phone-w: calc((100svh - 144px) * .4746 + 1px); --big: 128px; --small: .54; --between: 8px; }
+}
+@media (min-width: 1200px) and (max-height: 859.98px) and (hover: hover) and (pointer: fine) {
+  #next { --small: .64; --between: 12px; --name: 1.375rem; }
+}
+@media (min-width: 1520px) and (min-height: 860px) and (max-height: 899.98px) { #next { --land: 38px; } } /* the largest title on two lines */
+/* The browser's text size raised: the words of the first book stand above the covers instead of beside them. */
+@container (max-width: 17.4rem) {
+  .queue-line { height: auto; padding-bottom: calc(var(--big) + var(--row) + var(--tall) + 12px); }
+  .queue-line > .queue-line__first { position: static; height: auto; }
+}
+@media (min-width: 1024px) {
+  @container (max-width: 31rem) {
+    .queue-line { height: auto; padding-bottom: calc(var(--big) + 12px); }
+    .queue-line > .queue-line__first { position: static; height: auto; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .queue-cover > .lib-cover { transition: none; }
+  .queue-cover > .lib-cover, .queue-cover:active > .lib-cover, .queue-cover:hover > .lib-cover { transform: none !important; }
+}

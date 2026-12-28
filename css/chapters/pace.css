@@ -1,0 +1,97 @@
+/* Chapter 6. The speed as a very large number, with the app's own slider under it. */
+#pace { --panel-h: calc(min(28vw, 208px) + 276px); --stage-min: calc(var(--panel-h) + 40px + var(--stage-phone)); }
+#pace .chapter__stage { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 40px; }
+
+.pace__panel { container-type: inline-size; width: 100%; max-width: 720px; min-height: var(--panel-h); margin-inline: auto; }
+.pace__number { font-size: min(27cqi, 208px); line-height: 1.16; letter-spacing: 0; font-variant-numeric: lining-nums; white-space: nowrap; }
+/* Fraunces has no tabular figures: every digit has the room of the widest one, the 0 (.7304em), and nothing but the digits moves. */
+.pace__cells { display: flex; justify-content: center; line-height: 1.16; }
+.pace__digit { width: 0.74em; height: 1.16em; overflow: visible clip; text-align: center; }
+.pace__cells > [data-fill] { color: var(--page-muted); } /* zeros that only fill the cells, and the point before them */
+.pace__strip { display: block; transition: transform var(--dur-medium) var(--ease-out); }
+.pace__number[data-still] .pace__strip { transition: none; }
+.pace__strip > span { display: block; }
+.pace__dot { width: 0.3em; }
+/* The unit: a little over half the digits' height, standing on their baseline like a lowercase x. */
+.pace__times { width: 0.5em; }
+.pace__times > span { display: block; font-size: 0.92em; transform: translateY(0.215em); }
+.pace__bars { position: relative; width: 0.44em; height: 1.16em; color: var(--page-accent-text); }
+/* The mark's sizes in em instead of pixels, so it keeps its proportion to the number at every width. */
+.pace__bars .bars {
+  --bars-size: 0.5em !important; --bars-middle: 0.42em !important; --bars-side: 0.254em !important; --bars-width: 0.08em !important; --bars-gap: 0.055em !important;
+  position: absolute; left: 0; bottom: 0.232em;
+}
+
+.pace__left { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 2px; margin-top: 4px; text-align: center; line-height: 1.4; color: var(--page-muted); }
+.pace__left .clock { font-size: clamp(1.75rem, 5.6cqi, 2.5rem); line-height: 1.2; font-weight: 500; color: var(--page-ink); }
+.pace__left :last-child { max-width: 100%; overflow-wrap: anywhere; font-size: var(--text-body); font-style: italic; text-wrap: balance; }
+
+/* The thumb rides on a rail as wide as the slider; without the clip the rail would widen the page. */
+.pace__slider { overflow: clip; margin-top: 24px; -webkit-user-select: none; user-select: none; }
+.pace__ends { margin-top: 8px; /* clear of the slider's focus ring */ display: flex; justify-content: space-between; font: 400 var(--text-small) / 20px var(--font-clock); color: var(--page-muted); }
+.pace__choices { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+.pace__choices .button { min-width: 0; padding-inline: 0; font-variant-numeric: tabular-nums; }
+.pace__choices .button[aria-pressed="true"] { border-color: var(--page-accent-text); /* the fill alone is 1.9:1 on Paper with Amber */ background: var(--page-accent); color: var(--page-on-accent); }
+
+@media (max-width: 459.98px) { /* two rows of three: six circles would touch their numbers */
+  #pace { --panel-h: calc(min(28vw, 208px) + 330px); }
+  .pace__choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :lang(pl) #pace { --panel-h: calc(min(28vw, 208px) + 356px); } /* the line under the time takes two lines */
+}
+
+@media (min-width: 700px) and (max-width: 1023.98px) { /* under the words, in their column */
+  #pace { --panel-h: calc(max(324px, 100vw - 444px) * .3132 + 356px); --stage-min: var(--stage-phone); }
+  .pace__choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #pace .pace__panel { margin-top: var(--gap-aside); }
+  .js #pace:not(.is-ready) .chapter__text { padding-bottom: calc(var(--gap-aside) + var(--panel-h)); }
+}
+
+/* One window: the words and all the controls beside the phone, above the dock. */
+@media (min-width: 1024px) {
+  /* The number has what the window leaves: --taken is everything else in the column, the dock and 16px of air on both sides. */
+  #pace { --stage-min: var(--stage-phone); --panel-h: 0px; --taken: 730px; --lift: 8px; }
+  #pace .chapter__inner { padding-bottom: var(--lift); } /* as in chapter 4: a little above the middle, clear of the dock */
+  #pace .chapter__words { grid-column: 1 / 7; padding-bottom: 32px; } /* the phone's empty note line: centred on what is seen */
+  #pace .chapter__stage { grid-column: 7 / -1; }
+  html #pace .chapter__showcase { min-height: 48px; }
+  #pace .pace__panel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 12px; margin: var(--gap-aside) 0 0; }
+  .pace__number, .pace__left, .pace__choices { grid-column: 1 / -1; }
+  .pace__number { --number: max(72px, min(min(100cqi, 720px) / 3.5, (100svh - var(--taken)) / 0.92)); margin-block: -0.12em; font-size: var(--number); }
+  /* The panel's place until it arrives: the words are centred, so without it they would jump up. */
+  .js #pace:not(.is-ready) .chapter__text { container-type: inline-size; }
+  .js #pace:not(.is-ready) .chapter__text::after { --number: max(72px, min(min(100cqi, 720px) / 3.5, (100svh - var(--taken)) / 0.92)); content: ""; display: block; height: calc(0.92 * var(--number) + 174px); margin-top: var(--gap-aside); }
+  .pace__cells { justify-content: flex-start; }
+  .pace__left { display: flex; align-items: baseline; gap: 10px; min-height: 2.875rem; margin-top: 6px; text-align: start; }
+  .pace__left .clock { flex: none; font-size: 1.75rem; }
+  .pace__left :last-child { flex: 1; min-width: 0; line-height: 1.375rem; text-wrap: pretty; }
+  .pace__slider { grid-area: 3 / 2; margin-top: 12px; }
+  .pace__ends { display: contents; }
+  .pace__ends > * { grid-area: 3 / 1; margin-top: 12px; }
+  .pace__ends > :last-child { grid-column: 3; }
+  .pace__choices { margin-top: 14px; }
+  .pace__choices .button { font-size: min(var(--text-ui), 4cqi); }
+}
+@media (min-width: 1024px) and (max-height: 859.98px) {
+  #pace { --taken: 646px; --lift: 20px; }
+  #pace .chapter__words { grid-column: 1 / 8; }
+  #pace .chapter__stage { grid-column: 8 / -1; }
+  #pace .chapter__lead { max-width: 36.8em; } /* longer lines, fewer of them: at most 80 characters */
+}
+@media (min-width: 1200px) and (max-height: 859.98px) {
+  #pace { --taken: 638px; }
+}
+@media (min-width: 1200px) and (max-width: 1339.98px) and (max-height: 859.98px) { /* the Polish lead in three lines, which the number needs at 720px */
+  #pace { --taken: 629px; }
+  #pace .chapter__words { grid-column: 1 / 9; }
+  #pace .chapter__stage { grid-column: 9 / -1; }
+}
+/* The English title at its largest needs 650px for one line: the head has seven columns, everything under it keeps the width of six.
+   The phone stands in the middle of its own six, past the seventh. */
+@media (min-width: 1440px) and (min-height: 860px) {
+  #pace :is(.chapter__words, .chapter__stage) { grid-row: 1; }
+  #pace .chapter__words { grid-column: 1 / 8; }
+  #pace .chapter__text { max-width: 624px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pace__strip { transition: none; }
+}

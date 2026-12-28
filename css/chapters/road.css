@@ -1,0 +1,17 @@
+/* Chapter 10. A large phone and few words beside it.
+   The stage is empty on purpose: this chapter is about having one thing to look at. */
+#road .chapter__stage { display: grid; justify-items: center; align-content: start; --ap-shadow: 0 2px 6px rgb(74 46 24 / .16), 0 34px 64px -18px rgb(74 46 24 / .42); }
+#road .chapter__lead { text-wrap: balance; }
+[data-theme="dark"] #road .chapter__stage { --ap-shadow: 0 0 transparent; }
+/* A phone with its frame (410 by 864) is scaled to its column. */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) and (max-width: 1023.98px) { #road { --stage-min: min(var(--stage-phone), calc(var(--phone-column) * 864 / 410 + 32px)); } }
+/* A phone on its side: "Show me" comes right under the title, so that it and the phone share the window. */
+@media (min-width: 700px) and (max-height: 519.98px) {
+  #road .chapter__text { display: flex; flex-direction: column; align-items: start; }
+  #road .chapter__showcase { order: -1; margin: 0 0 var(--gap-text); }
+}
+@media (min-width: 1024px) {
+  #road .chapter__stage { grid-column: 1 / 7; grid-row: 1; }
+  #road .chapter__words { grid-column: 7 / -1; }
+}
+@media (min-width: 1024px) and (hover: none), (min-width: 1024px) and (pointer: coarse) { #road .chapter__stage { grid-template-columns: min(100%, var(--phone-wide)); justify-content: center; } }

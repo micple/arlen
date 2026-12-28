@@ -1,0 +1,30 @@
+/* The three bars of the Arlen icon. Sizes come from createBars() in js/site/now-playing.js. */
+.bars { display: inline-block; flex: none; height: var(--bars-size); vertical-align: middle; }
+.bars__group {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--bars-gap);
+  height: 100%;
+  transform-origin: bottom;
+  /* The sleep fade arrives about five times a second; this joins the steps. */
+  transition: transform var(--dur-medium) linear;
+}
+.bars__bar {
+  width: var(--bars-width);
+  height: var(--bars-side);
+  border-radius: calc(var(--bars-width) / 2);
+  background: currentColor;
+  transform-origin: bottom;
+  transition: transform var(--dur-medium) var(--ease-out);
+}
+.bars__bar:nth-child(2) { height: var(--bars-middle); }
+
+/* No loop: a playing book is a taller middle bar between two lower ones. */
+@media (prefers-reduced-motion: reduce) {
+  .bars__group, .bars__bar { transition: none; }
+  .bars[data-playing] .bars__bar { transform: scaleY(0.7); }
+  .bars[data-playing] .bars__bar:nth-child(2) { transform: scaleY(1.19); }
+}
+@media (forced-colors: active) {
+  .bars__bar { background: CanvasText; }
+}

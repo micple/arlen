@@ -1,0 +1,33 @@
+/* Back cover: the app's icon, one statement, the store button, what the phone needs, the colophon. */
+.back {
+  --chapter-top: clamp(80px, 10vw, 144px);
+  padding-block: var(--chapter-top) calc(clamp(40px, 5vw, 72px) + var(--dock-space) + env(safe-area-inset-bottom, 0px));
+  /* Same two reds as the front, but the deep one arrives sooner: the small text below needs it. */
+  background: linear-gradient(155deg, var(--ember) 0, var(--kiln) 620px) var(--kiln);
+  scroll-margin-top: 0;
+}
+
+/* The icon to look for on the phone: the real tile, drawn by its own file. The pale line parts its red from the cover's. */
+.back__icon { width: 96px; height: 96px; margin-bottom: 28px; border-radius: 19.6%; box-shadow: 0 0 0 2px var(--vellum), 0 14px 28px -10px rgb(40 6 0 / .6); }
+.back .back__title { max-width: 11em; font-size: var(--text-statement); line-height: 1.07; }
+.back__get { margin-top: 32px; }
+.back__get [data-store-soon] { font-size: 1.5rem; font-style: italic; }
+.back__get .button { min-height: 56px; padding-inline: 32px; font-size: var(--text-body); }
+.back__note { max-width: 28em; margin-top: 28px; font-size: 1.5rem; line-height: 1.45; } /* 24 px: large text, safe on the lighter red */
+.publisher {
+  margin-top: clamp(40px, 5vw, 72px);
+  padding-block: 32px 24px;
+  border-block: 1px solid rgb(255 242 223 / .4);
+}
+.publisher h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 12px; }
+.back__links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; font: 600 1rem / 1.5 var(--font-player); }
+.back__links a { display: inline-flex; align-items: center; min-height: 44px; }
+.back__links:empty { display: none; }
+.colophon { max-width: 36em; margin-top: 28px; font-size: var(--text-small); }
+
+@media (min-width: 700px) {
+  .back__head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 32px; }
+  .back__icon { margin: 6px 0 0; }
+  .back__head > :not(.back__icon) { grid-column: 2; }
+  .publisher, .colophon { margin-left: 128px; } /* under the statement: the icon and its gap */
+}

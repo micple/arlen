@@ -1,0 +1,66 @@
+/* The filter panel with its lists, and the form of a saved filter. 1 dp = 1 px.
+   Values from K/ui/LibraryFilterPanel.kt, LibraryFacetFilters.kt and LibrarySavedViewsUi.kt. Loaded with them. */
+
+.ap-sheet.ap-draggable.flt-sheet { height: 100%; max-height: 100%; }
+.flt-head { flex: none; display: flex; align-items: center; padding: 0 24px; }
+.flt-head > p { flex: 1; min-width: 0; }
+.flt-body { flex: 1; min-height: 0; padding: 0 24px; overflow: hidden auto; scrollbar-width: none; }
+.flt-body::-webkit-scrollbar, .flt-form-body::-webkit-scrollbar { display: none; }
+.flt-scope { margin: 8px 0 32px; line-height: 20px; color: var(--app-muted); overflow-wrap: anywhere; }
+.flt-title { margin-bottom: 8px; }
+
+.flt-status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.flt-status[data-one] { grid-template-columns: minmax(0, 1fr); }
+.flt-status > button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 11px; border: 1px solid var(--app-outline); border-radius: 24px; background: var(--app-surface); font-size: 13px; line-height: 18px; color: var(--app-ink); }
+.flt-status > button::after { inset: -1px; }
+.flt-status span { white-space: nowrap; }
+.flt-status i { flex: none; width: 16px; height: 16px; visibility: hidden; }
+.flt-status > [aria-checked="true"] { background: var(--app-soft); color: var(--app-accent-text); }
+.flt-status > [aria-checked="true"] i { visibility: visible; }
+.flt-chips { display: flex; flex-wrap: wrap; gap: 0 3px; }
+.flt-chips > [aria-pressed="true"] .ap-icon:first-child, .flt-chips > :not([aria-pressed="true"]) .ap-icon:nth-child(2) { display: none; }
+.flt-facets { margin-top: 32px; }
+
+.flt-entry { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 16px 0; border-top: 1px solid var(--app-divider); }
+.flt-order .flt-entry { border: 0; }
+.flt-entry > span { flex: 1; min-width: 0; }
+.flt-entry > span > span { display: block; line-height: 20px; overflow-wrap: anywhere; }
+.flt-entry > span > span + span { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--app-muted); }
+.flt-entry > .ap-icon { flex: none; color: var(--app-muted); }
+.flt-pick { gap: 8px; line-height: 20px; }
+.flt-pick > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.flt-pick > .ap-box { margin: 3px; }
+.flt-pick > .ap-ring { margin: 2px; }
+.flt-pick > span + span { flex: none; font-variant-numeric: tabular-nums; }
+.flt-links { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.flt-order { margin: 32px 0 0; padding: 8px 16px; border-radius: 16px; background: var(--app-soft); }
+.flt-order > p { padding: 16px 0; line-height: 20px; color: var(--app-muted); }
+.ap-root :is(.flt-entry, .flt-pick):focus-visible { outline-offset: -2px; } /* at the edge of what scrolls */
+.flt-stale:not(:empty) { flex: none; padding: 8px 24px 0; font-size: 13px; line-height: 18px; color: var(--app-error); }
+
+.flt-acts { flex: none; display: flex; align-items: center; gap: 8px; padding: 16px 24px; }
+.flt-acts > .ap-filled { flex: 1; min-width: 0; }
+.flt-acts.is-apart { justify-content: space-between; padding-block: 32px 24px; }
+.flt-acts.is-apart > .ap-filled { flex: none; }
+.flt-find { flex: none; padding: 0 24px; }
+.flt-rule { padding: 8px 0; line-height: 20px; }
+.flt-none { padding: 16px 0; line-height: 20px; }
+
+.flt-form-body { min-height: 0; padding: 0 22px; overflow: hidden auto; scrollbar-width: none; }
+.flt-form-body > .ap-field { margin-top: 10px; }
+.flt-whose { font-size: 13px; line-height: 18px; color: var(--app-muted); overflow-wrap: anywhere; }
+.flt-error:not(:empty) { margin-top: 6px; font-size: 11px; line-height: 16px; color: var(--app-error); overflow-wrap: anywhere; }
+.flt-count, .flt-hint, .flt-conditions { margin-top: 6px; font-size: 11px; line-height: 16px; overflow-wrap: anywhere; }
+.flt-count { font-weight: 500; }
+.flt-conditions { display: grid; gap: 2px; margin-top: 12px; }
+.flt-hint { color: var(--app-muted); }
+.flt-form-acts { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 14px 22px 24px; }
+
+@container ap-layer (max-width: 359.9px) { /* AppTheme.rememberStackedActions */
+  .flt-acts { flex-direction: column; align-items: stretch; }
+  .flt-acts.is-apart { padding-block: 8px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.flt-entry, .flt-pick):hover { background: rgb(from var(--app-ink) r g b / .05); }
+}
+:is(.flt-entry, .flt-pick):is(:active, .is-pressed) { background: rgb(from var(--app-ink) r g b / .1); }

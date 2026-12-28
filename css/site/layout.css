@@ -1,0 +1,194 @@
+/* Page frame, chapter spread and the showcase control.
+   Per-chapter composition lives in css/chapters/<id>.css. */
+
+.wrap {
+  width: min(100% - 2 * var(--margin), var(--page-max));
+  margin-inline: auto;
+}
+
+.cloth {
+  position: relative;
+  isolation: isolate;
+  color: var(--vellum);
+  background: linear-gradient(155deg, var(--ember) 5%, var(--kiln) 72%) var(--kiln);
+}
+/* Book cloth: two sets of short threads, warp and weft. One still image, no motion. It also dithers the gradient. */
+.cloth::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .75' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .02 0 0 0 0 0 1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23a)' opacity='.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .03' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .02 0 0 0 0 0 1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23a)' opacity='.2'/%3E%3C/svg%3E");
+}
+
+/* The mark stands alone on the cover: the headline begins with the name. */
+.cover .brand__mark { width: 44px; height: 44px; }
+
+.chapter {
+  --chapter-top: calc(var(--space-chapter) / 2);
+  --chapter-bottom: calc(var(--space-chapter) / 2);
+  --stage-min: var(--stage-phone);
+  position: relative;
+  padding-block: var(--chapter-top) var(--chapter-bottom);
+  background: var(--page-bg);
+  color: var(--page-ink);
+  /* A link to #folder puts the chapter label 48 px from the top of the window. */
+  scroll-margin-top: calc(48px - var(--chapter-top));
+}
+
+/* Alternating paper colours belong to the book, never to the phones inside it.
+   The corner of the bookmark stays in the space already reserved above the spread. */
+:is(#folder, #pace, #stats) { --page-bg: var(--_light, #FAE6CA) var(--_dark, #312330); }
+:is(#place, #road) { --page-bg: var(--_light, #DFEBF3) var(--_dark, #1B2B43); }
+:is(#yours, #settings) { --page-bg: var(--_light, #EAE4F2) var(--_dark, #28243F); }
+:is(#free, #next, #badges) { --page-bg: var(--_light, #E2EFE4) var(--_dark, #182E32); }
+
+.chapter, .features {
+  box-shadow: inset 0 1px color-mix(in srgb, var(--page-ink) 14%, transparent);
+}
+.chapter::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-block-start: 0;
+  inset-inline-start: max(var(--margin), (100% - var(--page-max)) / 2);
+  width: clamp(16px, 1.65vw, 24px);
+  height: clamp(23px, 2.45vw, 35px);
+  background: var(--page-accent-text);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+}
+@media (forced-colors: active) {
+  .chapter, .features { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .chapter::before { background: CanvasText; }
+}
+
+/* Only for the first frames of a visit: the browser lays out the cover, not fourteen screens of text. main.js lifts it
+   section by section at once, so jumps, find in page and the dock always meet a page with its true heights. */
+.cover-first :is(.chapter, .features, .back) { content-visibility: auto; contain-intrinsic-block-size: auto 1700px; }
+
+.chapter__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 72px) var(--gap);
+}
+
+.chapter__words { min-width: 0; }
+
+.chapter__label {
+  color: var(--page-accent-text);
+  font-size: var(--text-lead);
+  font-style: italic;
+  line-height: 1.3;
+}
+.chapter .chapter__title {
+  margin-top: 0.22em;
+  font-size: var(--text-title);
+  line-height: 1.07; /* at least 2 px of paper between a descender and the letters below it (S4) */
+}
+.chapter__text { margin-top: var(--gap-text); }
+.chapter__lead {
+  max-width: 30em;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+}
+.chapter__aside {
+  max-width: 30em;
+  margin-top: var(--gap-aside);
+  color: var(--page-muted);
+  font-style: italic;
+}
+/* Lines of like length: bound word pairs would otherwise leave a short line in the middle or at the end. */
+:is(.chapter__aside, #yours .chapter__lead, #stats .chapter__lead) { text-wrap: balance; }
+@media (min-width: 1024px) { .chapter__lead { text-wrap: balance; } }
+/* Polish paragraphs that stood a pixel from taking a line less and did so between the arrivals of their two font files: these break alike whichever comes first. */
+@media (max-width: 699.98px) { :lang(pl) #stats .chapter__aside { margin-inline-end: -8px; } }
+@media (max-width: 375.98px) { :lang(pl) :is(#stats .chapter__lead, #road .chapter__aside) { padding-inline-end: 8px; } }
+/* A word longer than its line breaks: only ever with the browser's text size raised. */
+:is(.chapter__words, .chapter__stage, .features, .back) { overflow-wrap: break-word; }
+[data-phone] { overflow-wrap: normal; }
+
+.chapter__stage {
+  position: relative;
+  min-width: 0;
+  min-height: var(--stage-min);
+}
+/* Until a chapter's replica is mounted, a still phone-shaped surface holds its place. */
+.chapter__stage--phone:empty::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 50%;
+  height: min(100%, var(--stage-phone));
+  aspect-ratio: 390 / 844;
+  max-width: 100%;
+  border-radius: 44px;
+  background: var(--page-surface);
+  translate: -50% 0;
+}
+
+/* Showcase control: js/site/showcase.js fills [data-showcase]. Its height is reserved here. */
+.chapter__showcase { min-height: 48px; margin-top: var(--gap-text); }
+.showcase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+/* All labels share one grid cell, so the button keeps the width of the longest. */
+.showcase__button { display: inline-grid; justify-items: center; }
+.showcase__label { grid-area: 1 / 1; visibility: hidden; }
+.showcase__label[data-on] { visibility: visible; }
+.showcase__caption {
+  flex: 1 1 14em;
+  min-height: 1.5em;
+  max-width: 26em;
+  color: var(--page-muted);
+  font-size: var(--text-small);
+  font-variant-numeric: lining-nums;
+  line-height: 1.5;
+}
+
+/* Narrow windows: the caption is in the bar that takes the dock's place (.show-bar in chrome.css). */
+@media (max-width: 1023.98px) {
+  .showcase__caption { display: none; }
+}
+
+/* Words and page controls beside the phone, the shorter of the two centred against the taller (contract R6). */
+@media (min-width: 700px) {
+  .chapter__inner { grid-template-columns: minmax(324px, 1fr) minmax(0, var(--phone-column)); gap: 40px var(--gap); }
+  .chapter__words, .chapter__stage, .chapter__still { align-self: center; }
+}
+/* A phone on its side: the words stand at the top, so that a link to the chapter shows its title above the dock. */
+@media (min-width: 700px) and (max-height: 519.98px) {
+  .chapter .chapter__words, .chapter .chapter__stage { align-self: start; }
+}
+@media (min-width: 1024px) {
+  #pace .chapter__showcase { min-height: 83px; } /* centred: the caption stands under the button */
+  .chapter__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) var(--gap); }
+  .chapter__words, .chapter__stage, .chapter__still { grid-column: 1 / -1; }
+  /* Every phone hangs from the same line, the top of its chapter, also beside words taller than itself. */
+  .chapter .chapter__stage { align-self: start; }
+  /* By link the phone's top comes 46 px from the window's, so that 17 px stay free above the dock: a scaled phone ends on a fraction. */
+  .chapter { scroll-margin-top: calc(var(--land, 46px) - var(--chapter-top)); }
+}
+
+/* Narrow and low: every chapter's words on slightly tighter lines, which the last chapter needs to end above the dock. */
+@media (min-width: 1024px) and (max-width: 1279.98px) and (max-height: 839.98px) { .chapter :is(.chapter__lead, .chapter__aside) { line-height: 1.5; } }
+
+/* The lowest touch windows: the bare phone is at its least height. */
+@media (min-width: 1024px) and (max-height: 703.98px) { .chapter { --land: 42px; } }
+
+/* Without JavaScript: words, and beside them a true screenshot. !important: every chapter has columns of its own for its phone, which is not here. */
+.no-js [data-stage], .no-js [data-showcase], .no-js [data-slot] { display: none !important; } /* over any chapter's own display */
+.still { display: grid; justify-items: center; gap: 16px; }
+.still img { width: min(100%, 340px); height: auto; border: 1px solid var(--page-outline); border-radius: 32px; }
+.cloth .still img { border: 0; }
+@media (min-width: 700px) {
+  .no-js .chapter .chapter__inner { grid-template: auto / minmax(324px, 1fr) minmax(0, 340px) !important; column-gap: clamp(40px, 8vw, 120px) !important; }
+  .no-js .chapter .chapter__words { grid-area: 1 / 1 !important; min-height: 0 !important; padding: 0 !important; }
+  .no-js .chapter .chapter__text { display: block !important; }
+  .no-js .chapter .chapter__aside { margin-top: var(--gap-aside) !important; }
+  .no-js .chapter .chapter__still { grid-area: 1 / 2 !important; }
+}

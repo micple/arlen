@@ -1,0 +1,74 @@
+/* The "Stats" tab: K/ui/StatsScreen.kt, and the dialog that clears the history: K/ui/ClearHistoryDialog.kt.
+   Reference: stats_{dark,light}_390x844.png among the app's goldens. On a phone 390 wide the days are rows. */
+
+.st-scroll { position: relative; height: 100%; padding: 20px 20px 68px; overflow: hidden auto; scrollbar-width: none; overflow-wrap: break-word; }
+.st-scroll::-webkit-scrollbar { display: none; }
+.ap-root .st-scroll:focus-visible { outline-offset: -4px; }
+
+/* The number and the longest one of its kind share a cell. */
+.st-steady { display: grid; }
+.st-steady > * { grid-area: 1 / 1; min-width: 0; }
+.st-steady > [aria-hidden] { visibility: hidden; }
+
+/* Android gives Fraunces the height of its letters where the style says less. */
+.st-total { line-height: 37px; }
+.st-card { border-radius: 12px; background: var(--app-surface); }
+
+/* The badge cards (story/hooks.js, statsCards). They hold their own height while they load. */
+.st-story { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 20px; }
+.st-story:empty:not([style*="height"]) { display: none; }
+
+/* No listening yet. In the first week: a card above the rest. */
+.st-first { margin-top: 16px; }
+.st-empty { padding: 80px 0; text-align: center; }
+.st-empty > svg { margin: 0 auto 14px; color: var(--app-accent-text); }
+.st-empty > :last-child { margin-top: 10px; line-height: 21px; color: var(--app-muted); }
+.st-record { margin-top: 22px; }
+.st-early { margin-bottom: 16px; padding: 18px; }
+.st-early > :first-child { font-weight: 600; }
+.st-early > :last-child { margin-top: 6px; color: var(--app-muted); }
+
+.st-week { padding: 16px; border-radius: 18px; background: linear-gradient(146deg, var(--app-highlight), var(--app-surface)); }
+.st-streak { display: flex; align-items: center; gap: 12px; }
+.st-flame { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--app-accent); color: var(--app-on-accent); }
+.st-now { flex: 1; min-width: 0; }
+.st-now > :first-child { font-size: 13px; line-height: 20px; }
+.st-best { text-align: end; }
+.st-best > :first-child { font-size: 12px; line-height: 20px; }
+.st-best > :last-child { color: var(--app-accent-text); }
+.st-hint { margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--app-muted); }
+.st-days { margin-top: 16px; }
+.st-days > button { position: relative; display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 0 6px; border-radius: 10px; white-space: nowrap; }
+.st-days > [aria-pressed="true"] { background: rgb(from var(--app-accent-text) r g b / .1); }
+.st-days > :is(:active, .is-pressed):not([aria-pressed="true"]) { background: rgb(from var(--app-ink) r g b / .08); }
+.st-days i { height: 10px; border-radius: 5px; overflow: hidden; background: var(--app-soft); }
+.st-days b { --p: 0; display: block; height: 100%; border-radius: 5px; background: var(--app-accent); transform: translateX(calc((var(--p) - 1) * 100%)); }
+[dir="rtl"] .st-days b { transform: translateX(calc((1 - var(--p)) * 100%)); }
+.st-days > button > :last-child { justify-self: end; font-variant-numeric: tabular-nums; }
+.st-day { margin-top: 8px; color: var(--app-accent-text); }
+.st-scale { margin-top: 4px; }
+
+.st-pair { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0 10px; }
+.st-pair > * { flex: 1 1 0; min-width: 0; }
+.st-tile { padding: 16px; }
+.st-value { margin-top: 8px; }
+.st-sub { margin-top: 6px; font-size: 12px; line-height: 20px; color: var(--app-muted); }
+.st-goal { padding-top: 8px; }
+
+.st-summary { margin-top: 18px; line-height: 21px; color: var(--app-muted); }
+.st-pattern { margin-top: 18px; padding: 16px; }
+.st-windows { margin-top: 4px; color: var(--app-muted); }
+.st-hours { display: flex; align-items: flex-end; gap: 1px; height: 48px; margin-top: 10px; }
+.st-hours > i { flex: 1 1 0; border-radius: 2px; background: var(--app-soft); }
+.st-hours > [data-on] { background: var(--app-accent); }
+.st-axis { display: flex; justify-content: space-between; font-size: 9px; line-height: 20px; color: var(--app-muted); }
+
+/* ---------- clearing the history ---------- */
+
+.st-clear > .ap-dialog-free { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; }
+.st-step { color: var(--app-accent-text); }
+.st-journal { white-space: pre-line; }
+.st-type { display: grid; gap: 8px; }
+.st-refused { padding: 0 16px; font-size: 11px; line-height: 16px; color: var(--app-error); }
+.st-refused:empty { display: none; }
+.st-toast { position: absolute; z-index: 5; bottom: 112px; left: 50%; width: max-content; max-width: calc(100% - 48px); padding: 12px 20px; border-radius: 24px; background: var(--app-inverse-surface); color: var(--app-inverse-ink); text-align: center; transform: translateX(-50%); pointer-events: none; }

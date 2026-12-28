@@ -1,0 +1,115 @@
+/* Arlen app colour tokens (docs/spec2/0-foundation.md, section 1).
+   Any element with data-theme="light|dark" re-themes its subtree; any element with
+   data-accent="amber|arlen|sage|plum|rose" re-accents it. They nest freely, in any order.
+   Default without attributes: light, arlen. */
+
+/* Private switches: exactly one of the two is `initial`, so its fallback is used, while the other one is empty:
+   var(--_light, <by day>) var(--_dark, <by night>) works in any rule below a theme. */
+:where(:root), [data-theme="light"] {
+  color-scheme: light;
+  --_light: initial;
+  --_dark: ;
+  --app-bg: #FFF9F0;
+  --app-surface: #FFFDF9;
+  --app-soft: #F3E8DA;
+  --app-container-lowest: #FFFFFF;
+  --app-container: #F9F0E4;
+  --app-container-highest: #EFDFCE;
+  --app-bright: #FFFFFF;
+  --app-dim: #EFDFCE;
+  --app-ink: #2B211B;
+  --app-muted: #706052;
+  --app-highlight: #FFE3D2;
+  --app-outline: rgb(60 45 30 / .565);
+  --app-divider: #E5D9C8;
+  --app-on-accent: #FFF9ED;
+  --app-error: #A33418;
+  --app-on-error: #FFF6F2;
+  --app-error-container: #F7DDD4;
+  --app-on-error-container: #5A1B0B;
+  --app-inverse-surface: #2B211B;
+  --app-inverse-ink: #FFF9F0;
+  --app-card: #FFEACA;         /* paper of "Continue listening" */
+  --app-cover-edge: #E5D9C8;   /* hairline of a drawn jacket */
+  --app-wash: 38%;             /* how strong a cover's tint stands behind it */
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --_light: ;
+  --_dark: initial;
+  --app-bg: #101629;
+  --app-surface: #1A2137;
+  --app-soft: #222D47;
+  --app-container-lowest: #0B1020;
+  --app-container: #1D2640;
+  --app-container-highest: #2B3654;
+  --app-bright: #303B59;
+  --app-dim: #101629;
+  --app-ink: #FFF5E3;
+  --app-muted: #B8C0D8;
+  --app-highlight: #382C3B;
+  --app-outline: rgb(223 230 255 / .525);
+  --app-divider: #2B354E;
+  --app-on-accent: #231420;
+  --app-error: #FFADAD;
+  --app-on-error: #360D18;
+  --app-error-container: #4A2031;
+  --app-on-error-container: #FFCACA;
+  --app-inverse-surface: #FFF5E3;
+  --app-inverse-ink: #101629;
+  --app-card: #222B4A;
+  --app-cover-edge: rgb(223 230 255 / .525);
+  --app-wash: 55%;
+}
+
+/* Fixed colours: identical in both themes. */
+:root {
+  --app-scrim: rgb(6 5 4 / .6);
+  --app-mark: #FFF3CC;         /* the waveform on a drawn jacket */
+  --app-car-bg: #101629;
+  --app-car-ink: #FFF5E3;
+  --app-car-muted: rgb(255 245 227 / .8);
+  --app-car-outline: rgb(255 245 227 / .54);
+  --app-recap: #35271F;        /* yearly recap card */
+  --app-folder-0: #438270;     /* folders of the first run */
+  --app-folder-1: #9177C2;
+  --app-folder-2: #E19A35;
+  --app-shelf-0: #F5A524;
+  --app-shelf-1: #E25D3A;
+  --app-shelf-2: #7A9B7A;
+  --app-shelf-3: #8B7CD9;
+  --app-shelf-4: #D95F8A;
+  --app-shelf-5: #6B8FC9;
+}
+
+/* Fill by day, by night; text by day, by night. Only Arlen's text differs from its fill. */
+:where(:root), [data-accent="arlen"] { --_day: #CF3F1B; --_night: #FF966D; --_day-text: #B63818; --_night-text: #FFAC89; }
+[data-accent="amber"] { --_day: #905404; --_night: #FFBC47; --_day-text: #905404; --_night-text: #FFBC47; }
+[data-accent="sage"]  { --_day: #3A6545; --_night: #9AC5A5; --_day-text: #3A6545; --_night-text: #9AC5A5; }
+[data-accent="plum"]  { --_day: #775396; --_night: #C5A1F2; --_day-text: #775396; --_night-text: #C5A1F2; }
+[data-accent="rose"]  { --_day: #A8395B; --_night: #F39CBA; --_day-text: #A8395B; --_night-text: #F39CBA; }
+
+/* Recomputed at every theme or accent boundary, so nesting always resolves correctly. */
+:root, [data-theme], [data-accent] {
+  --app-accent: var(--_light, var(--_day)) var(--_dark, var(--_night));
+  --app-accent-text: var(--_light, var(--_day-text)) var(--_dark, var(--_night-text));
+  --app-accent-night: var(--_night-text); /* car mode's label, in both themes */
+  --app-inverse-accent: var(--_light, var(--_night-text)) var(--_dark, var(--_day-text));
+  --app-muted-28: rgb(from var(--app-muted) r g b / .28); /* quiet part of sliders and waves */
+  --app-muted-38: rgb(from var(--app-muted) r g b / .38); /* a text button that is off */
+  --app-muted-45: rgb(from var(--app-muted) r g b / .45); /* an icon that is off */
+
+  /* Names from before Preview 14, for screens not rebuilt yet. Do not use them in new styles. */
+  --app-surface-variant: var(--app-soft);
+  --app-container-low: var(--app-surface);
+  --app-container-high: var(--app-soft);
+  --app-on-accent-text: var(--app-on-accent);
+  --app-mini-glyph: var(--app-on-accent);
+  --app-chapters-glyph: var(--app-on-accent);
+  --app-wave-rest: var(--app-muted-28);
+  --app-cover-border: transparent;
+  --app-detail-hero: var(--app-soft);
+  --app-detail-hero-ink: var(--app-ink);
+  --app-welcome-back: var(--app-highlight);
+  --app-welcome-front: var(--app-accent);
+}

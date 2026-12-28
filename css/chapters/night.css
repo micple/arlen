@@ -1,0 +1,138 @@
+/* Chapter 11. Always dark (data-theme="dark" on the section), edge to edge.
+   Three columns: words, phone, the clock with its two buttons. Two columns: the buttons stand under the words.
+   On one column the clock stands above the phone, and the phone is as tall as the window has room for. */
+#night {
+  /* --phone-height is the phone with the kit's note line (32 px). The kit and the reserved room both
+     read it, so they cannot drift apart (kit-api.md, "Phone height"). Here: the window less the clock (--clock-h), a gap, the site's bar and some air,
+     never under 594 px: the player with its line "Sleep 14:59" is that tall on the narrowest phones. */
+  --clock-h: 80px;
+  --phone-height: clamp(626px, 100svh - var(--clock-h) - 68px, 752px);
+  --scene-h: calc(var(--clock-h) + var(--phone-height) - 24px); /* clock, gap of 8, phone without its note line */
+  --stage-min: calc(var(--clock-h) + 8px + var(--phone-height) + 194px); /* 194: the two buttons and their note */
+  position: relative; isolation: isolate;
+}
+#night .night__dark {
+  position: absolute; z-index: 2; inset: 0; pointer-events: none;
+  background: var(--soot); opacity: 0; transition: opacity var(--dur-medium) var(--ease-out);
+}
+/* Night falls slowly and leaves at once. */
+#night .night__dark[data-on] { opacity: .94; transition: opacity calc(var(--dur-story) * 3) var(--ease-in-out); }
+
+#night .chapter__stage { display: grid; align-content: start; gap: 8px; }
+#night .night__scene { position: absolute; inset: 0 0 auto; height: var(--scene-h); visibility: hidden; pointer-events: none; }
+#night .night__phone { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; min-width: 0; }
+/* The player's own line "Sleep 14:59" comes and goes with the timer, and in the app the cover gives way to it.
+   This chapter does little else, so here the line keeps its room and nothing jumps. */
+#night .ap-sleep-note:empty { min-height: 30px; }
+#night .night__line .visually-hidden { position: absolute; }
+#night .night__hand { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; transform-origin: 50% 60%; }
+
+#night .chapter__lead { text-wrap: pretty; } /* more lines than a browser balances */
+
+/* the clock */
+#night .night__meter {
+  position: relative; z-index: 3; /* above the dark: "Morning" is in it */
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; column-gap: 16px;
+  min-height: var(--clock-h);
+}
+#night .night__bars { grid-row: 1 / 3; color: var(--page-accent); }
+#night .night__face { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; height: max(40px, 2.5rem); } /* one line of words: the clock never changes height */
+#night .night__face > * { grid-area: 1 / 1; justify-self: start; }
+#night .night__clock { font-size: 2.25rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+#night .night__say { font-size: 1.0625rem; line-height: 1.25; font-variant-numeric: lining-nums; }
+#night .night__line { color: var(--page-muted); min-height: 2.7em; font-size: var(--text-small); line-height: 1.35; }
+#night .night__morning { min-width: min(9em, 100%); max-width: 100%; }
+#night[data-asleep] .night__line { pointer-events: none; } /* "Morning" is taller than the line it stands on */
+#night :is(.night__morning, .night__shake).is-pressed { transform: scale(0.97); }
+/* Focus moved by the keyboard stops clear of the dock. */
+#night .chapter__stage button { scroll-margin-block: 24px 96px; }
+#night .night__face > *, #night .night__bars, #night .night__line { transition: opacity var(--dur-medium) var(--ease-out); }
+#night .night__meter:not([data-view="running"]) .night__clock,
+#night .night__meter:not([data-view="idle"], [data-view="waiting"]) .night__say,
+#night .night__meter:not([data-view="asleep"]) .night__morning { visibility: hidden; opacity: 0; transition-duration: 0s; }
+/* In the dark only the button is left. */
+#night .night__meter[data-view="asleep"] :is(.night__bars, .night__line) { opacity: 0; transition-duration: calc(var(--dur-story) * 2); }
+
+/* the controls */
+#night .night__buttons { display: grid; gap: 12px; }
+#night .night__buttons .button { padding-inline: 16px; }
+#night .night__fast { display: inline-grid; justify-items: center; }
+#night .night__fast span { grid-area: 1 / 1; }
+#night .night__fast:not([data-fast]) [data-is="slow"], #night .night__fast[data-fast] [data-is="fast"] { visibility: hidden; }
+#night .night__note { min-height: 4.2em; margin-top: 14px; max-width: 26em; color: var(--page-muted); font-size: var(--text-small); line-height: 1.4; }
+
+@media (min-width: 700px) {
+  #night { --clock-h: 111px; --phone-height: clamp(592px, 100svh - 239px, 852px); }
+  #night .chapter__stage { gap: 16px; }
+  #night .night__scene { height: calc(var(--clock-h) + var(--phone-height) - 16px); }
+  #night .night__face { height: auto; min-height: 50px; }
+  #night .night__say { font-size: var(--text-lead); }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  #night { --phone-height: clamp(378px, 100svh - 239px, 896px); }
+}
+/* "Speed up time" is pressed under the phone, so in the dark, and only then, "Morning" comes along into the window. */
+@media (max-width: 1023.98px) {
+  #night[data-asleep] .night__meter { position: sticky; top: 8px; }
+}
+/* Clock and phone in one column, the words and the two buttons in the other. */
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  #night { --stage-min: calc(var(--phone-height) + 127px); }
+  #night .night__controls { margin-top: var(--gap-text); }
+  /* Their room, until night.js moves them here: the words are centred and must not jump. */
+  html:not(.no-js) #night .chapter__words:not(:has(.night__controls)) { padding-bottom: calc(185px + var(--gap-text)); }
+}
+@media (min-width: 1024px) {
+  /* The clock is beside the phone here, so the phone has the whole of its usual room. */
+  #night { --phone-height: var(--stage-phone); --stage-min: var(--phone-height); }
+  #night .night__scene { height: calc(var(--phone-height) - 32px); }
+  #night .chapter__words { grid-column: 1 / 5; grid-row: 1; }
+  /* Room for the caption under the button: the words are centred and must not move when it speaks. */
+  #night .chapter__showcase { min-height: 105px; }
+  #night .chapter__stage { grid-column: 5 / -1; grid-row: 1; grid-template: 1fr auto auto 1fr / repeat(8, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 0; }
+  #night .chapter__still { grid-column: 5 / 9; }
+  #night .night__phone { grid-area: 1 / 1 / 5 / 6; }
+  /* The clock and its two buttons are one group, level with the middle of the phone. */
+  #night .night__meter { grid-area: 2 / 6 / 3 / -1; display: block; padding: 0; min-height: 0; container-type: inline-size; }
+  #night .night__bars { display: block; }
+  #night .night__face { min-height: 5rem; margin-top: 12px; align-items: end; }
+  #night .night__clock { font-size: min(4.5rem, 32cqi); }
+  #night .night__clock[data-long] { font-size: min(4.5rem, 20cqi); }
+  #night .night__line { margin-top: 10px; max-width: 22em; min-height: 4.2em; line-height: 1.4; }
+  #night .night__controls { grid-area: 3 / 6 / 4 / -1; margin-top: 24px; }
+}
+@media (min-width: 1024px) and (hover: none), (min-width: 1024px) and (pointer: coarse) { #night .night__hand { max-width: var(--phone-wide); } }
+@media (min-width: 1200px) {
+  #night .night__phone { grid-column-end: 5; }
+  #night :is(.night__meter, .night__controls) { grid-column-start: 5; }
+  #night .night__line { min-height: 2.8em; }
+}
+@media (min-width: 1440px) {
+  #night .chapter__showcase { min-height: 83px; }
+}
+/* Low windows: a wider column makes the words shorter, so that they, the clock and the phone share one window. */
+@media (min-width: 1024px) and (max-height: 859.98px) {
+  #night .chapter__inner { grid-template-columns: minmax(0, 35.5%) minmax(0, 1fr); }
+  #night .chapter__words { grid-column: 1; }
+  #night :is(.chapter__stage, .chapter__still) { grid-column: 2; }
+  #night .chapter__stage { grid-template-columns: minmax(0, 390px) minmax(212px, 1fr); }
+  #night .night__phone { grid-column: 1; }
+  #night :is(.night__meter, .night__controls) { grid-column: 2; }
+}
+/* A phone on its side: the three buttons come right under the title, so that they and the clock share the window. */
+@media (min-width: 700px) and (max-width: 1023.98px) and (max-height: 519.98px) {
+  #night .chapter__words { display: flex; flex-direction: column; align-items: start; }
+  #night :is(.chapter__main, .chapter__text) { display: contents; }
+  #night .chapter__showcase { order: 1; margin-top: 12px; }
+  #night .night__controls { order: 2; margin-top: 12px; }
+  html:not(.no-js) #night .chapter__words:not(:has(.night__controls)) { padding-bottom: 0; }
+  html:not(.no-js) #night .chapter__words:not(:has(.night__controls)) .chapter__showcase { margin-bottom: 197px; } /* their room, as above */
+  #night .chapter__lead { order: 3; }
+  #night .chapter__aside { order: 4; }
+  #night .skip { order: 5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #night :is(.night__morning, .night__shake).is-pressed { transform: none; }
+}
+/* In a low window the Polish words stand taller than the phone. */
+@media (min-width: 1024px) and (max-height: 759.98px) { :lang(pl) #night { --land: 42px; } }

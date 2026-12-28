@@ -1,0 +1,36 @@
+/* Two sheets about one book. The preview after a long press: BookPresentation.kt. */
+.ap-preview .ap-sheet-body { max-height: 100%; }
+.ap-preview-head { display: flex; align-items: center; padding: 0 20px; }
+.ap-preview-head p { flex: 1; min-width: 0; }
+.ap-preview-head button { flex: none; }
+.ap-preview-scroll { min-height: 0; padding: 12px 20px 24px; overflow: hidden auto; scrollbar-width: none; overflow-wrap: anywhere; }
+.ap-preview-scroll > p:empty { display: none; }
+.ap-preview-cover { width: 60px; height: 88px; }
+.ap-preview-title { margin-top: 14px; font-size: 24px; line-height: 30px; user-select: text; }
+.ap-preview-author { margin-top: 10px; font-size: 16px; line-height: 22px; color: var(--app-muted); user-select: text; }
+.ap-preview-reader { font-size: 16px; line-height: 20px; color: var(--app-muted); }
+.ap-preview-status { margin-top: 8px; font-variant-numeric: tabular-nums; }
+.ap-preview-shelves { color: var(--app-muted); }
+.ap-preview-foot { padding: 8px 20px; }
+.ap-preview-foot button { width: 100%; }
+
+/* The shelves of one book: BookShelvesSheet.kt. */
+.ap-bs-head { flex: none; display: flex; align-items: center; padding: 0 20px; }
+.ap-bs-head > p { flex: 1; min-width: 0; }
+.ap-bs-about { flex: none; padding: 8px 20px 0; }
+.ap-bs-title { font-weight: 600; }
+.ap-bs-about > .ap-hint { padding: 6px 0; }
+.ap-bs-list { min-height: 0; padding: 0 20px; overflow: hidden auto; scrollbar-width: none; }
+.ap-bs-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 5px 0; border-top: 1px solid var(--app-divider); text-align: start; }
+.ap-bs-row > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ap-bs-row > .ap-box { margin: 0 3px; }
+.ap-bs-row:is(:active, .is-pressed) { background: rgb(from var(--app-ink) r g b / .1); }
+.ap-bs-row:focus-visible { outline-offset: -2px; }
+.ap-bs-bar { flex: none; width: 6px; height: 25px; border-radius: 4px; }
+.ap-bs-list > .ap-hint { padding-top: 12px; }
+.ap-bs-list > .ap-hint + .ap-hint { padding-top: 4px; }
+.ap-bs-foot { flex: none; padding: 14px 20px; }
+.ap-bs-form { min-height: 0; padding: 0 20px 14px; overflow: hidden auto; scrollbar-width: none; }
+.ap-bs-form .ap-field { margin-top: 8px; }
+.ap-bs-form > .ap-hint { padding-top: 8px; }
+.ap-bs-pair { display: flex; flex-wrap: wrap; justify-content: space-between; }

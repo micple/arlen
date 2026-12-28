@@ -1,0 +1,86 @@
+/* Chapter 5. Phone left, words right, and under the words the visitor's own bookmarks.
+   The list has a fixed height, a whole number of rows (title 36, rule 1, rows 48 and 49), so a new bookmark
+   never moves the page and a scrolled list never shows half a row. */
+#chapters { --marks-title: 2.25rem; --marks-list: 12.25rem; --marks-h: calc(var(--marks-title) + var(--marks-list)); --marks-gap: var(--gap-aside); --stage-min: calc(var(--stage-phone) + var(--marks-gap) + var(--marks-h)); }
+
+.marks { container-type: inline-size; display: grid; grid-template-rows: minmax(var(--marks-title), auto) var(--marks-list); margin-top: var(--marks-gap); }
+.marks__title {
+  align-self: end; padding-bottom: 8px; overflow-wrap: anywhere; text-wrap: balance;
+  font-size: var(--text-body); font-weight: 400; font-style: italic; line-height: max(28px, 1.4em); color: var(--page-muted);
+}
+.marks__list { position: relative; border-top: 1px solid var(--page-outline); overflow: hidden auto;  scrollbar-width: thin; scrollbar-color: var(--page-outline) transparent; }
+.marks__row > button {
+  position: relative; display: grid; grid-template-columns: 12px 5.2em minmax(0, 1fr); align-items: baseline; column-gap: 14px;
+  width: 100%; min-height: 48px; padding: 11px 0 9px; border: 0; border-top: 1px solid var(--page-outline); border-radius: 0;
+  background: none; color: var(--page-ink); font: 400 var(--text-body) / max(28px, 1.4em) var(--font-book); font-variation-settings: inherit;
+  text-align: start; cursor: pointer; transition: transform var(--dur-press) var(--ease-out);
+}
+.marks__row:first-child > button { border-top: 0; }
+
+.marks__row > button:active { transform: scale(0.97); }
+.marks__row > button:focus-visible { outline-offset: -3px; }
+/* The ribbon hangs from the rule; the part above it is cut off, so a bounce never shows its end. */
+.marks__ribbon { position: absolute; top: -1px; left: 0; width: 12px; height: 40px; overflow: hidden; color: var(--page-accent-text); }
+.marks__row:first-child .marks__ribbon { top: 0; }
+.marks__ribbon svg { position: absolute; top: -30px; max-width: none; }
+.marks__time { grid-column: 2; font-size: 1rem; color: var(--page-muted); }
+.marks__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.marks__name[data-unnamed] { font-style: italic; color: var(--page-muted); }
+.marks__empty { padding-top: 11px; border-top: 1px solid var(--page-outline); font-size: var(--text-body); }
+.marks [hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .marks__row > button:hover .marks__name { text-decoration: underline 1.5px var(--page-accent-text); text-underline-offset: 0.2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marks__row > button { transition: none; }
+  .marks__row > button:active { transform: none; }
+}
+
+@media (min-width: 700px) {
+  #chapters { --stage-min: var(--stage-phone); }
+  #chapters .chapter__inner { grid-template-columns: minmax(0, var(--phone-column)) minmax(324px, 1fr); }
+  #chapters .chapter__words { grid-column: 2; grid-row: 1; }
+  #chapters :is(.chapter__stage, .chapter__still) { grid-column: 1; grid-row: 1; }
+  .js #chapters:not(.is-ready) .chapter__text { padding-bottom: calc(var(--marks-gap) + var(--marks-h)); }
+}
+@media (max-width: 379.98px), (min-width: 700px) and (max-width: 1023.98px) { /* a narrow column: the title takes two lines */
+  #chapters { --marks-title: 4rem; }
+}
+@media (min-width: 1024px) {
+  #chapters .chapter__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #chapters .chapter__words { grid-column: 7 / -1; padding-bottom: 32px; } /* the phone's empty note line: centred on what is seen */
+  #chapters :is(.chapter__stage, .chapter__still) { grid-column: 1 / 7; }
+}
+/* A short window: the list shows two rows, so it ends above the dock. */
+@media (min-width: 700px) and (max-height: 859.98px) {
+  #chapters { --marks-list: 6.25rem; }
+}
+/* Beside a whole phone: three rows, so the words end with it and the chapters keep one distance. */
+@media (min-width: 1024px) and (min-height: 860px) {
+  #chapters { --marks-list: 9.1875rem; }
+}
+/* Lower still: the chapter lands a little higher, so that a full list also clears the dock. */
+@media (min-width: 1024px) and (max-height: 759.98px) {
+  #chapters { --land: 24.5px; --marks-gap: 12px; }
+}
+/* The largest title: a shorter list, or a little higher on the page. */
+@media (min-width: 1440px) and (max-height: 899.98px) {
+  #chapters { --marks-list: 6.25rem; }
+}
+@media (min-width: 1520px) and (min-height: 900px) and (max-height: 939.98px) {
+  #chapters { --land: 38px; }
+}
+/* A narrow page in a low window: long titles take a third line. */
+@media (min-width: 1024px) and (max-width: 1199.98px) and (min-height: 760px) and (max-height: 859.98px) {
+  #chapters { --land: 30px; }
+}
+/* The browser's text size raised, or a very narrow column: the name goes under its time and wraps. */
+@container (max-width: 17.4rem) {
+  .marks__row > button { grid-template-columns: 12px minmax(0, 1fr); }
+  .marks__name { grid-column: 2; white-space: normal; overflow-wrap: anywhere; }
+}
+/* On 390 and 393 px phones the Polish aside sat 1 px from taking a line less, and did so between the arrivals of its two
+   font files: the phone under it jumped 29 px. Now its lines break alike whichever file comes first. */
+@media (max-width: 699.98px) {
+  :lang(pl) #chapters .chapter__aside { padding-inline-end: 6px; }
+}

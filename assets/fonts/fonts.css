@@ -1,0 +1,100 @@
+/* Built by tools/build-fonts.py. Link from the site root: <link rel="stylesheet" href="assets/fonts/fonts.css">
+   Cut to what the page asks for. Fraunces upright: wght 100-900, opsz 9-144 (automatic via font-optical-sizing), WONK 0-1,
+   SOFT is always 0. Fraunces italic: only weight 400 with WONK 0 and SOFT 0, opsz 9-144. Another weight of the italic, or a softer
+   letter, has to be built in first (PAGE in tools/build-fonts.py). The uncut files are in tools/fonts-src/full/.
+   The Polish letters are in files of their own; the -latin-ext files hold the other letters of Latin Extended-A, for the app's
+   other languages. Inter keeps the Polish letters beside the Latin ones: two files would lose the kerning between them.
+   Fraunces and JetBrains Mono have no arrows: put Inter next in the stack. */
+@font-face {
+  font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fraunces-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2009-200A, U+2010-2014, U+2018-201E, U+2020, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fraunces-polish.woff2") format("woff2");
+  unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C;
+}
+@font-face {
+  font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fraunces-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-0103, U+0108-0117, U+011A-0130, U+0132-0140, U+0145-0151, U+0154-0159, U+015C-0178, U+017D-017F;
+}
+@font-face {
+  font-family: "Fraunces"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fraunces-italic-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2009-200A, U+2010-2014, U+2018-201E, U+2020, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Fraunces"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fraunces-italic-polish.woff2") format("woff2");
+  unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C;
+}
+@font-face {
+  font-family: "Fraunces"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fraunces-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-0103, U+0108-0117, U+011A-0130, U+0132-0140, U+0145-0151, U+0154-0159, U+015C-0178, U+017D-017F;
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("inter.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C, U+0103, U+010C-010D, U+0161, U+0173, U+2009-200A, U+2010-2014, U+2018-201E, U+2020, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-0102, U+0108-010B, U+010E-0117, U+011A-0130, U+0132-0140, U+0145-0151, U+0154-0159, U+015C-0160, U+0162-0172, U+0174-0178, U+017D-017F;
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url("jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2009-200A, U+2010-2014, U+2018-201E, U+2020, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url("jetbrains-mono-polish.woff2") format("woff2");
+  unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C;
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url("jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-0103, U+0108-0117, U+011A-0130, U+0132-0140, U+0145-0151, U+0154-0159, U+015C-0178, U+017D-017F;
+}
+
+/* The app's other scripts, fetched only when a phone shows them. Built by tools/reports/foundation/build-font-subsets.py.
+   Fraunces has no Greek or Cyrillic; none of the three has Georgian, Armenian, Chinese, Japanese or Korean. */
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("inter-cyrillic.woff2") format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491, U+2116;
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("inter-greek.woff2") format("woff2");
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("inter-extra.woff2") format("woff2");
+  unicode-range: U+018F, U+0259, U+0218-021B;
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url("jetbrains-mono-cyrillic.woff2") format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491, U+2116;
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url("jetbrains-mono-greek.woff2") format("woff2");
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url("jetbrains-mono-extra.woff2") format("woff2");
+  unicode-range: U+018F, U+0259, U+0218-021B;
+}
+@font-face {
+  font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("fraunces-extra.woff2") format("woff2");
+  unicode-range: U+018F, U+0259, U+0218-021B;
+}

@@ -1,0 +1,49 @@
+/* "Folders & scanning" (K/ui/SourcesScreen.kt). The page, its cards, switches and small print are in settings.css. 1 dp = 1 px. */
+.sf-page { display: flex; flex-direction: column; height: 100%; }
+.sf-page > .se-scroll { flex: 1; min-height: 0; height: auto; }
+
+.sf-sum { margin-top: 14px; }
+.sf-sum > b { display: block; font-weight: 700; }
+.sf-here { margin-top: 3px; font-size: 12px; line-height: 20px; color: var(--app-muted); }
+.sf-buttons { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 11px; }
+.sf-page .ap-text-btn { display: flex; align-items: center; width: fit-content; max-width: 100%; text-align: start; }
+.sf-shelf.ap-with-icon { gap: 8px; }
+.se-card.sf-none { margin-top: 14px; padding: 18px; border-radius: 12px; color: var(--app-muted); }
+
+.se-card.sf-folder { margin-top: 10px; padding: 6px 14px; }
+.sf-fold { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 6px 0; border-radius: 8px; }
+.sf-fold:is(:active, .is-pressed) { background: rgb(from var(--app-ink) r g b / .1); }
+.sf-fold > span { flex: 1; min-width: 0; }
+.sf-fold > span > span { display: block; overflow-wrap: anywhere; }
+.sf-fold .ap-t-title-medium { line-height: 18px; }
+.sf-count { font-size: 13px; line-height: 17px; color: var(--app-accent-text); }
+.sf-path { font-size: 11px; line-height: 15px; color: var(--app-muted); }
+.sf-fold[aria-expanded="true"] .sf-path { display: block; -webkit-line-clamp: none; }
+.sf-fold > .ap-icon { flex: none; color: var(--app-muted); transition: transform 180ms var(--ap-ease-out); }
+[dir="rtl"] .sf-fold > .ap-icon { transform: scaleX(-1); }
+.sf-fold[aria-expanded="true"] > .ap-icon { transform: rotate(90deg); }
+.sf-busy { padding: 6px 0; font-size: 13px; line-height: 18px; }
+.sf-busy > b { display: block; font-weight: 600; font-size: 14px; line-height: 19px; color: var(--app-accent-text); }
+.sf-more { color: var(--app-muted); }
+.sf-more > .sf-result { font-size: 12px; color: var(--app-ink); }
+.sf-more > .se-off { margin-top: 6px; font-size: 12px; }
+.sf-more > .ap-switch-row { min-height: 48px; margin-top: 6px; }
+.sf-more .ap-switch-row > span { top: 0; }
+.sf-more .ap-switch-row span span { display: block; margin-top: 2px; font-size: 12px; line-height: 20px; }
+.sf-more > .sf-away { margin: 4px 0 0 auto; }
+
+.sf-sizes { font-size: 12px; line-height: 20px; color: var(--app-muted); }
+.sf-how { margin-top: 14px; padding: 13px; border: 1px solid var(--app-outline); border-radius: 12px; }
+.sf-how > p:last-child { margin-top: 8px; font-size: 12px; line-height: 18px; color: var(--app-muted); }
+
+/* A folder on its way out: the inverted card (LibraryStatusCards.kt: PendingRemovalCard) */
+.se-card.sf-leaving { display: flex; align-items: center; gap: 12px; margin-top: 14px; border-radius: 12px; background: var(--app-inverse-surface); color: var(--app-inverse-ink); }
+.sf-leaving > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sf-leaving b { display: block; font-weight: 600; }
+.sf-leaving p { font-size: 12px; line-height: 20px; opacity: .75; }
+.ap-root .sf-leaving > .ap-outlined { border-color: rgb(from var(--app-inverse-ink) r g b / .5); color: var(--app-inverse-ink); }
+.ap-root .sf-leaving > .ap-outlined:focus-visible { outline-color: var(--app-inverse-ink); }
+
+@media (hover: hover) and (pointer: fine) { .sf-fold:hover > .ap-icon { color: var(--app-ink); } }
+@media (forced-colors: active) { .sf-leaving > .ap-outlined { border-color: CanvasText !important; } }
+@media (prefers-reduced-motion: reduce) { .sf-fold > .ap-icon { transition: none; } }

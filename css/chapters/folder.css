@@ -1,0 +1,127 @@
+/* Chapter 2. A wide diagram: the title runs across, lead and aside sit in two columns, and below them,
+   the full width, a folder's files on the left and the phone on the right. */
+#folder {
+  --files-h: 466px;
+  --stage-min: calc(var(--files-h) + 40px + var(--stage-phone) + 64px);
+}
+
+.folder { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(var(--files-h), auto) auto auto; }
+.folder > .folder__phone { margin-top: 40px; min-height: var(--stage-phone); }
+.folder__again { justify-self: center; margin-top: 16px; min-height: 48px; }
+.folder__again > .button { visibility: hidden; opacity: 0; transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-small) var(--ease-out), opacity var(--dur-medium) var(--ease-out); }
+.folder__again > .button[data-on] { visibility: visible; opacity: 1; }
+
+/* The listing: the player's voice, no window around it. A thin line shows what belongs to which folder. */
+.files { font: 400 17px/28px var(--font-player); font-variation-settings: normal; overflow-wrap: anywhere; }
+.files i { font-style: normal; color: var(--page-muted); }
+.files ul ul { margin-inline-start: 9.5px; padding-inline-start: 22px; border-inline-start: 1px solid var(--page-outline); }
+.files li { padding-top: 8px; }
+.files li li li { padding-top: 6px; }
+.files__folder { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; }
+.files__folder > svg { flex: none; color: var(--page-accent-text); }
+.files__folder.is-root { font-size: 22px; }
+.files__line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px; }
+.files__line > .files__folder { align-self: center; }
+.files__is { color: var(--page-accent-text); font: italic 400 var(--text-body)/28px var(--font-book); font-variation-settings: "SOFT" 0, "WONK" 0; opacity: 0; transition: opacity var(--dur-medium) var(--ease-out); }
+.files__is { white-space: nowrap; }
+@media (max-width: 639.98px) { .files__many { display: none; } } /* no room beside the folder's name */
+.files__parts { margin-top: 6px; font-size: 14px; line-height: 24px; color: var(--page-ink); }
+.files__parts > span { display: table; white-space: nowrap; }
+.files__parts > :nth-child(n + 4) { display: none; }
+.files__more { font-size: 14px; line-height: 24px; color: var(--page-muted); }
+.files__parts, .files__name { transition: opacity var(--dur-medium) var(--ease-out); }
+/* While copies of the names travel, the names themselves step back. They never leave. */
+.files[data-state="gathering"] :is(.files__parts, .files__name) { opacity: .4; }
+.files[data-state="found"] .files__is { opacity: 1; }
+.files[data-state] [data-left] .files__is { opacity: 0; }
+.files[data-state] [data-left] :is(.files__parts, .files__name), .files[data-state] [data-left].files__line .files__name { opacity: 1; }
+
+.folder__flight { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.folder__flight > .folder__rest { position: absolute; inset: 0; }
+.folder__flight > :not(.folder__rest), .folder__rest > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.folder__copy { white-space: nowrap; font: 400 17px/28px var(--font-player); font-variation-settings: normal; color: var(--page-ink); }
+.folder__copy.is-part { font-size: 14px; line-height: 24px; }
+.folder__copy i { font-style: normal; color: var(--page-muted); }
+
+/* The smallest windows: names and the button keep to the lines that the reserved height counts on. */
+@media (max-width: 359.98px) {
+  .files, .folder__copy { font-size: 14px; }
+  .folder__more { display: none; }
+  .files ul ul { padding-inline-start: 14px; }
+  .files__line { column-gap: 10px; }
+  .files__is { font-size: .9375rem; }
+}
+@media (min-width: 360px) and (max-width: 371.98px) { #folder { --files-h: 474px; } } /* here one more name takes a second line */
+
+@media (min-width: 640px) {
+  #folder { --files-h: 650px; }
+  .files__parts { columns: 3 213px; column-gap: 12px; } /* three beside each other, or as many whole names as there is room for */
+  .files__parts > :nth-child(n) { display: table; }
+  .files__more { display: none; }
+}
+
+/* Two columns. The words and the listing share the left one, the phone has the right one to itself:
+   the stage lies over the whole chapter and borrows its tracks. */
+@media (min-width: 700px) {
+  .files { position: relative; }
+  .files .is-root { min-height: 48px; }
+  .folder > .folder__phone { margin: 0 0 0 auto; }
+  .folder__again { z-index: 1; margin: 0; align-self: start; justify-self: end; } /* at the end of the listing's first line */
+  #folder .chapter__stage:empty::before { inset-inline: auto 0; translate: none; }
+}
+@media (min-width: 700px) and (max-width: 1023.98px) {
+  #folder { --files-h: 387px; --stage-min: var(--stage-phone); }
+  #folder .chapter__inner { grid-template-rows: 1fr auto minmax(var(--files-h), auto) 1fr; row-gap: 0; }
+  #folder .chapter__words { position: relative; z-index: 1; grid-area: 2 / 1; }
+  #folder .chapter__stage { grid-area: 1 / 1 / -1 / -1; align-self: stretch; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; pointer-events: none; }
+  #folder .chapter__stage:empty { display: block; } /* a subgrid without children asks the rows for nothing: the phone's height would not be kept */
+  .folder > :not(.folder__flight) { pointer-events: auto; }
+  .folder > .folder__phone { grid-area: 1 / 2 / -1 / 3; align-self: center; }
+  .files, .folder__again { grid-area: 3 / 1; margin-top: 16px; }
+  .files { font-size: 15px; line-height: 21px; }
+  .files li, .files li li li { padding-top: 0; }
+  .files ul ul { margin-inline-start: 9px; padding-inline-start: 12px; }
+  .files__folder { gap: 8px; }
+  .files__folder.is-root { font-size: 19px; }
+  .files__line { column-gap: 8px; }
+  .files .is-root { min-height: 44px; }
+  .files__is { font-size: 0.9375rem; line-height: 21px; }
+  .files__many, .folder__more { display: none; }
+  .folder__again > .button { padding-inline: 14px; min-height: 44px; }
+  /* A narrow file window: the ends of the names, as many beside each other as there is room for. */
+  .files__parts { columns: auto 48px; column-gap: 6px; margin-top: 0; }
+  .files__parts, .folder__copy.is-part { font-size: 12px; line-height: 16px; }
+  .folder .files__stem { display: none; }
+  .files__parts > span::before, .folder__copy.is-part::before { content: "…"; }
+}
+/* A wide diagram: the words across the top, below them the folder and the phone. */
+@media (min-width: 1024px) {
+  #folder { --stage-min: var(--stage-phone); }
+  /* The one place where the aside stands beside the lead instead of under it. */
+  #folder .chapter__text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: first baseline; column-gap: var(--gap); }
+  #folder .chapter__lead { grid-column: 1 / 8; }
+  #folder .chapter__aside { grid-column: 9 / -1; margin-top: 0; }
+  #folder .chapter__showcase { grid-column: 1 / 8; }
+  .folder { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto 1fr; column-gap: var(--gap); }
+  .files, .folder__again { grid-area: 2 / 1 / 3 / 8; }
+  .folder > .folder__phone { grid-area: 1 / 8 / -1 / -1; }
+}
+@media (min-width: 1024px) and (min-height: 1000px) {
+  .files__parts, .folder__copy.is-part { line-height: 28px; }
+}
+/* Low windows: the same listing on tighter lines, so that it clears the dock. */
+@media (min-width: 1024px) and (max-height: 859.98px) {
+  .files { font-size: 16px; line-height: 24px; }
+  .files li, .files li li li { padding-top: 3px; }
+  .files__parts { margin-top: 2px; }
+  .files__is { line-height: 24px; }
+  .files__parts, .folder__copy.is-part { font-size: 13px; line-height: 20px; }
+}
+@media (min-width: 1280px) and (max-height: 859.98px) {
+  .files__parts { columns: 3; }
+  .files__parts, .folder__copy.is-part { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder__again > .button { transition-property: opacity, background-color; }
+}

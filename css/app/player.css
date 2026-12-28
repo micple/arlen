@@ -1,0 +1,237 @@
+/* The player and its sheets: chapters, speed, sleep, bookmarks, share. Split from app.css, which holds the shared parts (buttons,
+   pills, switches, fields, sliders, sheets, dialogs). Colours are the names of css/app/tokens.css. */
+
+/* ---------- player ---------- */
+
+/* Sizes: PlayerLayout.kt. The cover takes the height that is left, between 64 px and 89% of the width; what is still left stands above the
+   panel. So a long title, a timer or the end of the book make the cover smaller, never the controls. */
+.ap-player {
+  --side: 14px; /* the panel's margin */
+  --inner: 11px; /* its padding, without the border */
+  --gaps: 10px; /* between its rows */
+  --under: 16px; /* under the title */
+  display: grid; height: 100%; max-width: 520px; margin: 0 auto; padding-bottom: 8px; align-content: start; overflow: hidden auto; scrollbar-width: none;
+  grid-template: "head" auto "scene" minmax(64px, 89cqw) "slot" minmax(64px, auto) "credits" auto "." minmax(var(--under), 1fr) "deck" auto "note" auto / minmax(0, 1fr);
+}
+/* The way back after a long jump stands under the title, not above it. */
+.ap-player[data-return] { grid-template: "head" auto "scene" minmax(64px, 89cqw) "credits" auto "slot" minmax(64px, auto) "." minmax(var(--under), 1fr) "deck" auto "note" auto / minmax(0, 1fr); }
+
+.ap-player-head { grid-area: head; display: flex; align-items: center; height: 48px; padding: 0 8px; }
+.ap-library-btn { display: flex; align-items: center; min-width: 48px; min-height: 48px; border-radius: 24px; font-weight: 600; line-height: 18px; white-space: nowrap; }
+.ap-medal { min-width: 0; margin: 0 14px; }
+.ap-player-head > [data-act="car"] { margin-inline-start: auto; }
+.ap-view[inert] .ap-medal { visibility: hidden; } /* under a sheet, a menu or a dialog */
+
+.ap-scene { grid-area: scene; position: relative; display: grid; place-items: center; container-type: size; }
+.ap-scene > .ap-cover { width: min(77cqw, (100cqh - 16px) * .7109); aspect-ratio: 300 / 422; }
+.ap-scene > .ap-cover[data-cover="picture"] { width: 77cqw; height: calc(100cqh - 16px); aspect-ratio: auto; } /* a picture brings its own shape */
+
+.ap-slot { grid-area: slot; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; padding: 0 12px; }
+.ap-slot > .ap-message { flex: 0 1 auto; min-width: 0; padding: 4px 0; overflow-wrap: anywhere; }
+.ap-slot > .ap-message:empty { display: none; }
+.ap-slot > [data-tip-place] { flex: 1 0 100%; min-width: 0; padding: 6px 0; }
+.ap-slot > [data-tip-place]:empty { display: none; }
+.ap-slot > [data-act="seek-return"] { font-variant-numeric: tabular-nums; }
+
+.ap-credits { grid-area: credits; min-width: 0; padding: 0 12px; text-align: center; }
+.ap-title-btn { display: grid; place-items: center; width: 100%; min-height: 48px; border-radius: 12px; text-align: center; }
+.ap-title-btn > .ap-serif { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 100%; padding: 0 8px; margin: 0 -8px; font-size: 28px; line-height: 32px; overflow-wrap: anywhere; }
+.ap-title-btn:is(:active, .is-pressed) { background: rgb(from var(--app-ink) r g b / .06); }
+.ap-title-btn:focus-visible { outline-offset: -2px; }
+.ap-byline { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; line-height: 18px; color: var(--app-muted); }
+.ap-ended { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; } /* "End of book" and "Listen again" on one line, for the cover's sake */
+.ap-ended-word { font-size: 13px; line-height: 17px; color: var(--app-accent-text); }
+.ap-ended-next { flex: 1 0 100%; min-width: 0; display: grid; justify-items: center; gap: 6px; padding: 4px 0; font-size: 13px; line-height: 17px; color: var(--app-muted); }
+.ap-ended-next > .ap-btn { max-width: 100%; font-size: 14px; }
+.ap-ended-next > .ap-filled { gap: 8px; }
+
+.ap-deck {
+  grid-area: deck; display: flex; flex-direction: column; gap: var(--gaps); margin: 0 var(--side); padding: var(--inner);
+  border: 1px solid var(--app-divider); border-radius: 24px; background: var(--app-surface);
+}
+.ap-chapter-row { display: flex; align-items: center; min-height: 48px; }
+.ap-chapter-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px; min-height: 48px; padding-inline-end: 6px; border-radius: 12px; }
+.ap-chapter-open > .ap-icon { flex: none; color: var(--app-accent-text); }
+.ap-chapter-words { min-width: 0; font-weight: 600; line-height: 18px; }
+.ap-chapter-count { display: block; font: 500 12px/16px var(--ap-mono); color: var(--app-muted); white-space: nowrap; }
+.ap-chapter-row > .ap-switcher { flex: none; width: 49%; max-width: 220px; }
+.ap-chapter-row > .ap-switcher > button { padding: 0 2px; font-weight: 500; }
+.ap-chapter-row > .ap-switcher > [aria-pressed="true"] { font-weight: 600; }
+
+.ap-wave { height: 62px; border-radius: 8px; }
+.ap-wave svg { position: absolute; left: 5px; top: 9px; width: calc(100% - 10px); height: calc(100% - 18px); overflow: visible; }
+.ap-wave path { fill: none; stroke-linecap: round; stroke: var(--app-muted-28); }
+.ap-wave .ap-wave-on { stroke: var(--app-accent-text); }
+.ap-wave .ap-wave-dots { stroke-width: 2.6px; stroke: var(--app-muted-45); }
+.ap-wave .ap-thumb { background: var(--app-accent); }
+
+/* A label and its clock; when they do not fit on one line, the clock goes under it, to the end of the line. */
+.ap-chapter-times, .ap-book-times > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.ap-clocks { display: flex; gap: 6px; font-family: var(--ap-mono); white-space: nowrap; }
+.ap-chapter-times { padding: 0 4px; font-size: 12px; line-height: 16px; color: var(--app-muted); }
+.ap-chapter-left { margin-inline-start: auto; text-align: end; font-variant-numeric: tabular-nums; color: var(--app-accent-text); }
+.ap-book-times { padding: 8px 4px; font-size: 13px; line-height: 17px; font-variant-numeric: tabular-nums; color: var(--app-muted); }
+.ap-book-times .ap-clocks { margin-inline-start: auto; }
+.ap-book-times b { font-weight: 400; text-align: end; color: var(--app-ink); }
+.ap-book-times p { margin-top: 2px; text-align: end; }
+
+.ap-transport { display: flex; align-items: center; justify-content: space-evenly; direction: ltr; }
+.ap-skip { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; }
+.ap-rail { display: grid; grid-template-columns: .9fr .88fr 1.04fr 1.18fr; padding-top: 4px; border-top: 1px solid var(--app-divider); font: 500 12px/15px var(--ap-mono); }
+.ap-rail > button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 48px; border-radius: 12px; text-align: center; }
+.ap-rail-top { display: grid; place-items: center; height: 24px; }
+.ap-rail > [data-act="speed"] > .ap-rail-top { font: 600 15px/20px var(--ap-mono); color: var(--app-accent-text); }
+.ap-rail > .is-accent { color: var(--app-accent-text); }
+.ap-sleep-note { grid-area: note; padding: 0 var(--side); color: var(--app-accent-text); font-variant-numeric: tabular-nums; }
+.ap-sleep-note:not(:empty) { padding-top: 10px; }
+
+@container ap-safe (max-width: 379.9px) {
+  .ap-player-head:has(> .ap-medal:not([hidden], :empty)) > .ap-library-btn { justify-content: center; }
+  .ap-player-head:has(> .ap-medal:not([hidden], :empty)) > .ap-library-btn > span { display: none; }
+}
+@container ap-safe (max-width: 359.9px) { .ap-player { --side: 6px; } }
+@container ap-safe (max-width: 323.9px) {
+  .ap-skip { width: 48px; height: 48px; }
+  .ap-transport .ap-play { width: 64px; height: 64px; }
+}
+/* The app's compact layout for short windows */
+@container ap-safe (max-height: 649.9px) {
+  .ap-player { --inner: 5px; --gaps: 4px; --under: 6px; }
+  .ap-title-btn > .ap-serif { font-size: 18px; line-height: 22px; -webkit-line-clamp: 1; }
+  .ap-byline { -webkit-line-clamp: 1; }
+  .ap-wave { height: 48px; }
+  .ap-transport .ap-play { width: 64px; height: 64px; }
+}
+/* Shorter still: a small cover beside the title instead of a sliver above it. What the slot says stands under both. */
+@container ap-safe (max-height: 570.9px) {
+  .ap-player, .ap-player[data-return] {
+    grid-template: "head head" auto "scene credits" minmax(72px, auto) "slot slot" minmax(64px, auto) ". ." minmax(var(--under), 1fr) "deck deck" auto "note note" auto / min(68px, 33.3cqw) minmax(0, 1fr);
+  }
+  .ap-scene { height: 72px; align-self: center; }
+  .ap-credits { align-self: center; }
+}
+@container ap-safe (max-height: 479.9px) { .ap-transport { order: -1; } }
+/* Where height is scarce, on a low phone and at the end of a book, no row is kept free for messages: the cover would be a stamp. What there is
+   to say lies on the cover's foot for its few seconds, so nothing moves when it comes or goes. The app keeps the row. A first-use tip still gets it. */
+@container ap-safe (min-height: 571px) {
+  .ap-player:has(.ap-ended:not([hidden])):not(:has(.ap-slot > [data-tip-place]:not(:empty, [hidden]))) {
+    grid-template: "head" auto "scene" minmax(128px, 89cqw) "credits" auto "." minmax(var(--under), 1fr) "deck" auto "note" auto / minmax(0, 1fr);
+    & > .ap-slot { z-index: 1; grid-area: scene; place-self: end center; max-width: calc(100% - 16px); min-height: 48px; margin-bottom: 4px; padding: 0 16px; border: 1px solid var(--app-divider); border-radius: 24px; background: var(--app-surface); }
+    & > .ap-slot:not(:has(> :not([hidden], :empty))) { display: none; }
+  }
+}
+@container ap-safe (min-height: 571px) and (max-height: 649.9px) {
+  .ap-player:not(:has(.ap-slot > [data-tip-place]:not(:empty, [hidden]))) {
+    grid-template: "head" auto "scene" minmax(96px, 89cqw) "credits" auto "." minmax(var(--under), 1fr) "deck" auto "note" auto / minmax(0, 1fr);
+    & > .ap-slot { z-index: 1; grid-area: scene; place-self: end center; max-width: calc(100% - 16px); min-height: 48px; margin-bottom: 4px; padding: 0 16px; border: 1px solid var(--app-divider); border-radius: 24px; background: var(--app-surface); }
+    & > .ap-slot:not(:has(> :not([hidden], :empty))) { display: none; }
+  }
+}
+
+/* ---------- sheets ---------- */
+
+/* chapters */
+.ap-chapters { height: min(620px, 100%); border: 1px solid var(--app-outline); }
+.ap-chapters .ap-handle { margin-top: 13px; }
+.ap-ch-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 4px 21px; }
+.ap-ch-body { position: relative; flex: 1; min-height: 0; }
+.ap-ch-list { height: 100%; padding: 0 19px 0 11px; position: relative; overflow: hidden auto; scrollbar-width: none; }
+.ap-ch-list::-webkit-scrollbar, .ap-bm-list::-webkit-scrollbar, .ap-player::-webkit-scrollbar { display: none; }
+.ap-ch-row { border-radius: 12px; }
+.ap-ch-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 10px; border-radius: 12px; }
+.ap-ch-btn > .ap-serif { flex: 1; font-size: 14px; line-height: 20px; }
+.ap-ch-num { flex: none; width: 28px; font: 400 10px/20px var(--ap-mono); color: var(--app-muted); }
+.ap-ch-time { flex: none; font: 400 13px/20px var(--ap-mono); letter-spacing: -.2px; color: var(--app-muted); white-space: nowrap; }
+.ap-ch-row.is-active { background: var(--app-soft); padding-bottom: 6px; }
+.ap-ch-row.is-active .ap-ch-btn { min-height: 26px; padding: 6px 10px 0; }
+.ap-ch-row.is-active .ap-ch-num { color: var(--app-accent); }
+.ap-ch-slider.ap-m3 { height: 28px; margin: 0 10px; }
+.ap-ch-slider .ap-thumb { height: 28px; margin-top: -14px; }
+@media (pointer: coarse) { /* two controls share this row: give fingers 44 px for each */
+  .ap-ch-row.is-active .ap-ch-btn { min-height: 44px; }
+  .ap-ch-slider.ap-m3 { height: 44px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.ap-ch-btn, .ap-bm-open):hover { background: rgb(from var(--app-ink) r g b / .06); }
+}
+:is(.ap-ch-btn, .ap-bm-open):is(:active, .is-pressed) { background: rgb(from var(--app-ink) r g b / .1); }
+:is(.ap-ch-btn, .ap-bm-open):focus-visible { outline-offset: -2px; }
+.ap-ch-bar { position: absolute; top: 6px; bottom: 6px; right: 0; width: 9px; pointer-events: none; }
+.ap-ch-bar::before { content: ""; position: absolute; inset: 0 3px; border-radius: 2px; background: var(--app-muted-28); }
+.ap-ch-bar i { position: absolute; top: 0; left: 2px; width: 5px; border-radius: 3px; background: var(--app-muted); }
+.ap-ch-foot { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 17px 11px; }
+.ap-ch-foot > div { flex: 1; min-width: 0; }
+.ap-ch-head > [data-act="seek-return"] { min-width: 0; padding: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ap-ch-status { font: 400 10px/20px var(--ap-mono); color: var(--app-accent-text); }
+
+/* speed and sleep: a panel up to 430 wide, padding 22 at the sides */
+.ap-sheet:is(.ap-speed, .ap-sleep) { max-width: 430px; margin-inline: auto; }
+.ap-sheet-end { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+
+/* speed */
+.ap-speed .ap-scroll { padding: 12px 22px; }
+.ap-speed .ap-handle { margin-bottom: 18px; }
+.ap-sp-row { display: flex; align-items: center; margin-top: 14px; min-height: 52px; }
+.ap-step { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--app-outline); border-radius: 50%; background: var(--app-soft); }
+.ap-step[aria-disabled="true"] { color: var(--app-muted-45); }
+.ap-sp-value { flex: 1; text-align: center; font: 600 42px/52px var(--ap-mono); color: var(--app-accent-text); }
+.ap-sp-left { margin-top: 4px; text-align: center; font: 400 10px/20px var(--ap-mono); color: var(--app-muted); }
+.ap-sp-slider { margin-top: 10px; }
+.ap-sp-ends { display: flex; justify-content: space-between; font: 400 13px/20px var(--ap-mono); color: var(--app-muted); direction: ltr; }
+.ap-sp-presets { margin-top: 28px; }
+.ap-sp-default { width: 100%; }
+.ap-sp-note { margin-top: 4px; text-align: center; font: 400 10px/20px var(--ap-mono); color: var(--app-muted); }
+.ap-sp-gap { margin-top: 26px; }
+.ap-sp-same { display: block; width: 100%; margin: 12px 0 6px; }
+
+/* sleep timer */
+.ap-sleep .ap-scroll { display: flex; flex-direction: column; gap: 8px; padding: 0 22px 24px; }
+.ap-sleep .ap-scroll > * { flex: none; }
+.ap-sleep .ap-handle { margin-bottom: 12px; }
+.ap-sl-title { margin-bottom: 2.7px; font-size: 24px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.ap-sl-source { color: var(--app-muted); }
+.ap-sl-hint { font-size: 12px; color: var(--app-accent-text); }
+.ap-sl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.ap-sl-end, .ap-sl-options { margin-top: 2px; }
+.ap-sl-schedule { min-height: 50px; padding-block: 6px; }
+.ap-sl-schedule > span { display: block; }
+.ap-sl-schedule > span + span { font-variant-numeric: tabular-nums; }
+.ap-sl-muted { color: var(--app-muted); }
+.ap-sl-options { padding: 3px 13px; border: 1px solid var(--app-outline); border-radius: 14px; background: var(--app-surface); }
+.ap-sl-custom { align-self: center; }
+.ap-sl-form { display: grid; gap: 8px; }
+.ap-sl-form .ap-field { --field-radius: 12px; }
+.ap-sl-form input { font-family: var(--ap-mono); }
+.ap-sl-form .ap-filled { border-radius: 12px; }
+
+/* the bedtime schedule: phone.dialog() over the sleep timer, or the sheet 'schedule', which looks the same */
+.ap-schedule { display: grid; gap: 10px; }
+.ap-schedule-wrong { color: var(--app-error); }
+.ap-schedule-wrong:empty { display: none; }
+.ap-schedule > .ap-outlined { font-variant-numeric: tabular-nums; }
+.ap-time { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; margin: 4px 0; }
+.ap-time > b { margin-top: 8px; font: 600 28px/32px var(--ap-mono); }
+.ap-time input { height: 72px; text-align: center; font: 600 28px/32px var(--ap-mono); }
+.ap-sheet.ap-schedule-alone {
+  inset: 50% 0 auto; width: min(100% - 32px, 480px); max-height: calc(100% - 16px); margin-inline: auto; border-radius: 24px;
+  transform: translateY(-50%) scale(.96); opacity: 0; transition: opacity 140ms var(--ap-ease-out), transform 140ms var(--ap-ease-out);
+}
+.ap-layer[data-state="open"] > .ap-sheet.ap-schedule-alone { transform: translateY(-50%); opacity: 1; transition-duration: 180ms; }
+.ap-schedule-alone .ap-scroll { padding: 20px; border-radius: 24px; }
+@media (prefers-reduced-motion: reduce) { .ap-sheet.ap-schedule-alone { transform: translateY(-50%); transition-property: opacity; } }
+
+/* bookmarks */
+.ap-sheet.ap-bm { max-width: 640px; margin-inline: auto; }
+.ap-bm-head { flex: none; display: flex; align-items: center; padding: 0 20px; }
+.ap-bm-head p { flex: 1; color: var(--app-accent-text); }
+.ap-bm-list { min-height: 0; overflow: hidden auto; scrollbar-width: none; padding-bottom: 12px; }
+.ap-bm-row { padding: 10px 20px; border-bottom: 1px solid var(--app-divider); }
+.ap-bm-open { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: 48px; border-radius: 8px; }
+.ap-bm-name { font-weight: 600; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ap-bm-time { font-size: 12px; line-height: 17px; font-variant-numeric: tabular-nums; color: var(--app-muted); }
+.ap-bm-actions { display: flex; flex-wrap: wrap; gap: 0 8px; }
+
+/* share */
+.ap-share-title { padding: 0 20px 12px; font-weight: 600; }
+.ap-share-row { display: flex; align-items: center; gap: 12px; margin: 0 20px 28px; padding: 12px; border-radius: 16px; background: var(--app-soft); }
+.ap-share-row p { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 13px; line-height: 18px; }

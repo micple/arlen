@@ -1,0 +1,156 @@
+/* Site tokens. Page colours are aliases of the app's own tokens (css/app/tokens.css).
+   They are re-declared at every theme/accent boundary, so a section with data-theme="dark" just works. */
+
+/* Local stand-ins measured against the web fonts (fontTools advance widths over the site's own copy),
+   so a late font changes the drawing of the letters and not the line breaks. */
+@font-face {
+  font-family: "Fraunces Text Fallback"; font-style: normal; font-weight: 100 900;
+  src: local("Georgia"); size-adjust: 105%; ascent-override: 93.1%; descent-override: 24.3%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fraunces Text Fallback"; font-style: italic; font-weight: 100 900;
+  src: local("Georgia Italic"); size-adjust: 98%; ascent-override: 99.9%; descent-override: 26%; line-gap-override: 0%;
+}
+/* Both values keep the line count of every aside, but for one of chapter 12 in English at 768. English holds from
+   97.0 to 99.2 %, Polish from 98.0 to 98.4 %: after a change of words run tools/reports/foundation/foundation-fallback-sweep.mjs. */
+@font-face {
+  font-family: "Fraunces Text Fallback PL"; font-style: normal; font-weight: 100 900;
+  src: local("Georgia"); size-adjust: 105%; ascent-override: 93.1%; descent-override: 24.3%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fraunces Text Fallback PL"; font-style: italic; font-weight: 100 900;
+  src: local("Georgia Italic"); size-adjust: 98.2%; ascent-override: 99.6%; descent-override: 25.9%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fraunces Display Fallback"; font-weight: 100 900;
+  src: local("Georgia Bold"); size-adjust: 99.8%; ascent-override: 98%; descent-override: 25.6%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback"; font-weight: 100 900;
+  src: local("Arial Bold"), local("Arial"); size-adjust: 100%; ascent-override: 96.9%; descent-override: 24.1%; line-gap-override: 0%;
+}
+
+:root {
+  /* Palette (design-spec section 3) */
+  --ember: #DF3918;
+  --kiln: #BC230D;
+  --vellum: #FFF2DF;
+  --paper: #FAF6EF;
+  --soot: #0A0908;
+
+  /* Voices */
+  --font-book: "Fraunces", "Fraunces Text Fallback", Georgia, serif;
+  --font-display: "Fraunces", "Fraunces Display Fallback", Georgia, serif;
+  --font-player: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-clock: "JetBrains Mono", ui-monospace, monospace;
+
+  /* One scale. Text: 12 13 14 15 16 17 18 19 20 22 24 26 28 32. Display: 36 38 40 44 48 50 56 60 64 68 72 76 80.
+     A size changes in steps at a breakpoint, never a fraction of a pixel at a time, so no two sizes on a page are nearly alike.
+     --fit is the largest size at which the longest unbreakable piece of a title (7.87em, "and bookmarks") stands in the column:
+     with the browser's own text size raised, titles grow up to it and never past the edge. */
+  --fit: calc((100vw - 2 * var(--margin)) / 7.87);
+  --text-cover: clamp(3rem, min(9vw, 13svh), 8.5rem);
+  /* Chapter titles: one size per window width, for all fourteen (contract R5). It never shrinks as the window widens (contract S4).
+     Do not set another in a chapter. */
+  --text-title: min(2.25rem, var(--fit));
+  --text-statement: min(2.375rem, var(--fit)); /* the back cover's: always above the chapters' */
+  --text-lead: min(1.25rem, 9.4vw); /* vw: a cap for a raised text size only */
+  --text-body: min(1.125rem, 8.6vw);
+  --text-small: 0.9375rem;
+  --text-ui: 0.9375rem;
+  --measure: 33em;
+
+  /* Space */
+  --margin: clamp(20px, 5vw, 72px);
+  --page-max: 1280px;
+  --gap: clamp(20px, 2.25vw, 32px);
+  /* Between two chapters: half of it above and half below, the whole of it where the ground changes colour. */
+  --space-chapter: clamp(80px, 8.4vw, 120px);
+  /* One step for the words of a chapter: title to lead, text to button. The aside follows the lead at three quarters. */
+  --gap-text: 32px;
+  --gap-aside: calc(var(--gap-text) * .75);
+  /* Room under the last line for the dock. The chrome worker may change it. */
+  --dock-space: 96px;
+
+  /* What the kit's phone measures, note line included. Touch: the bare phone at 1:1, 820 + 32 px, from
+     700 px wide as tall as the window allows. With a mouse: a phone with its frame, scaled to the window above the dock (C1, S3). Touch windows under 520 px tall: 560 + 32 px. */
+  --stage-phone: 852px;
+
+  --pill: 999px;
+
+  /* Motion (design-spec section 4; invent no others) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-small: 180ms;
+  --dur-medium: 240ms;
+  --dur-sheet: 420ms;
+  --dur-story: 600ms;
+}
+
+:root:lang(pl) { --font-book: "Fraunces", "Fraunces Text Fallback PL", Georgia, serif; }
+
+@media (min-width: 376px) { :root { --text-title: min(2.375rem, var(--fit)); --text-statement: min(2.5rem, var(--fit)); } }
+
+/* Two columns: at least 324 px of words, so that a 38 px title fits, beside a phone of up to 380 px
+   (312 px at 700, 380 px from 768). Narrower page margins make the room. */
+@media (min-width: 700px) {
+  :root {
+    --margin: 22px; --gap: 20px; --phone-column: 380px;
+    --fit: calc(max(324px, 100vw - 444px) / 7.87);
+    --text-title: min(2.375rem, var(--fit)); --text-lead: 1.1875rem;
+    --text-statement: min(3rem, (100vw - 172px) / 7.87); /* beside the icon */
+    --stage-phone: clamp(592px, 100svh - 112px, 852px);
+  }
+}
+@media (min-width: 820px) { :root { --text-title: min(2.75rem, var(--fit)); } }
+@media (min-width: 880px) { :root { --text-title: min(3.125rem, var(--fit)); --text-statement: min(3.5rem, (100vw - 172px) / 7.87); } }
+/* From here a title is 50 px or more and has its column's width: it keeps its size when the browser's text size is raised. */
+@media (min-width: 1024px) {
+  :root {
+    --margin: clamp(20px, 5vw, 72px); --gap: clamp(20px, 2.25vw, 32px);
+    --text-title: 52px; --text-statement: 56px; --text-lead: 1.25rem; --text-body: 1.1875rem;
+    /* A bare phone (touch) has one width in every chapter: the app's own proportion at the window's height, and never under 312 px. */
+    --phone-wide: clamp(312px, (var(--stage-phone) - 32px) * .4746, 390px);
+  }
+}
+@media (min-width: 1200px) { :root { --text-title: 60px; --text-statement: 64px; } }
+@media (min-width: 1280px) { :root { --text-title: 64px; --text-statement: 72px; } }
+@media (min-width: 1360px) { :root { --text-title: 68px; } }
+@media (min-width: 1440px) { :root { --text-title: 72px; --text-statement: 80px; } }
+@media (min-width: 1520px) { :root { --text-title: 76px; } }
+@media (min-width: 1400px) and (min-height: 800px) { :root { --text-lead: 1.375rem; } }
+@media (min-width: 1024px) and (max-height: 799.98px) { :root { --text-body: 1.125rem; } }
+@media (max-height: 859.98px) {
+  :root { --gap-text: 20px; }
+}
+@media (max-height: 519.98px) { /* a phone on its side: the kit lays the bare phone out at 560 px */
+  :root { --stage-phone: 592px; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  :root { --stage-phone: clamp(378px, 100svh - 112px, 896px); }
+}
+
+:root, [data-theme], [data-accent] {
+  --page-bg: var(--app-bg);
+  --page-surface: var(--app-surface);
+  --page-ink: var(--app-ink);
+  --page-muted: var(--app-muted);
+  --page-outline: var(--app-outline);
+  --page-accent: var(--app-accent);
+  --page-accent-text: var(--app-accent-text);
+  --page-on-accent: var(--app-on-accent);
+  /* The raw accent is only 1.9:1 on Paper (Amber), so the ring uses the readable variant: 5.4:1 or more everywhere. */
+  --focus: var(--app-accent-text);
+}
+
+/* The red covers. Vellum is 4.0:1 on Ember and 5.6:1 on Kiln: small text belongs on the deep part. */
+.cloth {
+  --page-bg: var(--kiln);
+  --page-ink: var(--vellum);
+  --page-muted: var(--vellum);
+  --page-outline: rgb(255 242 223 / .75);
+  --page-accent-text: var(--vellum);
+  --focus: var(--vellum);
+}

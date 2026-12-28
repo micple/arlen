@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 460 460" role="img" aria-labelledby="title">
+<title id="title">Arlen 1D.5, symbol Play skierowany w dół nad otwartą książką</title>
+<defs>
+<linearGradient id="tile" x1="5%" y1="0%" x2="72%" y2="100%"><stop stop-color="#DF3918"/><stop offset="1" stop-color="#BC230D"/></linearGradient>
+</defs>
+<rect id="background" width="460" height="460" rx="90" fill="url(#tile)"/>
+<g id="symbol">
+<g fill="#FFF2DF">
+<path id="letter" fill-rule="evenodd" d="M60 311 185 68Q194 49 214 49H246Q266 49 275 68L400 311C338 274 265 325 231 393L230 395L229 393C195 325 122 274 60 311ZM193 260H267A21 21 0 0 1 284.11 293.17L247.11 345.17A21 21 0 0 1 212.89 345.17L175.89 293.17A21 21 0 0 1 193 260ZM172 156a14 14 0 0 1 28 0v64a14 14 0 0 1 -28 0ZM216 96a14 14 0 0 1 28 0v124a14 14 0 0 1 -28 0ZM260 156a14 14 0 0 1 28 0v64a14 14 0 0 1 -28 0Z"/>
+<path id="pages" d="M62 323C114 293 187 319 230 395 182 335 104 320 45 358ZM398 323C346 293 273 319 230 395 278 335 356 320 415 358ZM60 367C114 335 183 350 230 395Q135 345 45 401ZM400 367C346 335 277 350 230 395Q325 345 415 401Z"/>
+</g>
+</g>
+</svg>

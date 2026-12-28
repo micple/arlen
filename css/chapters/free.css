@@ -1,0 +1,7 @@
+/* Chapter 3. The phone left, the words beside it: after two chapters with the phone at the right, the page turns. */
+#free .chapter__lead { text-wrap: pretty; }
+@media (min-width: 1024px) {
+  #free .chapter__stage { grid-column: 1 / 7; grid-row: 1; }
+  #free .chapter__words { grid-column: 7 / -1; padding-bottom: 32px; } /* the phone's empty note line: centred on what is seen */
+  #free .chapter__stage > .stage-phone { margin-inline: 0 auto; }
+}

@@ -1,0 +1,121 @@
+/**
+ * The app's own words for the "Stats" tab and for clearing the listening history, under their Android resource names.
+ * Taken from tools/app2/strings (node tools/app2/strings/get.mjs --json <keys>): correct them there, not here.
+ */
+import { registerAppLanguage } from '../index.js';
+import { loadAppLanguage } from '../strings/langs/index.js';
+import { prefs } from '../../site/prefs.js';
+
+registerAppLanguage('en', {
+  award_week_time: "Listening time this week",
+  stats_current_streak: "Current streak",
+  stats_best: "BEST",
+  stats_days: {"one":"day","other":"days"},
+  award_graph_streak: "A day counts towards this streak after at least one minute of listening.",
+  award_graph_scale: "The longest bar shows the day with the most listening time this week.",
+  stats_this_year: "This year",
+  stats_first_year: "first recorded year",
+  stats_books_finished: "Books finished",
+  stats_goal: "goal: %1$d · %2$d%%",
+  stats_favorite_speed: "Favorite speed",
+  stats_no_sessions_month: "no sessions this month",
+  stats_first_month: "first recorded month",
+  stats_same_last_month: "same as last month",
+  stats_speed_up: "up from %1$s×",
+  stats_speed_down: "down from %1$s×",
+  stats_week_summary: "This week you listened %1$s. Your current streak is %2$d %3$s.",
+  award_hours: "Listening hours",
+  award_hour_window: "Listening between %1$s and %2$s",
+  stats_early_title: "Come back after a week of listening.",
+  stats_early_detail: "%1$d of 7 listening days recorded. Current totals below are already saved.",
+  stats_empty_title: "No listening history yet",
+  stats_empty_detail: "Play an audiobook for at least one minute. Arlen counts only time when audio is actually playing.",
+  story_book_goal: "Annual goal",
+  story_goal_note: "Each title counts once per year. Replays can count again next year.",
+  stats_duration_hours_minutes: "%1$s, %2$s",
+  stats_hours: {"one":"%d hour","other":"%d hours"},
+  stats_minutes: {"one":"%d minute","other":"%d minutes"},
+  format_duration_seconds: "%1$d s",
+  format_duration_minutes: "%1$d min",
+  format_duration_hours_minutes: "%1$d h %2$d min",
+  history_clear: "Clear listening history",
+  history_always: "Listening history, recent listens, completion dates, stats, streaks and recaps will be deleted. Progress towards new badges will reset.",
+  history_story: "You will also lose the following from “My story” for good.\nPersonal entries: %1$d\nCustom volume titles: %2$d\nThis includes volume designs, links to favourites and copies of highlighted passages.",
+  history_badges: "Also delete badges",
+  history_stays: "Books, favourites, listening positions, finished status, bookmarks, book notes, settings and previously exported files will stay.",
+  history_remove_badges: "Badges, seals and points will be deleted. You will start at level 1.",
+  history_keep_badges: "You will keep badges and seals without dates and the points for claimed badges. Your level may drop. Some badges can reveal which authors you listened to.",
+  history_confirm: "Clear history?",
+  history_type: "This cannot be undone. Type %1$s and tap Clear history.",
+  history_word: "ERASE",
+  history_label: "Type %1$s",
+  history_type_each: "Type one character at a time. Pasting is disabled.",
+  history_submit: "Clear history",
+  history_busy: "Clearing history…",
+  history_done: "Listening history cleared.",
+  start_next: "Next",
+  onboarding_back: "Back",
+  action_cancel: "Cancel",
+});
+registerAppLanguage('pl', {
+  award_week_time: "Czas słuchania w tym tygodniu",
+  stats_current_streak: "Obecna seria",
+  stats_best: "NAJLEPSZA",
+  stats_days: {"few":"dni","many":"dni","one":"dzień","other":"dnia"},
+  award_graph_streak: "Do tej serii liczy się dzień z co najmniej minutą słuchania.",
+  award_graph_scale: "Najdłuższy słupek oznacza dzień z najdłuższym czasem słuchania w tym tygodniu.",
+  stats_this_year: "W tym roku",
+  stats_first_year: "pierwszy zarejestrowany rok",
+  stats_books_finished: "Ukończone książki",
+  stats_goal: "cel: %1$d · %2$d%%",
+  stats_favorite_speed: "Ulubiona prędkość",
+  stats_no_sessions_month: "brak sesji w tym miesiącu",
+  stats_first_month: "pierwszy zarejestrowany miesiąc",
+  stats_same_last_month: "tyle samo co w zeszłym miesiącu",
+  stats_speed_up: "wzrost z %1$s×",
+  stats_speed_down: "spadek z %1$s×",
+  stats_week_summary: "W tym tygodniu słuchano przez %1$s. Obecna seria to %2$d %3$s.",
+  award_hours: "Godziny słuchania",
+  award_hour_window: "Słuchanie między %1$s a %2$s",
+  stats_early_title: "Wróć po tygodniu słuchania.",
+  stats_early_detail: "Zarejestrowane dni słuchania: %1$d z 7. Poniższe bieżące sumy są już zapisane.",
+  stats_empty_title: "Nie ma jeszcze historii słuchania",
+  stats_empty_detail: "Odtwarzaj audiobook przez co najmniej minutę. Arlen liczy tylko czas, gdy dźwięk rzeczywiście jest odtwarzany.",
+  story_book_goal: "Cel roczny",
+  story_goal_note: "Każdy tytuł liczy się raz w roku. Powtórka może się liczyć ponownie w kolejnym roku.",
+  stats_duration_hours_minutes: "%1$s, %2$s",
+  stats_hours: {"few":"%d godziny","many":"%d godzin","one":"%d godzina","other":"%d godziny"},
+  stats_minutes: {"few":"%d minuty","many":"%d minut","one":"%d minuta","other":"%d minuty"},
+  format_duration_seconds: "%1$d s",
+  format_duration_minutes: "%1$d min",
+  format_duration_hours_minutes: "%1$d godz. %2$d min",
+  history_clear: "Wyczyść historię słuchania",
+  history_always: "Usuniesz historię słuchania, listę ostatnio słuchanych książek, daty ukończenia, statystyki, serie dni i podsumowania. Postępy na drodze do kolejnych odznak zaczniesz od zera.",
+  history_story: "Z „Mojej opowieści” bezpowrotnie znikną też Twoje dane.\nOsobiste wpisy: %1$d\nWłasne tytuły tomów: %2$d\nUsuniesz również oprawy, powiązania z ulubionymi i kopie wyróżnionych fragmentów.",
+  history_badges: "Usuń też odznaki",
+  history_stays: "Zostaną książki, ulubione, miejsca słuchania, status ukończenia książek, zakładki, notatki przy książkach, ustawienia i wcześniej wyeksportowane pliki.",
+  history_remove_badges: "Usuniesz odznaki, pieczęcie i punkty. Zaczniesz od poziomu 1.",
+  history_keep_badges: "Zachowasz odznaki i pieczęcie bez dat oraz punkty za odebrane odznaki. Twój poziom może spaść. Niektóre odznaki mogą zdradzać, jakich autorów słuchasz.",
+  history_confirm: "Wyczyścić historię?",
+  history_type: "Tej operacji nie można cofnąć. Wpisz %1$s i naciśnij „Wyczyść historię”.",
+  history_word: "KASUJ",
+  history_label: "Wpisz %1$s",
+  history_type_each: "Wpisz słowo znak po znaku. Wklejanie jest wyłączone.",
+  history_submit: "Wyczyść historię",
+  history_busy: "Czyszczenie historii…",
+  history_done: "Wyczyszczono historię słuchania.",
+  start_next: "Dalej",
+  onboarding_back: "Wstecz",
+  action_cancel: "Anuluj",
+});
+
+/* The other languages have every word of the app in one file each (js/app/strings/langs/): asked for once a language is chosen anywhere on the page. */
+let last = null;
+function follow() {
+  const { appLang } = prefs.get();
+  if (appLang === last) return;
+  last = appLang;
+  if (appLang) loadAppLanguage(appLang);
+}
+prefs.subscribe(follow);
+follow();

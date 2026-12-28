@@ -1,0 +1,70 @@
+/* The phones with forced colours (Windows contrast themes). The browser takes every colour, shadow and gradient away, so:
+   surfaces get an edge, tracks a frame, their filled part and every mark a system colour, and what is chosen a thick frame.
+   js/site/main.js loads this file, only where it is needed, so it arrives after the first paint: no rule here may change the
+   size of a box. Edges and frames are outlines; borders change only in boxes of a fixed size.
+   !important, because a longer selector elsewhere would win and then be dropped by the browser. Edges are weak on purpose:
+   the focus ring of app.css takes their place. book, covers, folders, organize, start and story.css have a few rules of their own.
+   node tools/reports/site3/fix/forced-classes.mjs names the classes here that nothing draws any more. */
+@media (forced-colors: active) {
+  /* ---- edges ---- */
+  :is(.ap-screen, .ap-device, .ap-filled, .ap-wide, .ap-switcher, .ap-layout, .ap-tab-count, .ap-play, .ap-sheet, .ap-menu, .ap-dialog, .ap-share-row, .ap-app-icon, .ap-mini, .ap-tabs,
+    .ap-circle.is-soft, .ap-circle.is-surface, .ap-filter > span, .ap-bd-go,
+    .lib-continue, .lib-tip-box, .lib-notice, .lib-scan, .lib-leaving, .lib-empty[data-kind="broken"], .lib-pull, .lib-bar, .lib-recent, .lib-tags > button, .lib-result, .lib-monogram,
+    .flt-order, .org-card, .org-leaving, .org-swatch, .wn-result, .sys-use, .sys-ask > div,
+    .st-card, .st-week, .st-flame, .st-toast, .pr-face, .pr-card, .pr-tile, .sy-card, .sy-medal, .sy-counted > b, .sy-memory > b,
+    .se-card, .se-swatch, .se-dot, .se-preview-play, .gu-card, .gu-tip, .gu-demo:empty::before, .ld-picture, .ld-controls > .ap-circle,
+    .cat-count, .cat-pick, .cat-sample, .cat-message, .cat-strip, .cat-card, .cat-bar, .cov-badge) { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .ap-root[data-frame="bare"] .ap-screen { outline-offset: 0; }
+  .ap-root :focus-visible { outline-color: Highlight; outline-width: 3px; }
+  .ap-root :is(.ap-mini-open, input):focus-visible { outline-width: 0; }
+  .ap-mini-open:focus-visible::after { outline: 3px solid Highlight !important; }
+  .ap-root input:not([type="range"]):is(:focus, .is-typing) { outline: 3px solid Highlight !important; outline-offset: -3px !important; }
+
+  /* ---- chosen, pressed, checked, current: a frame three times as thick as its neighbours' edge. With the focus on it the
+     double line is both: the inner one says chosen, the outer one is the focus ring ---- */
+  :is(.ap-pill, .ap-choice, .ap-filter, .ap-chip, .ap-heart, .ap-switcher > button, .lib-chip, .se-choice, .st-days > button)[aria-pressed="true"],
+  :is(.ap-pill, .ap-choice, .ap-filter, .ap-chip, .ap-switcher > button, .ap-layout > button, .lib-chip, .ap-bd-category, .flt-status > button, .sy-choose, .se-theme, .se-accent)[aria-checked="true"],
+  .lib-shelf[aria-current], .ap-tab[aria-current], .ap-ch-row.is-active { outline: 3px solid Highlight; outline-offset: -3px; }
+  .ap-tab[aria-current] { outline-offset: 0; }
+  .ap-root :is([aria-pressed="true"], [aria-checked="true"]:not([role="switch"], [role="checkbox"], [role="menuitemradio"]), [aria-current]:not(.ap-bd-row)):focus-visible {
+    outline: 8px double Highlight; outline-offset: -3px;
+  }
+  .se-dot > svg { visibility: hidden; }
+  [aria-checked="true"] > .se-theme-top > .se-dot > svg { visibility: visible; }
+
+  /* Radio dots, ticks and switches */
+  .se-radio[aria-checked="true"] > i::after, [aria-checked="true"] > .ap-ring::after { background: Highlight !important; }
+  [aria-checked="true"] > .ap-box { border-color: Highlight !important; background: Highlight !important; }
+  [aria-checked="true"] > .ap-box::after { border-color: HighlightText !important; }
+  .ap-switch::after { background: ButtonText !important; }
+  [aria-checked="true"] > .ap-switch { border-color: Highlight !important; background: Highlight !important; }
+  [aria-checked="true"] > .ap-switch::after { background: HighlightText !important; }
+
+  /* ---- tracks, bars, thumbs, marks ---- */
+  .ap-icon:not(.se-accent *) { color: inherit !important; } /* the browser leaves an icon its own colour */
+  .ap-track-rest, .ap-progress, .ap-linear, .ap-mini-line, .st-days i, .st-hours > i, .ld-slider::before { outline: 1px solid CanvasText; outline-offset: 0; background: Canvas !important; }
+  .cat-line:not([data-on]) { outline: 0; }
+  .ap-track-on, .ap-progress > i, .ap-linear > i, .ap-mini-line > i, .st-days b, .st-hours > [data-on], .ld-slider > i { background: Highlight !important; }
+  .ap-thumb, .ap-track-dot, .ap-ch-bar::before, .ap-ch-bar i, .ap-handle, .ap-nav, .ap-menu-line, .se-bars > i, .se-lines > i,
+  .lib-tip::before, .cat-square, .cat-divider, .cov-genre > i, .ld-slider > b { background: CanvasText !important; }
+  .ap-bd-tabs > button:not([aria-selected="true"])::after { background: CanvasText !important; }
+  .ap-wave path { stroke: GrayText; }
+  .ap-wave .ap-wave-on { stroke: Highlight; }
+  :is(.ap-spinner, .lib-pull > i) { border-top-color: Canvas !important; }
+  .ap-dialog:has(.lib-formats)::before { background: CanvasText !important; }
+
+  /* ---- where the colour is the content: covers, shelf and category colours, accents, the drawing of a lesson, the picture being cropped ---- */
+  [data-cover], .cv-words, .org-swatch::before, .lib-monogram, .org-colors > button, .se-accent > i,
+  .gu-about > i, .ap-bs-bar, .cat-shelf-dot, .sg-list > span > i, .ld-stage, .cov-crop-image { forced-color-adjust: none; }
+  .ld-stage { background: var(--app-bg); color: var(--app-ink); }
+  .cv-jacket { outline: 1px solid CanvasText; outline-offset: -1px; }
+  [data-backdrop] { background: Canvas !important; }
+  .org-swatch::before, .gu-about > i, .ap-bs-bar, .cat-shelf-dot { box-shadow: 0 0 0 1px CanvasText; }
+  .org-colors > button { border: 1px solid CanvasText !important; box-shadow: none !important; }
+  .org-colors > [aria-checked="true"] { border-width: 5px !important; box-shadow: inset 0 0 0 3px Canvas !important; }
+  .se-accent { border-color: Canvas !important; }
+  .se-accent > i { border: 1px solid CanvasText !important; box-shadow: none !important; }
+
+  /* ---- not to be used now ---- */
+  .ap-root [aria-disabled="true"], .ap-root [aria-disabled="true"] * { color: GrayText !important; }
+}

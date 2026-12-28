@@ -1,0 +1,52 @@
+/* "Everything Arlen does": the book's back matter, four groups of short entries on paper. */
+.features {
+  --chapter-top: calc(var(--space-chapter) / 2);
+  padding-block: var(--chapter-top) var(--space-chapter);
+  background: var(--page-bg);
+  color: var(--page-ink);
+  scroll-margin-top: calc(48px - var(--chapter-top));
+}
+.features .features__title { font-size: var(--text-title); line-height: 1.07; }
+.features__groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px var(--gap); margin-top: clamp(36px, 4vw, 56px); }
+.features .features__name { padding-bottom: 14px; border-bottom: 1px solid var(--page-ink); font-size: min(1.5rem, var(--fit)); line-height: 1.15; }
+
+.features__list > li { container-type: inline-size; border-bottom: 1px solid var(--page-outline); }
+.features__list > li:last-child { border-bottom: 0; }
+/* Name and chapter on one line, the sentence under both. */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 4px 12px;
+  height: 100%;
+  min-height: 44px;
+  padding-block: 14px;
+  font: 400 var(--text-small) / 1.45 var(--font-player);
+  font-variation-settings: normal;
+  text-decoration: none;
+}
+.feature__name { overflow-wrap: normal; text-wrap: balance; font-weight: 600; font-size: min(1rem, 8.8cqi); line-height: 1.35; }
+.feature__ref { font: 400 0.75rem / 1.8 var(--font-clock); color: var(--page-accent-text); white-space: nowrap; }
+.feature__line { grid-column: 1 / -1; color: var(--page-muted); text-wrap: balance; }
+@container (max-width: 15.3rem) { .feature { grid-template-columns: minmax(0, 1fr); } } /* the browser's text size raised: the chapter goes under the name */
+a.feature .feature__name { text-decoration: underline transparent 1.5px; text-underline-offset: 0.2em; }
+a.feature:active .feature__name { text-decoration-color: var(--page-accent-text); }
+
+@media (hover: hover) and (pointer: fine) {
+  a.feature:hover .feature__name { text-decoration-color: var(--page-accent-text); }
+}
+
+/* Up to twelve entries in a group: rows without one have no height. Entries of neighbouring columns share their rows, so the hairlines run on across the page. */
+@media (min-width: 700px) {
+  .features__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 0; }
+  .features__group, .features__list { display: grid; grid-template-rows: subgrid; }
+  .features__group { grid-row: span 13; }
+  .features__list { grid-row: span 12; }
+}
+@media (min-width: 700px) and (max-width: 1239.98px) {
+  .features__group:nth-child(n + 3) .features__name { margin-top: 56px; }
+}
+/* Not before 1240px: beside its chapter's number the widest bound pair of a name keeps 8px and more to spare. */
+@media (min-width: 1240px) {
+  .features__groups { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(24px, 2.6vw, 40px); }
+}

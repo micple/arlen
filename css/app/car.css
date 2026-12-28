@@ -1,0 +1,43 @@
+/* Car mode: CarModeScreen.kt. Navy in both themes, inside the safe area only: the strips above and below keep the app's theme. */
+.ap-car {
+  --inset: 20px;
+  --gap: 18px;
+  --avail: calc(100cqw - 2 * (var(--inset) + var(--gap)) - 1px);
+  --skip: min(96px, var(--avail) / 3.25);
+  --main: min(120px, var(--avail) - 2 * var(--skip));
+  display: flex; flex-direction: column; height: 100%; padding: 12px var(--inset);
+  overflow: hidden; background: var(--app-car-bg); color: var(--app-car-ink);
+}
+.ap-car :focus-visible { outline: 3px solid var(--app-car-ink); outline-offset: 3px; }
+.ap-car-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ap-car-exit { height: 56px; border: 1px solid var(--app-car-outline); border-radius: 28px; font-weight: 700; line-height: 18px; letter-spacing: 1.5px; padding: 0 22.5px; }
+.ap-car-driving { display: flex; align-items: center; gap: 8px; margin-right: -1px; font-weight: 700; line-height: 18px; letter-spacing: 1px; color: var(--app-accent-night); }
+.ap-car-word.is-state { display: none; }
+
+.ap-car-main { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ap-car-main > * { flex: none; max-width: 100%; }
+.ap-car-now { margin-bottom: 14px; font-weight: 600; font-size: 15px; line-height: 18px; color: var(--app-accent-night); }
+.ap-car-title, .ap-car-where p { overflow-wrap: anywhere; }
+.ap-car-title { --lines: 3; font-size: 40px; line-height: 44px; } /* car.js shortens to this many lines */
+.ap-car-where { margin-top: 12px; font-size: 17px; line-height: 21px; color: var(--app-car-muted); font-variant-numeric: tabular-nums; }
+.ap-car-where p { --lines: 2; }
+.ap-car-transport { display: flex; align-items: center; gap: var(--gap); margin-top: 52px; direction: ltr; }
+.ap-car-skip { display: grid; place-items: center; width: var(--skip); height: var(--skip); border: 1px solid var(--app-car-outline); border-radius: 50%; }
+.ap-car-play { width: var(--main); height: var(--main); }
+/* The arrows are 66% of their circle and the glyph 45% of the large one, whatever the size. */
+.ap-car-skip > .ap-seek { --seek: calc(var(--skip) * .66) !important; }
+.ap-car-skip .ap-icon { width: 100%; height: 100%; }
+.ap-car-play > .ap-icon { width: 45%; height: 45%; }
+
+@container ap-safe (max-width: 387.9px) {
+  .ap-car { --inset: 12px; --gap: 10px; }
+}
+/* The app's own layout for a short window */
+@container ap-safe (max-height: 419.9px) {
+  .ap-car { --skip: min(68px, var(--avail) / 3.25); --main: min(88px, var(--avail) - 2 * var(--skip)); }
+  .ap-car-now, .ap-car-word:not(.is-state) { display: none; }
+  .ap-car-word.is-state { display: inline; }
+  .ap-car-title { font-size: 26px; line-height: 28.6px; --lines: 2; }
+  .ap-car-where { margin-top: 4px; }
+  .ap-car-transport { margin-top: 12px; }
+}

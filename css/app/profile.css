@@ -1,0 +1,48 @@
+/* The "You" tab: K/ui/ProfileScreen.kt. 1 dp = 1 px. Reference: profile_{dark,light}_390x844.png among the app's goldens. */
+.pr-scroll { position: relative; display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 18px 20px 48px; overflow: hidden auto; scrollbar-width: none; overflow-wrap: break-word; }
+.pr-scroll > * { flex: none; }
+.pr-scroll::-webkit-scrollbar { display: none; }
+.ap-root .pr-scroll:focus-visible { outline-offset: -4px; }
+.pr-who { position: relative; display: flex; flex-direction: column; align-items: center; padding-bottom: 8px; text-align: center; }
+.ap-btn.pr-gear { position: absolute; top: 0; inset-inline-end: 0; }
+.pr-face { display: grid; place-items: center; width: 80px; height: 80px; margin: 3px 3px 15px; border-radius: 50%; background: var(--app-accent); color: var(--app-on-accent); font-size: 30px; line-height: 37px; }
+.pr-name { max-width: 100%; }
+.pr-small { font-size: 12px; line-height: 20px; color: var(--app-muted); }
+.pr-who > .pr-small { margin-top: 3px; white-space: pre-line; }
+.pr-tiny { font-size: 11px; line-height: 20px; color: var(--app-muted); }
+.pr-strong, .pr-card b { font-weight: 600; }
+.pr-card { width: 100%; border-radius: 12px; background: var(--app-surface); }
+
+/* The rank under the name and the badge card (story/hooks.js). They hold their own height while they load. */
+.pr-rank { width: 100%; text-align: start; }
+.pr-badges:empty:not([style*="height"]) { display: none; }
+
+.pr-goal { padding: 17px; }
+.pr-goal-now { margin-top: 7px; }
+.pr-line { padding: 10px 0; }
+
+.pr-entry { display: flex; align-items: center; min-height: 68px; padding: 16px; text-align: start; }
+.pr-entry > svg { flex: none; color: var(--app-muted); }
+[dir="rtl"] .pr-entry:not([aria-expanded]) > svg { transform: scaleX(-1); }
+.pr-entry[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.pr-entry:not([aria-disabled="true"]):is(:active, .is-pressed) { background: color-mix(in srgb, var(--app-ink) 8%, var(--app-surface)); }
+.pr-tile { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--app-soft); color: var(--app-accent-text); }
+.pr-entry-text { flex: 1; min-width: 0; padding: 0 12px; }
+.pr-entry-text > * { display: block; }
+.pr-entry-text > span { margin-top: 2px; font-size: 11px; line-height: 15px; color: var(--app-muted); }
+.pr-entry[aria-disabled="true"] .pr-tile { color: var(--app-muted); }
+.pr-entry[aria-disabled="true"] b { color: var(--app-muted-45); }
+
+.pr-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.pr-mark { padding: 10px 20px; }
+.pr-mark-open { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: 48px; border-radius: 8px; text-align: start; overflow-wrap: anywhere; }
+.pr-mark-open:is(:active, .is-pressed) { background: color-mix(in srgb, var(--app-ink) 8%, var(--app-surface)); }
+.pr-mark-place { font-size: 12px; line-height: 17px; color: var(--app-muted); }
+.pr-mark-actions { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.pr-truth, .pr-car { padding: 16px; }
+.pr-truth .pr-tiny { margin-top: 3px; }
+.pr-car { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.pr-car > .ap-text-btn { text-align: start; }
+
+.ap-root[data-screen="profile"] .ap-dialog.is-form .ap-dialog-body { gap: 10px; }
+.ap-root[data-screen="profile"] .ap-dialog.is-form .ap-dialog-text { font-size: 12px; }

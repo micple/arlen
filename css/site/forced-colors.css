@@ -1,0 +1,42 @@
+/* The page with forced colours (Windows contrast themes): see css/app/forced-colors.css, which does the same for the phones.
+   Loaded the same way and under the same rule: no box changes its size. */
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  .cloth::before, .cloth { background-image: none !important; } /* the weave is drawn in dark red */
+
+  /* ---- dock, demonstration bar, Contents ---- */
+  .dock__play:not(:focus-visible) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  .dock__cover { forced-color-adjust: none; }
+  .dock__progress { outline: 1px solid CanvasText; background: Canvas !important; }
+  .dock__progress i { background: Highlight !important; }
+  .contents { outline: 1px solid CanvasText; }
+  .contents__handle { background: CanvasText !important; }
+  .contents__link[aria-current], .lang__link[aria-current="true"], .pace__choices .button[aria-pressed="true"],
+  .choice__input:checked + .choice__text { outline: 3px solid Highlight; outline-offset: -3px; }
+  :is(.contents__link[aria-current], .lang__link[aria-current="true"], .pace__choices .button[aria-pressed="true"]):focus-visible,
+  .choice__input:checked:focus-visible + .choice__text { outline: 8px double Highlight; outline-offset: -3px; }
+  .choice__text { border-color: Canvas !important; }
+  .yours__looks .choice__text { border-color: CanvasText !important; }
+  .choice__input:not(:checked):focus-visible + .choice__text { outline-color: Highlight; }
+
+  /* ---- cover: the books keep their pictures ---- */
+  .spine__cover, .flyer__cover { forced-color-adjust: none; }
+  .spine:focus-visible .spine__body::after { border: 4px solid Highlight; }
+
+  /* ---- chapters ---- */
+  .shelf-row__book, .queue-cover { forced-color-adjust: none; }
+  .shelf-row::after, .shelf-row[aria-pressed="true"] .shelf-row__dot::after { background: Highlight !important; }
+  .shelf-row:not([aria-pressed="true"]) .shelf-row__dot::after { background: Canvas !important; }
+  .files__folder > svg { color: inherit !important; }
+  .place__track > i { border: 3px solid Highlight; background: Canvas !important; }
+  .place__track label:has(:focus-visible) { outline-color: Highlight; }
+  .accent__swatch { forced-color-adjust: none; box-shadow: 0 0 0 1px CanvasText !important; }
+  .accent__input:checked + .accent__swatch { box-shadow: 0 0 0 3px Canvas, 0 0 0 7px Highlight !important; }
+  .accent__input:focus-visible + .accent__swatch { outline-color: CanvasText; outline-offset: 9px; }
+  .language:not([aria-pressed="true"]) { text-decoration-line: none; }
+  .language[aria-pressed="true"] { text-decoration: underline 3px; }
+  .week__bar { outline: 1px solid CanvasText; background: Canvas !important; }
+  .week__bar > i { background: CanvasText !important; }
+  .week__day[data-today] .week__bar > i { background: Highlight !important; }
+  .setup__row::after, .setup__value > i { background: Highlight !important; }
+}

@@ -1,0 +1,152 @@
+/* New shelf, the shelf editor, new category, the Categories screen. Values from K/ui/ShelvesUi.kt, CollectionsScreen.kt and
+   NewCategorySheet.kt, 1 dp = 1 px. Loaded with them, by library/organize.parts.js. */
+
+/* ---------- the forms at the foot of the screen ---------- */
+
+.org-form.ap-sheet > .ap-sheet-body { padding-top: 16px; }
+.org-body { min-height: 0; max-height: 690px; padding: 0 22px 32px; overflow: hidden auto; scrollbar-width: none; }
+.org-editor .org-body { max-height: 720px; padding: 0 20px 34px; }
+.org-body::-webkit-scrollbar, .org-list::-webkit-scrollbar, .org-new-body::-webkit-scrollbar { display: none; }
+.org-mono { font: 400 12px/20px var(--ap-mono); letter-spacing: 1.4px; color: var(--app-muted); }
+.org-section { margin: 28px 0 10px; }
+.org-title { margin-top: 5px; font-size: 23px; line-height: 28px; }
+.org-title.is-medium { margin: 6px 0 18px; font-size: 22px; line-height: 27px; }
+.org-help { margin: 6px 0 14px; font-size: 12px; line-height: 17px; color: var(--app-muted); }
+.org-count { font: 400 12px/20px var(--ap-mono); color: var(--app-muted); }
+.org-title + .org-count { margin-top: 8px; }
+.org-wrong { margin-top: 8px; line-height: 20px; color: var(--app-error); }
+.org-section + .org-wrong { margin: 0 0 8px; }
+.org-wrong:empty, .org-error:empty { display: none; }
+.org-error { padding: 8px 0 0; line-height: 20px; color: var(--app-error); overflow-wrap: anywhere; }
+.org-fields .org-error { padding: 4px 16px 0; font-size: 11px; line-height: 16px; }
+.org-fields { margin-top: 16px; }
+.org-fields > .org-mono { margin: 18px 0 8px; }
+.ap-field.is-bare { padding-top: 0; }
+.org-wide { display: flex; align-items: center; justify-content: center; width: 100%; }
+.org-next { margin-top: 18px; }
+.org-pair { display: flex; flex-wrap: wrap; gap: 12px 10px; margin-top: 24px; }
+.org-pair > button { flex: 1 1 0; min-width: 0; padding-inline: 12px; }
+.org-category-form .org-pair { margin-top: 18px; }
+.org-category-form [data-ref="choice"] { margin-top: 12px; }
+
+.org-kinds { display: flex; gap: 7px; }
+.org-kinds > button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 6px 4px; border: 1px solid var(--app-outline); border-radius: 10px; font-size: 12px; line-height: 20px; text-align: center; overflow-wrap: anywhere; }
+.org-kinds > [aria-checked="true"] { border-color: var(--app-accent); background: rgb(from var(--app-accent) r g b / .12); }
+.org-kinds > button:is(:active, .is-pressed) { background-image: linear-gradient(rgb(from var(--app-ink) r g b / .1) 0 0); }
+.org-colors { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 0; }
+.org-colors > button { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid transparent; border-radius: 50%; background-origin: border-box; }
+.org-colors > button > .ap-icon { visibility: hidden; }
+.org-colors > [aria-checked="true"] { border-color: var(--app-ink); }
+.org-colors > [aria-checked="true"] > .ap-icon { visibility: visible; }
+
+/* ---------- the editor ---------- */
+
+.org-form-head { display: flex; align-items: center; }
+.org-form-head > p { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.org-editor .org-mono + .org-count { margin: 3px 0 15px; }
+.org-editor .org-fields { margin-top: 0; }
+.org-editor .org-fields > .org-mono { margin-top: 16px; }
+.org-save { margin: 18px 0 16px; }
+.org-entry { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 16px 0; border-top: 1px solid var(--app-divider); }
+.org-entry > span { flex: 1; min-width: 0; }
+.org-entry > span > span { display: block; line-height: 20px; }
+.org-entry > span > span + span { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--app-muted); }
+.org-entry > .ap-icon { flex: none; color: var(--app-muted); }
+.org-danger { margin-top: 20px; padding: 14px; border: 1px solid rgb(from var(--app-error) r g b / .35); border-radius: 14px; background: rgb(from var(--app-error) r g b / .04); font-size: 12px; line-height: 17px; color: var(--app-muted); }
+.org-danger > button { margin-top: 12px; font-size: 14px; }
+.org-danger > button:not([aria-disabled="true"]) { color: var(--app-error); }
+.org-danger > button + p { line-height: 20px; }
+
+.org-folder { margin-bottom: 8px; padding: 11px; border: 1px solid var(--app-outline); border-radius: 12px; background: var(--app-surface); }
+.org-folder-head, .org-draft { display: flex; align-items: center; gap: 8px; }
+:is(.org-folder-head, .org-draft) > span:first-child { flex: 1; min-width: 0; }
+:is(.org-folder-head, .org-draft) > span:first-child > span { display: block; font-size: 12px; line-height: 20px; color: var(--app-muted); }
+:is(.org-folder-head, .org-draft) > span:first-child > .ap-serif { font-size: 14px; color: var(--app-ink); overflow-wrap: anywhere; }
+.org-draft > span:first-child > .org-known { font: 400 12px/20px var(--ap-mono); color: var(--app-accent-text); }
+.org-folder-head > .org-count { flex: none; }
+.org-off { margin-top: 6px; font-size: 12px; line-height: 20px; color: var(--app-muted); }
+.ap-switch-row.org-watch { line-height: 20px; color: var(--app-muted); }
+.ap-switch-row.org-watch > span { top: 0; }
+.ap-switch-row.org-watch > span > span { margin: 0; font-size: 14px; line-height: 20px; }
+.ap-switch-row.org-watch > span > span + span { margin-top: 2px; font-size: 12px; line-height: 20px; }
+.org-folder-acts { display: flex; flex-direction: column; align-items: flex-start; }
+.org-folder-acts > button { font-size: 12px; }
+.org-folder-acts > [data-act="editor-split"] { font-size: 14px; text-align: start; }
+.org-folder-acts > .is-danger { align-self: flex-end; }
+.org-none { margin-bottom: 8px; padding: 16px; border: 1px solid var(--app-outline); border-radius: 12px; font-size: 12px; line-height: 16px; color: var(--app-muted); }
+
+.org-new { display: flex; align-items: flex-start; gap: 8px; margin-top: 4px; }
+.org-new > div { flex: 1; min-width: 0; }
+.org-new > button { min-height: 56px; border-radius: 28px; }
+/* Compose breaks a long hint into two lines; an <input> cannot, so on the narrowest phone it is set smaller and stays whole. */
+@container ap-layer (max-width: 339.9px) { .org-new input::placeholder { font-size: 11.5px; } }
+
+.org-undos { flex: none; display: grid; gap: 8px; max-height: 280px; padding: 12px 20px; overflow: hidden auto; scrollbar-width: none; }
+.org-undo { display: flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid rgb(from var(--app-accent) r g b / .4); border-radius: 13px; background: var(--app-surface); font-size: 12px; line-height: 20px; }
+.org-undo > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.org-leaving { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 14px; border-radius: 12px; background: var(--app-inverse-surface); color: var(--app-inverse-ink); line-height: 20px; }
+.org-leaving > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.org-leaving b { display: block; font-weight: 600; }
+.org-leaving span > span { font-size: 12px; opacity: .75; }
+.org-leaving > button { border-color: rgb(from var(--app-inverse-ink) r g b / .5); color: inherit; }
+
+/* The app's AlertDialog with answers of its own: ask() */
+.ap-dialog.is-free.org-ask { width: min(100% - 48px, 312px); border-radius: 28px; background: var(--app-soft); }
+.ap-dialog.org-ask > .ap-dialog-free.ap-dialog-free { padding: 24px; }
+.org-ask .ap-dialog-actions { gap: 0 8px; }
+
+/* ---------- Categories ---------- */
+
+.org-screen { display: flex; flex-direction: column; height: 100%; padding-top: 20px; }
+.org-head { flex: none; display: flex; flex-wrap: wrap; align-items: center; padding: 0 20px; }
+.org-head-text { flex: 1; min-width: 0; padding: 0 12px; }
+.org-head-text > p + p { font-size: 10px; line-height: 20px; letter-spacing: 1px; color: var(--app-muted); }
+.org-message:not(:empty) { flex: none; padding: 4px 20px; line-height: 20px; color: var(--app-accent-text); }
+.org-empty { padding: 32px; }
+.org-empty > p + p { margin-top: 8px; line-height: 20px; color: var(--app-muted); }
+.org-list { flex: 1; min-height: 0; padding: 10px 20px 24px; overflow: hidden auto; scrollbar-width: none; }
+.org-cards { display: grid; gap: 8px; }
+.org-editor .org-cards { margin: 4px 0 8px; }
+.org-card { min-width: 0; padding: 14px; border-radius: 12px; background: var(--app-surface); }
+.org-card-row { display: flex; align-items: center; }
+.org-swatch { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; background: rgb(from var(--c) r g b / .18); }
+.org-swatch::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.org-card-text { flex: 1; min-width: 0; padding: 0 12px; }
+.org-card-text > span { display: block; font-size: 10px; line-height: 20px; color: var(--app-muted); }
+.org-card-text > .ap-t-title-medium { font-size: 15px; color: var(--app-ink); overflow-wrap: anywhere; }
+.org-card-row > .ap-glyph-btn + .ap-glyph-btn { margin-inline-start: 8px; }
+.org-card-row > .is-danger { color: var(--app-error); }
+.org-preview { display: flex; align-items: center; gap: 8px; padding: 8px 0; line-height: 20px; }
+.org-preview > i { flex: none; width: 16px; height: 16px; border-radius: 50%; }
+.org-preview > span { min-width: 0; overflow-wrap: anywhere; }
+.org-card-acts { display: flex; gap: 8px; }
+
+.org-new-body { min-height: 0; padding: 10px 22px 32px; overflow: hidden auto; scrollbar-width: none; }
+.org-new-body > .ap-t-headline-small { margin: 5px 0 16px; }
+.org-new-body > .ap-eyebrow:not(:first-child) { margin: 18px 0 10px; }
+.org-new-body > .org-pair { gap: 8px 10px; margin-top: 22px; }
+
+@container ap-safe (max-width: 359.9px) { /* AppTheme.rememberStackedActions */
+  .org-head > .ap-filled { margin: 6px 0 6px auto; }
+  .org-head-text { flex-basis: calc(100% - 60px); }
+  .org-list .org-card-row { flex-wrap: wrap; }
+  .org-list .org-card-text { flex-basis: calc(100% - 60px); padding-inline-end: 0; }
+  .org-list .org-card-row > .is-accent { margin-inline-start: auto; }
+}
+@container ap-layer (max-width: 359.9px) {
+  .org-section { margin-top: 12px; }
+  .org-pair > button { flex-basis: 100%; }
+  .org-folder-head, .org-new { flex-wrap: wrap; }
+  :is(.org-folder-head > span:first-child, .org-new > div) { flex-basis: 100%; }
+  .org-new > button { flex: 1; }
+}
+@media (hover: hover) and (pointer: fine) { .org-entry:hover { background: rgb(from var(--app-ink) r g b / .05); } }
+.org-entry:is(:active, .is-pressed) { background: rgb(from var(--app-ink) r g b / .1); }
+.ap-root .org-entry:focus-visible { outline-offset: -2px; } /* at the edge of what scrolls */
+.org-category-form .ap-field input::placeholder { font-size: 14px; } /* the Polish example fits in one line */
+.org-body input:placeholder-shown { text-overflow: ellipsis; }
+@container ap-layer (max-width: 339.9px) { .org-category-form .ap-field input::placeholder { font-size: 11.5px; } }
+@media (forced-colors: active) {
+  .org-kinds > [aria-checked="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .org-preview > i { forced-color-adjust: none; }
+}

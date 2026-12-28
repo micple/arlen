@@ -1,0 +1,269 @@
+/* Chapter 8. Words, phone, controls: three columns on a wide window, all in one view, so the hand
+   and what it changes are seen together. One column below: looks, phone, languages. */
+#yours {
+  --language-size: 1.1875rem;
+  --phone-height: 752px; /* with its note line (kit-api.md); shorter than usual, between the controls above and below it */
+  --spread-gap: 24px;
+  --spread-looks: 162px;
+  --spread-foot: 32px; /* the phone's note line: the looks end where the phone does, above the dock */
+  --spread-below: 500px;
+  --stage-min: 1999px; /* measured at every width by tools/reports/chrome/yours-size.mjs; the languages wrap to more lines on narrow windows */
+}
+@media (min-width: 360px) { #yours { --stage-min: 1867px; } }
+@media (min-width: 410px) { #yours { --stage-min: 1779px; } }
+@media (min-width: 540px) { #yours { --stage-min: 1603px; } }
+@media (min-width: 700px) { #yours { --phone-height: var(--stage-phone); } }
+#yours .chapter__stage { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 40px; }
+#yours .chapter__stage--phone:empty::before { height: calc(var(--phone-height) - 32px); max-height: 100%; }
+
+.yours__phone { width: 100%; max-width: 410px; margin-inline: auto; --ap-shadow: 0 32px 64px -24px rgb(90 50 20 / .38); }
+[data-theme="dark"] .yours__phone { --ap-shadow: 0 0 transparent; }
+
+.yours__looks { container-type: inline-size; }
+@container (max-width: 17.4rem) { /* the browser's text size raised: the chosen colour's name stands beside the label, as on a narrow column */
+  .yours__looks .choice { flex-wrap: wrap; }
+  .yours__looks .accent__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .yours__looks .yours__name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+  .yours__looks .yours__chosen { display: inline; }
+}
+.yours__name { margin-bottom: 8px; font: 500 var(--text-ui) / 1.4 var(--font-player); font-variation-settings: normal; }
+.yours__looks .choice { gap: 8px; margin-bottom: 24px; }
+.yours__looks .choice__text { border-color: var(--page-outline); } /* as the app draws a row of choices */
+.yours__looks .choice__input:checked + .choice__text { border-color: var(--page-accent-text); }
+
+/* ---------- accents ---------- */
+
+/* Five equal steps whatever the names. Swatch and name share a centre line, so the long Polish names stay apart. */
+.accents { --swatch-edge: var(--page-outline); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 460px; }
+.accent { position: relative; display: grid; grid-template-columns: 100%; justify-items: center; gap: 10px; cursor: pointer; }
+.accent__input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.accent__swatch {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--app-accent);
+  color: var(--app-on-accent);
+  box-shadow: 0 0 0 1.5px var(--swatch-edge); /* raw Amber on Paper is 1.9:1; the edge carries the shape */
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.accent:active .accent__swatch { transform: scale(0.97); }
+.accent__check { opacity: 0; transition: opacity var(--dur-small) var(--ease-out); }
+.accent__name {
+  color: var(--page-muted);
+  font: 500 0.8125rem / 1.3 var(--font-player);
+  font-variation-settings: normal;
+  white-space: nowrap; /* wider than its fifth, it reaches over both edges alike */
+  -webkit-user-select: none;
+  user-select: none;
+}
+.accent__input:checked + .accent__swatch { box-shadow: 0 0 0 3px var(--page-bg), 0 0 0 5px var(--page-ink); }
+.accent__input:checked + .accent__swatch .accent__check { opacity: 1; }
+.accent__input:checked ~ .accent__name { color: var(--page-ink); }
+.accent__input:focus-visible + .accent__swatch { outline: 3px solid var(--focus); outline-offset: 7px; }
+
+.yours__chosen { display: none; color: var(--page-muted); }
+/* Room for "Bursztynowy" and "Szałwiowy" side by side */
+@media (max-width: 409.98px) {
+  .accent__name { font-size: 0.71875rem; }
+}
+@media (max-width: 359.98px) { .accent__name { font-size: 0.6875rem; } }
+
+/* ---------- languages ---------- */
+
+.yours__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.yours__head .yours__name { margin: 0; }
+
+/* One voice for 52 names: Inter ships Latin, Greek and Cyrillic. The six others come from the visitor's system,
+   in this order, so both Chinese names and the Japanese one share a face. No system has one face for all of them. */
+.yours__list {
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  font-variation-settings: normal;
+  font-size: var(--language-size);
+  line-height: 2.75rem;
+  color: var(--page-muted);
+  text-wrap: wrap;
+}
+/* Until the names have their typeface they keep still and unseen; a line more or less moves nothing below, the room is reserved. */
+.yours__list.is-setting { height: 0; visibility: hidden; }
+.yours__piece { white-space: nowrap; }
+.language {
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--page-ink);
+  font: inherit;
+  white-space: normal; /* only where a name is wider than the whole line */
+  text-align: start;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.24em;
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), color var(--dur-small) var(--ease-out), text-decoration-color var(--dur-small) var(--ease-out);
+}
+.language:active { transform: scale(0.97); }
+.language[aria-pressed="true"] { color: var(--page-accent-text); text-decoration-color: currentColor; }
+.language:focus-visible { outline-offset: -2px; border-radius: 4px; }
+.yours__back {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--page-outline);
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--page-ink);
+  font: 600 var(--text-ui) / 1.2 var(--font-player);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-small) var(--ease-out), background-color var(--dur-small) var(--ease-out), visibility 0s;
+}
+.yours__back:active { transform: scale(0.97); }
+/* Its place is kept, so choosing a language moves nothing. */
+.yours__back.is-idle { opacity: 0; visibility: hidden; transition-delay: 0s, 0s, 0s, var(--dur-small); }
+
+/* ---------- touch dot ---------- */
+
+.yours__touch { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.yours__dot { position: absolute; top: 0; left: 0; width: 0; height: 0; transition: transform var(--dur-story) var(--ease-in-out); }
+.yours__dot::before {
+  content: "";
+  position: absolute;
+  inset: -20px auto auto -20px;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgb(255 255 255 / .85);
+  border-radius: 50%;
+  background: rgb(255 242 223 / .5);
+  box-shadow: 0 0 0 1px rgb(40 20 10 / .45);
+  opacity: 0;
+  transition: transform var(--dur-press) var(--ease-out), opacity var(--dur-small) var(--ease-out);
+}
+.yours__dot[data-shown]::before { opacity: 1; }
+.yours__dot[data-down]::before { transform: scale(0.9); }
+
+@media (hover: hover) and (pointer: fine) {
+  .language:hover { text-decoration-color: currentColor; }
+  .yours__back:hover { background: var(--page-surface); }
+  .accent:hover .accent__name { color: var(--page-ink); }
+}
+
+/* From 700 px (contract R6), and on touch screens until all 52 names at 44 px a line fit beside the phone: words and looks beside the phone, in one window; the languages under both.
+   The stage covers the whole spread and shares its grid, so the looks can stand under the words. */
+@media (min-width: 700px) and (max-width: 1199.98px), (min-width: 1200px) and (max-width: 1365.98px) and (pointer: coarse), (min-width: 1366px) and (max-height: 959.98px) and (pointer: coarse) {
+  @supports (grid-template-columns: subgrid) {
+    /* The rows have their heights before anything stands in them, so mounting the stage moves no word. */
+    #yours .chapter__inner {
+      grid-template:
+        minmax(min-content, calc(var(--phone-height) - var(--spread-gap) - var(--spread-looks) - var(--spread-foot)))
+        minmax(calc(var(--spread-looks) + var(--spread-foot)), auto)
+        minmax(var(--spread-below), auto)
+        / minmax(324px, 1fr) minmax(0, var(--phone-column));
+      align-content: start;
+      gap: var(--spread-gap) var(--gap);
+    }
+    #yours .chapter__words { position: relative; z-index: 1; grid-area: 1 / 1; align-self: end; }
+    #yours .chapter__stage { grid-area: 1 / 1 / 4 / 3; grid-template: subgrid / subgrid; align-self: stretch; gap: inherit; min-height: 0; }
+    #yours .yours__looks { grid-area: 2 / 1; align-self: start; }
+    #yours .yours__phone { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+    #yours .yours__languages { grid-area: 3 / 1 / 4 / 3; margin-top: 16px; }
+    #yours .chapter__stage--phone:empty::before { left: auto; right: 0; width: var(--phone-column); translate: none; }
+    #yours { --stage-min: 0px; }
+    #yours .chapter__inner { min-height: calc(var(--phone-height) + var(--spread-gap) + var(--spread-below)); } /* the phone and the languages under it */
+  }
+  #yours .yours__list { columns: 2; column-gap: 32px; } /* a line of names stays short enough to read */
+  /* Without a height, columns would put every line in a column of its own, 6000px to the side. */
+  @media (max-width: 1199.98px) { #yours .yours__list.is-setting { columns: auto; } }
+  #yours .yours__looks .choice { gap: 6px; margin-bottom: 16px; }
+  #yours .yours__looks .choice__text { padding-inline: 11px; }
+}
+@media (min-width: 700px) and (max-width: 1199.98px) and (max-height: 859.98px), (min-width: 1200px) and (max-width: 1365.98px) and (max-height: 759.98px) and (pointer: coarse) {
+  #yours { --spread-gap: 14px; --spread-looks: 152px; }
+  #yours .yours__looks .choice { margin-bottom: 10px; }
+  #yours .yours__name { margin-bottom: 6px; }
+  #yours .accent { gap: 7px; }
+}
+/* What the languages take, line by line. Touch, then mouse. */
+@media (min-width: 720px) { #yours { --spread-below: 456px; } }
+@media (min-width: 812px) { #yours { --spread-below: 412px; } }
+@media (min-width: 868px) { #yours { --spread-below: 368px; } }
+@media (min-width: 1072px) { #yours { --spread-below: 334px; } }
+@media (min-width: 1264px) { #yours { --spread-below: 280px; } }
+@media (min-width: 700px) and (max-height: 519.98px) { #yours { --spread-below: 426px; } } /* here the words are taller than the phone */
+@media (min-width: 868px) and (max-height: 519.98px) { #yours { --spread-below: 368px; } }
+@media (min-width: 700px) and (pointer: fine) { #yours { --spread-below: 381px; } }
+@media (min-width: 720px) and (pointer: fine) { #yours { --spread-below: 347px; } }
+@media (min-width: 768px) and (max-width: 1199.98px) and (pointer: fine) { #yours { --phone-height: min(852px, var(--stage-phone)); } } /* the column holds no larger one */
+@media (min-width: 812px) and (pointer: fine) { #yours { --spread-below: 314px; } }
+@media (min-width: 868px) and (pointer: fine) { #yours { --spread-below: 281px; } }
+@media (min-width: 1072px) and (pointer: fine) { #yours { --spread-below: 248px; } }
+@media (max-height: 739.98px) { #yours { --spread-foot: 0px; } }
+@media (min-width: 820px) { #yours { --spread-looks: 189px; } }
+@media (min-width: 820px) and (max-width: 1199.98px) and (max-height: 859.98px), (min-width: 1200px) and (max-width: 1365.98px) and (max-height: 759.98px) and (pointer: coarse) { #yours { --spread-looks: 176px; } }
+/* The narrow column has no room for five names. As in the app's own settings, the chosen one stands beside the label. */
+@media (min-width: 700px) and (max-width: 819.98px) {
+  .accent__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .yours__chosen { display: inline; }
+  #yours .yours__name { display: flex; justify-content: space-between; }
+}
+
+@media (min-width: 1024px) { #yours .yours__phone:has([data-frame="bare"]) { max-width: var(--phone-wide); } }
+/* The languages end lower than a phone does, and chapter 8 begins with its phone: the same paper between them as around the other chapters. */
+@media (min-width: 1024px) and (max-width: 1199.98px) { #yours { --chapter-bottom: calc(var(--space-chapter) / 2 + 32px); } }
+
+/* The full spread: words, phone, controls, all in one window */
+@media (min-width: 1200px) and (pointer: fine), (min-width: 1366px) and (min-height: 960px) {
+  #yours { --language-size: 1.0625rem; --stage-min: 890px; }
+  /* The words get the width of their longest line, "po swojemu", at the common title size; the rest is the stage's. */
+  #yours .chapter__inner { grid-template-columns: calc(var(--text-title) * 5.95) minmax(0, 1fr); }
+  #yours .chapter__words { grid-column: 1; }
+  #yours .chapter__showcase { min-height: 83px; } /* the caption stands under the button */
+  #yours .chapter__stage {
+    grid-column: 2;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    gap: 0 clamp(28px, 4vw, 56px);
+  }
+  #yours .yours__looks { grid-area: 2 / 2; }
+  #yours .yours__languages { grid-area: 3 / 2; margin-top: 32px; }
+  #yours .yours__phone { grid-area: 1 / 1 / 5 / 2; align-self: start; width: auto; }
+  #yours .yours__phone:has([data-frame="bare"]) { width: var(--phone-wide); }
+  #yours .chapter__stage--phone:empty::before { left: 25%; }
+}
+@media (min-width: 1200px) { /* here the list's height places the looks above it; 14 lines on touch screens */
+  .yours__list.is-setting { height: auto; }
+}
+@media (min-width: 1366px) and (min-height: 960px) and (pointer: coarse) {
+  .yours__list.is-setting { max-height: 616px; }
+}
+@media (min-width: 700px) and (pointer: fine) {
+  #yours .yours__list { line-height: 1.75; }
+  #yours .language { min-width: 0; min-height: 0; }
+  #yours .yours__back { min-height: 32px; padding-inline: 14px; }
+}
+@media (min-width: 1200px) and (pointer: fine) {
+  #yours { --stage-min: max(588px, min(896px, 100svh - 112px)); }
+}
+/* A low window: the controls still fit beside the phone, above the dock. */
+@media (min-width: 1200px) and (max-height: 859.98px) and (pointer: fine) {
+  #yours { --language-size: 0.9375rem; }
+  #yours .yours__languages { margin-top: 10px; }
+  #yours .yours__looks .choice { margin-bottom: 12px; }
+  #yours .yours__looks .choice__text { padding-inline: 11px; }
+  #yours .yours__name { margin-bottom: 6px; }
+  #yours .yours__head .yours__name { margin-bottom: 0; }
+  #yours .yours__list { line-height: 1.6; }
+}
+
+@media (min-width: 1200px) and (max-width: 1439.98px) { .accent__name { font-size: 0.75rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .accent__swatch, .language, .yours__back, .yours__dot { transition-property: opacity, background-color; }
+  .accent:active .accent__swatch, .language:active, .yours__back:active, .yours__dot[data-down]::before { transform: none; }
+}
+
+@media (min-width: 1200px) and (max-width: 1365.98px) and (min-height: 860px) and (pointer: fine) { #yours .yours__languages { margin-top: 20px; } }
+@media (min-width: 1366px) and (min-height: 960px) and (pointer: coarse) { #yours { --land: 36px; } #yours .yours__languages { margin-top: 16px; } }
+/* On a low touch screen the colours end below the phone. */
+@media (min-width: 1200px) and (max-height: 759.98px) and (pointer: coarse) { #yours { --land: 12px; } }
