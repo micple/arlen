@@ -6,8 +6,10 @@ const PRIVACY = { en: 'Privacy policy', pl: 'Polityka prywatności' };
 
 function link(href, label) {
   const a = document.createElement('a');
-  a.href = href;
-  const render = () => { a.textContent = typeof label === 'string' ? label : t(label); };
+  const render = () => {
+    a.href = typeof href === 'string' ? href : t(href);
+    a.textContent = typeof label === 'string' ? label : t(label);
+  };
   render();
   onLang(render);
   return a;
