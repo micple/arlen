@@ -43,9 +43,6 @@
   #chapters :is(.chapter__stage, .chapter__still) { grid-column: 1; grid-row: 1; }
   .js #chapters:not(.is-ready) .chapter__text { padding-bottom: calc(var(--marks-gap) + var(--marks-h)); }
 }
-@media (max-width: 379.98px), (min-width: 700px) and (max-width: 1023.98px) { /* a narrow column: the title takes two lines */
-  #chapters { --marks-title: 4rem; }
-}
 @media (min-width: 1024px) {
   #chapters .chapter__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   #chapters .chapter__words { grid-column: 7 / -1; padding-bottom: 32px; } /* the phone's empty note line: centred on what is seen */
@@ -78,9 +75,4 @@
 @container (max-width: 17.4rem) {
   .marks__row > button { grid-template-columns: 12px minmax(0, 1fr); }
   .marks__name { grid-column: 2; white-space: normal; overflow-wrap: anywhere; }
-}
-/* On 390 and 393 px phones the Polish aside sat 1 px from taking a line less, and did so between the arrivals of its two
-   font files: the phone under it jumped 29 px. Now its lines break alike whichever file comes first. */
-@media (max-width: 699.98px) {
-  :lang(pl) #chapters .chapter__aside { padding-inline-end: 6px; }
 }

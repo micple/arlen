@@ -2,6 +2,7 @@
  * A plain Android home screen, to show Arlen being closed and opened again.
  * The other icons are neutral drawings of our own; only Arlen's responds.
  */
+import { keyOf } from '../edition.js';
 import { registerScreen } from '../phone.js';
 import { onTap, render, setText } from '../dom.js';
 
@@ -31,7 +32,7 @@ registerScreen('launcher', {
   </div>
 </div>`);
     // "Screen on launch" (screens/settings.js keeps it). A demonstration has its own script.
-    const first = () => { try { return !phone.scripting && JSON.parse(localStorage.getItem('arlen-site:settings:v1'))?.start === 'library' ? 'library' : 'player'; } catch { return 'player'; } };
+    const first = () => { try { return !phone.scripting && JSON.parse(localStorage.getItem(keyOf('arlen-site:settings:v1')))?.start === 'library' ? 'library' : 'player'; } catch { return 'player'; } };
     onTap(ui.arlen, () => phone.show(first(), { transition: 'app' }));
     const tell = () => {
       const now = new Date();

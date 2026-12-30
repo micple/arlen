@@ -1,5 +1,6 @@
 /**
  * Two languages, both in index.html by the same keys: English in the elements, Polish in #polish (pl.js).
+ * A page with a library, index.html, is loaded again when the language changes (turn.js); the others change their words in place.
  * On a Polish visit the page's last inline script has put the Polish in already and left the English in arlenEnglish.
  *
  *   [data-i18n="key"]                         → the element's text (the element must hold text only)
@@ -13,6 +14,7 @@
  */
 import polish from './pl.js';
 import { prefs } from './prefs.js';
+import { turnPages } from './turn.js';
 
 const english = new Map(Object.entries(window.arlenEnglish ?? {}));
 const listeners = new Set();
@@ -99,6 +101,7 @@ function show(wanted) {
 capture(document);
 
 show(prefs.get().siteLang);
+if (document.querySelector('meta[name="arlen-audio-base-pl"]')) turnPages();
 export const ready = Promise.resolve();
 
 prefs.subscribe((next, prev) => {

@@ -5,6 +5,7 @@
  */
 import { onTap, registerSheet, render, setAttr, setDisabled, setText } from '../index.js';
 import { chooseFolder, leavingCard, shelfFields } from './organize.parts.js';
+import { folderLang } from './folders.js';
 import { cleanName, libraryFor } from './store.js';
 
 registerSheet('new-shelf', {
@@ -34,7 +35,7 @@ registerSheet('new-shelf', {
       for (const folder of draft.folders) {
         const row = document.createElement('div');
         row.className = 'org-folder org-draft';
-        const r = render(row, `<span><span class="ap-serif" data-ref="name" lang="en"></span><span class="ap-ellipsis" dir="ltr" lang="en" data-ref="where"></span><span class="org-known" data-ref="known">${t('shelves_already_scanned')}</span></span><button type="button" class="ap-btn ap-text-btn" data-act="creator-remove" data-ref="remove">${t('action_remove')}</button>`);
+        const r = render(row, `<span><span class="ap-serif" data-ref="name" lang="${folderLang(folder)}"></span><span class="ap-ellipsis" dir="ltr" lang="${folderLang(folder)}" data-ref="where"></span><span class="org-known" data-ref="known">${t('shelves_already_scanned')}</span></span><button type="button" class="ap-btn ap-text-btn" data-act="creator-remove" data-ref="remove">${t('action_remove')}</button>`);
         setText(r.name, folder);
         setText(r.where, lib.pathOf(folder));
         r.known.hidden = !lib.foldersOf('all').some((x) => x.name === folder);

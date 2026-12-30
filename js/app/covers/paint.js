@@ -3,7 +3,6 @@
  * Which cover: covers.of(book) in store.js. How it looks: "covers" in css/app/app.css. API: docs/spec2/api-skin.md.
  */
 import { design, designUrl } from './designs.js';
-import { BOOKS } from '../books.js';
 import { fontsFor, lettering, prime } from './lettering.js';
 import { jacketTitle, sceneOf, sceneUrl } from './scenes.js';
 import { covers } from './store.js';
@@ -29,13 +28,17 @@ function fetchPicture(url) {
 }
 const here = (url) => { const known = pictures.get(url); return known && known !== 'missing' && !(known instanceof Promise) ? known : null; };
 
-/** Pictures are asked for only when their element comes near the window, also inside a phone's own scrolling list. */
+/** Pictures are asked for, and titles lettered, only when their element comes near the window, also inside a phone's own scrolling list: a library of a hundred books draws the dozen in sight. */
 const near = new IntersectionObserver((entries) => {
+  const due = [];
   for (const { target, isIntersecting, boundingClientRect: box } of entries) {
     if (!isIntersecting) continue;
     near.unobserve(target);
+    const mine = slots.get(target);
+    if (mine?.unlettered) due.push([target, mine]);
     putPicture(target, Math.min(box.width, box.height * PAGE));
   }
+  if (due.length) letter(due);
 }, { rootMargin: '300px', scrollMargin: '300px' });
 
 const addressOf = (mine, size) => mine.look.picture ?? designUrl(mine.look.design, size);
@@ -64,12 +67,18 @@ function show(el, { jacket, look }, url, { ratio }) {
   el.dataset.art = '';
 }
 
-let primed = false;
+/** The words of covers that came into sight together, [element, its slot] each: measured in one go, once their fonts are here. */
+function letter(due) {
+  for (const [, mine] of due) mine.unlettered = false;
+  const write = () => {
+    const still = due.filter(([el, mine]) => slots.get(el) === mine).map(([, mine]) => [mine.jacket, design(mine.look.design), mine.book]);
+    prime(still.map(([, { style }, { title, author }]) => ({ style, title, author })));
+    for (const one of still) words(...one);
+  };
+  const wait = fontsFor(due.map(([, { book }]) => `${book.title} ${book.author ?? ''}`).join(' '));
+  if (wait) wait.then(write); else write();
+}
 function words(jacket, look, book) {
-  if (!primed) { // the first cover brings the widths for all of the library's
-    primed = true;
-    prime(BOOKS.map((b) => ({ title: b.title, author: b.author, style: design(covers.of(b).design)?.style })));
-  }
   const { title = '', author = '' } = book;
   const svg = (small) => `<svg class="cv-words${small ? ' is-small' : ''}" viewBox="0 0 300 422" fill="${look.ink}" focusable="false">${lettering(look, title, small ? '' : author)}</svg>`;
   jacket.insertAdjacentHTML('beforeend', author ? svg(false) + svg(true) : svg(false));
@@ -113,8 +122,7 @@ function paint(el, book, opts, old) {
       const chosen = design(look.design);
       if (chosen.tint) jacket.style.setProperty('--cv-tint', chosen.tint);
       if (opts.words !== false) {
-        const wait = fontsFor(`${book.title} ${book.author ?? ''}`);
-        if (wait) wait.then(() => { if (slots.get(el) === mine) words(jacket, chosen, book); }); else words(jacket, chosen, book);
+        if (old && !old.unlettered) letter([[el, mine]]); else mine.unlettered = true; // one that is in sight changes at once
       }
     }
     const ready = (look.picture ? [null] : ['l', 'm', 's']).map((size) => addressOf(mine, size)).find(here);

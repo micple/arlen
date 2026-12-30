@@ -9,13 +9,14 @@
  * Where a card stands: PLACES. The screens draw empty elements with data-tip-place for them.
  */
 import './screens/guide.strings.js';
+import { keyOf } from './edition.js';
 import { allPhones, announce, engine, icon, isRehearsing, onTap, registerRehearsable, render, setText } from './index.js';
 import { libraryFor } from './library/store.js';
 import { styles } from './styles.js';
 
 await styles('guide');
 
-const KEY = 'arlen-site:guide:v1';
+const KEY = keyOf('arlen-site:guide:v1');
 const TIPS = ['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8'];
 const LESSONS = Array.from({ length: 9 }, (_, i) => `l${i + 1}`);
 const MOST = 2; // different tips in one visit

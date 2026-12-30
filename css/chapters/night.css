@@ -87,8 +87,8 @@
   #night { --phone-height: var(--stage-phone); --stage-min: var(--phone-height); }
   #night .night__scene { height: calc(var(--phone-height) - 32px); }
   #night .chapter__words { grid-column: 1 / 5; grid-row: 1; }
-  /* Room for the caption under the button: the words are centred and must not move when it speaks. */
-  #night .chapter__showcase { min-height: 105px; }
+  /* Room for the invitation, beside the button or under it: the words are centred and must not move when it arrives. */
+  #night .chapter__showcase { min-height: 63px; }
   #night .chapter__stage { grid-column: 5 / -1; grid-row: 1; grid-template: 1fr auto auto 1fr / repeat(8, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 0; }
   #night .chapter__still { grid-column: 5 / 9; }
   #night .night__phone { grid-area: 1 / 1 / 5 / 6; }
@@ -107,9 +107,9 @@
   #night :is(.night__meter, .night__controls) { grid-column-start: 5; }
   #night .night__line { min-height: 2.8em; }
 }
-@media (min-width: 1440px) {
-  #night .chapter__showcase { min-height: 83px; }
-}
+@media (min-width: 1024px) and (max-width: 1059.98px) { :lang(en) #night .chapter__showcase { min-height: 84px; } }
+@media (min-width: 1024px) and (max-width: 1083.98px), (min-width: 1024px) and (max-width: 1219.98px) and (min-height: 860px) { :lang(pl) #night .chapter__showcase { min-height: 108px; } }
+@media (min-width: 1400px) { #night .chapter__showcase { min-height: 48px; } }
 /* Low windows: a wider column makes the words shorter, so that they, the clock and the phone share one window. */
 @media (min-width: 1024px) and (max-height: 859.98px) {
   #night .chapter__inner { grid-template-columns: minmax(0, 35.5%) minmax(0, 1fr); }

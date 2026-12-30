@@ -1,5 +1,5 @@
 /**
- * Chapter 13, "A hundred badges, half secret": the Stats tab, resting at its badge cards. The demonstration opens the seal that waits for
+ * Chapter 13, "Earn points, levels and ranks": the Stats tab, resting at its badge cards. The demonstration opens the seal that waits for
  * the prepared listener, then goes on to the collection and to one riddle. It never answers a riddle: a visitor may want to.
  */
 import { createPhone } from '../app/index.js';

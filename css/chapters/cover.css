@@ -5,9 +5,12 @@
      below 700 px  the headline, the lead and the store button take the full width; then the second button and the books share
                    the rest of the first screen with the phone at about half size, which is one play button.
      a phone on its side: two columns, with the half-size phone.
+   The cover is one window high, but from 700 px never higher than its parts can fill: --win. In a taller window it ends
+   there and the first chapter shows below it. Sizes that follow the height follow --win, not svh.
    Shelf measurement that JavaScript reads: --rise (the bare cloth above the books). */
 .cover {
   --chapter-top: 0px;
+  --win: 100svh; /* the cover's height */
   --page-max: 1480px; /* the shelf runs the full window, so the cover may be wider than the text pages */
   --bar-h: 80px;
   --board-h: 52px;
@@ -23,7 +26,7 @@
 
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
+  min-height: var(--win);
   overflow: clip; /* the phone's shadow ends with the board */
 }
 
@@ -52,9 +55,10 @@
 }
 .cover__soon { font: 500 1rem / 1.4 var(--font-player); text-wrap: balance; }
 .cover__company, .cover__soon { color: #fff; }
+@media (max-width: 389.98px) { .cover__company { margin-right: 0; } } /* one row at 360 */
 
 .cover__title { font-size: var(--text-cover); line-height: var(--leading); }
-.cover { --leading: 1.08; } /* English: the p of "plays" stands over the b of "audiobooks". At least 0.08 em of cloth between them, measured */
+.cover { --leading: 1.04; }
 .cover:lang(pl) { --leading: 1; }
 .cover__action { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
 
@@ -302,13 +306,13 @@
     --phone-h: calc(var(--phone-w) * 864 / 410);
     --shelf-h: min(var(--phone-h) - 124px, 270px);
     --rise: 30px;
-    --leading: 1.09;
+    --leading: 1.04;
     background-image: linear-gradient(155deg, var(--ember) 0, var(--kiln) 370px);
   }
   .cover__main { grid-template-rows: auto auto auto 1fr; column-gap: 14px; }
   .cover__words, .cover__action { display: contents; }
-  .cover__title { grid-column: 1 / -1; margin-top: 8px; font-size: clamp(28px, 10.8vw, 64px); } /* px: its size follows the window only, so larger text never pushes it past the edge */
-  .cover__title:lang(pl) { font-size: clamp(26px, 9.6vw, 57.6px); }
+  /* Three lines, the longest ("to audiobooks", 7.01em) nearly as wide as the page. px: its size follows the window only, so larger text never pushes it past the edge */
+  .cover__title { grid-column: 1 / -1; margin-top: 8px; font-size: clamp(32px, 11.6vw, 72px); }
   .cover__lead { grid-column: 1 / -1; max-width: 32em; margin-top: 10px; font-size: 1rem; line-height: 1.42; }
   .cover__get, .cover__how:not(.button--quiet) { grid-column: 1 / -1; justify-self: start; margin-top: 12px; }
   .cover__how.button--quiet, .cover__soon { grid-column: 1; align-self: start; justify-self: start; margin-block: 12px 0; margin-right: -8px; font-size: 0.875rem; }
@@ -333,63 +337,86 @@
 
 /* A very low one: Play stays on the first screen. */
 @media (max-width: 699.98px) and (max-height: 690px) {
-  .cover__title:not(:lang(pl)) { font-size: clamp(28px, 10vw, 64px); }
+  .cover__title { font-size: clamp(30px, 10vw, 64px); }
   .cover__get, .cover__how { min-height: 44px; }
   .cover__action > *, .cover__phone { margin-top: 8px; }
 }
 
 @media (min-width: 700px) {
   .cover {
+    --win: min(100svh, 80vw, 1080px); /* the lead's steps of size below count with 80vw too */
     --clear: 16px;
-    --shelf-h: clamp(186px, 32svh - 38px, 344px);
+    --shelf-h: clamp(186px, .32 * var(--win) - 38px, 344px);
     /* The phone stands on the board and ends just under the top bar. */
-    --phone-h: clamp(var(--phone-min), 100svh - var(--board-h) - var(--phone-top), var(--phone-max));
+    --phone-h: clamp(var(--phone-min), var(--win) - var(--board-h) - var(--phone-top), var(--phone-max));
     --phone-min: 350px;
     --phone-max: 864px;
+    --phone-full: 620px; /* upright: as tall as the lead and the books beside it fill. Without a bezel 690: from 640 the player has room for its large cover */
     --phone-top: 92px;
     --phone-w: calc(var(--phone-h) * 410 / 864);
     --words-w: calc(min(100vw - 2 * var(--margin), var(--page-max)) - var(--phone-w) - 48px);
-    --title: min(var(--words-w) / 8.4, 9.8svh, 11.6svh - 18px, 7.75rem); /* three lines */
+    --title: min(var(--words-w) / 7.3, .078 * var(--win), 7.2rem); /* three lines; by height, so that the words end above the books */
     background-image: linear-gradient(155deg, var(--ember) 5%, var(--kiln) 72%); /* the icon tile */
   }
-  .cover:lang(pl) { --title: min(var(--words-w) / 9.5, 9.2svh, 7.2rem); }
   .cover__title { font-size: var(--title); }
-  .cover__main { column-gap: 48px; padding-top: clamp(12px, 2.6svh, 32px); }
-  .cover__lead { max-width: 27em; margin-top: clamp(16px, 4.2svh - 12px, 36px); font-size: 1.1875rem; line-height: 1.42; }
-  .cover__action { margin-top: clamp(16px, 4.2svh - 12px, 36px); }
+  .cover__main { column-gap: 48px; padding-top: clamp(12px, .026 * var(--win), 32px); }
+  .cover__lead { max-width: 27em; margin-top: clamp(16px, .042 * var(--win) - 12px, 36px); font-size: 1.1875rem; line-height: 1.42; }
+  .cover__action { margin-top: clamp(16px, .042 * var(--win) - 12px, 36px); }
   .cover__caption { text-align: right; }
   /* The kit's own note ("not in this preview") appears in the same place under the phone. */
   .cover:has(.cover__device .ap-note[data-shown]) .cover__says > * { opacity: 0; }
 }
-/* The lead takes the page's own steps of size, by the height of the window. */
-@media (min-width: 700px) and (min-height: 760px) { .cover__lead { font-size: 1.25rem; } }
-@media (min-width: 700px) and (min-height: 820px) { .cover__lead { font-size: 1.375rem; } }
-@media (min-width: 700px) and (min-height: 890px) { .cover__lead { font-size: 1.5rem; } }
-@media (min-width: 700px) and (min-height: 1000px) { .cover__lead { font-size: 1.625rem; } }
+/* Wider windows: two lines, "Listen to audiobooks" (10.32em) and "your way", in Polish 10.68em, as wide as the words' column.
+   They are lower than three, so the words stand in the middle of the cloth above the books (the rule after this one). */
+@media (min-width: 700px) and (min-aspect-ratio: 3/2) and (min-height: 500px) {
+  .cover { --title: min(var(--words-w) / 10.6, .1 * var(--win)); }
+  .cover:lang(pl) { --title: min(var(--words-w) / 10.9, .1 * var(--win)); }
+}
+@media (min-width: 700px) and (min-height: 500px) { .cover__words { align-self: center; } }
+/* The lead takes the page's own steps of size, by the height of the cover: each width is the height beside it / 0.8. */
+@media (min-width: 950px) and (min-height: 760px) { .cover__lead { font-size: 1.25rem; } }
+@media (min-width: 1025px) and (min-height: 820px) { .cover__lead { font-size: 1.375rem; } }
+@media (min-width: 1112px) and (min-height: 890px) { .cover__lead { font-size: 1.5rem; } }
+@media (min-width: 1250px) and (min-height: 1000px) { .cover__lead { font-size: 1.625rem; } }
 /* Low, wide windows: longer lines, so that the lead does not push the board out of the window. */
-@media (min-width: 1200px) and (min-height: 500px) and (max-height: 999.98px) { .cover__lead { max-width: 38em; } }
-@media (min-width: 1000px) and (max-width: 1199.98px) and (min-height: 500px) and (max-height: 859.98px) { .cover__lead, .cover__action { margin-top: 10px; } }
+@media (min-width: 1200px) and (min-height: 500px) and (max-height: 999.98px), (min-width: 1200px) and (max-width: 1249.98px) and (min-height: 500px) { .cover__lead { max-width: 38em; } }
+@media (min-width: 1000px) and (max-width: 1199.98px) and (min-height: 500px) and (max-height: 859.98px), (min-width: 1000px) and (max-width: 1074.98px) and (min-height: 500px) { .cover__lead, .cover__action { margin-top: 10px; } }
+/* The cover ends before the window does: taller books stand closer to the words. */
+@media (min-width: 700px) and (max-width: 2199.98px) and (min-height: 700px) and (max-aspect-ratio: 5/4) {
+  .cover { --shelf-h: clamp(186px, .36 * var(--win) - 38px, 344px); }
+}
 /* Wider than the twelve books at their usual size: they grow until the row reaches both edges, as far as the words allow.
    0.1417 = 1.06 / 11 books / (0.72 of the height x 0.945, their average height) with 12 px between them. */
 @media (min-width: 2200px) and (min-height: 700px) {
-  .cover { --shelf-h: max(clamp(186px, 32svh - 38px, 344px), min((100vw - 430px) * 0.1417 + 24px, 100svh - 752px, 520px)); }
+  .cover { --shelf-h: max(clamp(186px, .32 * var(--win) - 38px, 344px), min((100vw - 430px) * 0.1417 + 24px, var(--win) - 752px)); }
+}
+/* Here the row needs taller books, and the phone, at its full size, does not let the cover grow with them. The words give the
+   room: longer lines in the lead, a smaller headline, less air. 9.28vw + 106px: seven books, up to a tenth of their height apart,
+   reach from the window's edge to the phone (faces() in cover.js). From about 3450 px the row ends before both edges. */
+@media (min-width: 2800px) and (min-height: 1000px) {
+  .cover { --win: min(100svh, 1100px); --shelf-h: min(9.28vw + 106px, 426px); --title: calc(.086 * var(--win)); }
+  .cover__lead { max-width: 38em; }
+  .cover__lead, .cover__action { margin-top: 24px; }
 }
 /* Without a hovering mouse there is no bezel and no scaling: the screen itself takes the height. */
 @media (min-width: 700px) and (min-height: 500px) and (hover: none), (min-width: 700px) and (min-height: 500px) and (pointer: coarse), (min-width: 700px) and (max-width: 767.98px) and (min-height: 500px) {
-  .cover { --phone-w: min(390px, 44vw); --phone-min: 566px; --phone-max: 820px; } /* under 566 the Polish player would have to scroll */
+  .cover { --phone-w: min(390px, 44vw); --phone-min: 566px; --phone-max: 820px; --phone-full: 690px; } /* under 566 the Polish player would have to scroll */
   .cover__phone:empty::before { border-radius: 28px; }
 }
 
-@media (min-width: 700px) and (min-height: 700px) and (max-aspect-ratio: 1/1) {
+/* Upright, and too narrow for the words beside the phone: the headline over both. The phone, and with it the cover, grows as
+   far as the lead and the books beside it fill. */
+@media (min-width: 700px) and (max-width: 1099.98px) and (min-height: 700px) and (max-aspect-ratio: 1/1) {
   .cover {
+    --win: min(100svh, var(--phone-top) + var(--phone-full) + var(--board-h));
     /* By height too: below about 960 px the headline gives way, so that the phone under it keeps 566 px, all its controls. */
     --gap: clamp(20px, 33svh - 276px, 40px);
-    --room: max(46px, (100svh - 566px - var(--board-h) - 96px - var(--gap)) / (3 * var(--leading)));
-    --title: min((100vw - 2 * var(--margin)) / 9.4, 7.2svh, 7.75rem, var(--room));
-    --shelf-h: clamp(186px, 28svh - 16px, 344px);
-    --phone-top: calc(var(--title) * 3 * var(--leading) + 96px + var(--gap));
+    --room: max(46px, (100svh - 566px - var(--board-h) - 96px - var(--gap)) / (2 * var(--leading)));
+    --title: min((100vw - 2 * var(--margin)) / 10.6, 9svh, 7.75rem, var(--room)); /* two lines */
+    --shelf-h: clamp(186px, .28 * var(--win) - 16px, 344px);
+    --phone-top: calc(var(--title) * 2 * var(--leading) + 96px + var(--gap));
   }
-  .cover:lang(pl) { --title: min((100vw - 2 * var(--margin)) / 9.5, 7.2svh, 7.2rem, var(--room)); }
+  .cover:lang(pl) { --title: min((100vw - 2 * var(--margin)) / 10.9, 9svh, 7.2rem, var(--room)); }
   .cover__words { display: contents; }
   .cover__main { grid-template-rows: auto auto 1fr; column-gap: 40px; }
   .cover__title { grid-column: 1 / -1; }
@@ -398,6 +425,12 @@
   .cover__lead:lang(pl) { line-height: 1.36; }
   .cover__phone { grid-row: 2 / 4; margin-top: var(--gap); }
 }
+@media (min-width: 800px) and (max-width: 1099.98px) and (min-height: 1100px) and (max-aspect-ratio: 1/1) { .cover__lead { font-size: 1.625rem; } }
+@media (min-width: 768px) and (max-width: 1099.98px) and (min-height: 1000px) and (max-aspect-ratio: 1/1) and (hover: hover) and (pointer: fine) {
+  .cover { --shelf-h: clamp(186px, .5 * var(--win) - 232px, 344px); }
+  .cover:lang(pl) { --shelf-h: clamp(186px, .44 * var(--win) - 160px, 344px); } /* its buttons keep to one line */
+}
+@media (min-width: 1000px) and (max-width: 1099.98px) and (min-height: 1000px) and (max-aspect-ratio: 1/1) { .cover, .cover:lang(pl) { --shelf-h: min(36svh - 30px, 364px); } }
 
 /* A phone on its side */
 @media (min-width: 700px) and (max-height: 499.98px) {

@@ -13,17 +13,19 @@
  *   dl.set({ languages, wifiOnly, folder })
  *   dl.subscribe(fn) → off               fn('step') while bytes come in, fn('change') for everything else
  */
+import { EDITION, keyOf } from '../edition.js';
 import { registerRehearsable } from '../index.js';
 import { downloadId } from '../library/downloads.js';
 import { library } from '../library/store.js';
 
-const KEY = 'arlen-site:catalog:v1';
+const KEY = keyOf('arlen-site:catalog:v1');
 const PREPARE = 800;
 const TRANSFER = 5200;
 const SAVE = 900;
 const STEP = 120;
 
-const NEW = Object.freeze({ languages: Object.freeze(['en']), wifiOnly: true, folder: null, accepted: false, paused: false, jobs: Object.freeze([]), kept: Object.freeze({}) });
+/** The languages at first: the interface's own one, as in the app (PublicBrowser.kt, savedLanguages). */
+const NEW = Object.freeze({ languages: Object.freeze([EDITION]), wifiOnly: true, folder: null, accepted: false, paused: false, jobs: Object.freeze([]), kept: Object.freeze({}) });
 
 const word = (x, most = 300) => (typeof x === 'string' && x ? x.slice(0, most) : null);
 const number = (x) => (Number.isFinite(x) && x > 0 ? x : 0);

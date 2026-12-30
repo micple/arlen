@@ -12,12 +12,13 @@
  * A picture that is chosen may be a data: address, so that it is still there after a reload; one too large for the
  * browser's storage lasts for the visit.
  */
+import { keyOf } from '../edition.js';
 import { registerRehearsable } from '../rehearsal.js';
 import { design, standIn } from './designs.js';
 
-const KEY = 'arlen-site:covers:v1';
+const KEY = keyOf('arlen-site:covers:v1');
 
-/** The automatic covers of the site's sixteen books (docs/spec2/CONTRACT.md, R8). */
+/** The automatic covers of the site's first sixteen books (docs/spec2/CONTRACT.md, R8). The others bring their design along (books.js), and so do the Polish ones (books.pl.js). */
 const TABLE = {
   'treasure-island': 'PR04', 'pride-and-prejudice': 'RO01', 'the-war-of-the-worlds': 'SF07', 'hound-of-the-baskervilles': 'HO01',
   frankenstein: 'HO06', 'the-time-machine': 'SF05', 'dr-jekyll-and-mr-hyde': 'PS08', 'alice-in-wonderland': 'FA04',

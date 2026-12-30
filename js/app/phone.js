@@ -3,6 +3,7 @@
  * Every phone draws from the engine. Reference: docs/kit-api.md.
  */
 import { prefs } from '../site/prefs.js';
+import { keyOf } from './edition.js';
 import { engine } from './engine.js';
 import { followLang, hasAppLanguage, isRtl, langTag, onAppLanguage, tIn } from './i18n.js';
 import { clamp, onTap, reducedMotion, setAttr, setDisabled } from './dom.js';
@@ -34,7 +35,7 @@ export const HAND_OVERS = {
   'system-settings': { en: 'On your phone, this opens Android’s settings.', pl: 'Na telefonie w tym miejscu otwierają się ustawienia Androida.' },
   'not-hosted': {
     en: 'This page hosts eleven recordings. On your phone, Arlen downloads this one straight from its library. Try The Call of the Wild.',
-    pl: 'Ta strona ma u siebie jedenaście nagrań. Na telefonie Arlen pobiera to nagranie prosto z biblioteki. Wypróbuj The Call of the Wild.',
+    pl: 'Ta strona ma u siebie jedenaście nagrań. Na telefonie Arlen pobiera to nagranie prosto z biblioteki. Wypróbuj książkę „Alicja w Krainie Czarów”.',
   },
 };
 const NOT_HERE = { en: 'That part of the app is not in this preview.', pl: 'Tej części aplikacji nie ma w tym podglądzie.' };
@@ -55,7 +56,7 @@ export const hasSheet = (name) => sheets.has(name);
 /** Has this visitor asked for the first-use tips? A first visit has not, nor has a damaged record: guide.js is not loaded with the page then. */
 function hasGuide() {
   try {
-    const raw = JSON.parse(localStorage.getItem('arlen-site:guide:v1'));
+    const raw = JSON.parse(localStorage.getItem(keyOf('arlen-site:guide:v1')));
     return [1, 2, 3].includes(raw?.tour) || Array.isArray(raw?.tips) || Array.isArray(raw?.lessons);
   } catch { return false; }
 }

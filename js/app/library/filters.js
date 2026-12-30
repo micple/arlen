@@ -15,7 +15,7 @@ export const bookBy = (lib, key) => (key ? lib.booksOf().find((b) => String(b.au
 /** The author as written on that book. */
 export const authorLabel = (t, lib, key) => (key ? bookBy(lib, key)?.author ?? key : t('unknown_author'));
 
-/** 'Audiobooks › Jack London', and what lies loose in a folder said so. */
+/** 'Science fiction › The War of the Worlds', and what lies loose in a folder said so. */
 export const folderText = (t, key) => folderLabel(key) + (isLoose(key) ? ` · ${t('ux_folder_loose')}` : '');
 /** The genres chosen, as the files write them. */
 export const genreLabels = (lib, rules) => rules.genres.map((key) => lib.filters.options(rules).genres.find((x) => x.id === key)?.label ?? key);

@@ -8,6 +8,7 @@ import { followFocus } from '../focus.js';
 import * as settings from '../screens/settings.js';
 import { prefs } from '../../site/prefs.js';
 import { ask, askDiscard, categoryCards, chooseFolder, leavingCard, nameField, newId, shelfFields } from './organize.parts.js';
+import { folderLang } from './folders.js';
 import { cleanName, libraryFor, organizer, shelfName } from './store.js';
 
 const scansOnOpen = () => settings.SETTINGS?.find((x) => x.id === 'scan')?.get() ?? true;
@@ -85,7 +86,7 @@ ${entry('editor-folders', 'folders', t('sources_title'))}${entry('editor-categor
       const row = document.createElement('div');
       row.className = 'org-folder';
       const at = newId();
-      const r = render(row, `<div class="org-folder-head"><span><span class="ap-serif" id="${at}-n" data-ref="name" lang="en"></span><span class="ap-ellipsis" dir="ltr" lang="en" data-ref="where"></span></span><span class="org-count" data-ref="count"></span></div>
+      const r = render(row, `<div class="org-folder-head"><span><span class="ap-serif" id="${at}-n" data-ref="name" lang="${folderLang(name)}"></span><span class="ap-ellipsis" dir="ltr" lang="${folderLang(name)}" data-ref="where"></span></span><span class="org-count" data-ref="count"></span></div>
 <div data-ref="more"><p class="org-off" data-ref="off" hidden>${t('sources_summary', t('scan_on_open'), t('audio_status_off'))}</p>
 <button type="button" class="ap-switch-row is-simple org-watch" role="switch" data-act="editor-watch" data-ref="watch" aria-labelledby="${at}-n ${at}-l" aria-describedby="${at}-d"><span><span id="${at}-l">${t('scan_folder_auto')}</span><span id="${at}-d" data-ref="detail">${t('scan_folder_auto_detail')}</span></span><i class="ap-switch" aria-hidden="true"></i></button>
 <div class="org-folder-acts"><button type="button" class="ap-btn ap-text-btn" data-act="editor-rescan" data-ref="rescan">${t('source_rescan')}</button><button type="button" class="ap-btn ap-text-btn" data-act="editor-split" data-ref="split">${t('import_split')}</button><button type="button" class="ap-btn ap-text-btn is-danger" data-act="editor-detach" data-ref="detach">${t('shelves_detach')}</button></div></div>`);

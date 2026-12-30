@@ -4,6 +4,9 @@
   :focus-visible { outline-color: Highlight; }
   .cloth::before, .cloth { background-image: none !important; } /* the weave is drawn in dark red */
 
+  /* ---- header ---- */
+  .theme-switch:not(:focus-visible) { outline: 1px solid ButtonText; outline-offset: -1px; }
+
   /* ---- dock, demonstration bar, Contents ---- */
   .dock__play:not(:focus-visible) { outline: 1px solid ButtonText; outline-offset: -1px; }
   .dock__cover { forced-color-adjust: none; }

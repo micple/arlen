@@ -8,10 +8,11 @@
  *   shelf.setPhotos(bookId, photos)
  * own: the whole picture, as a data: address; pinned: which picture the cover on show was cut from.
  */
+import { keyOf } from '../edition.js';
 import { registerRehearsable } from '../rehearsal.js';
 import { DETAILS } from './gallery.data.js';
 
-const KEY = 'arlen-site:cover-gallery:v1';
+const KEY = keyOf('arlen-site:cover-gallery:v1');
 export const TAG_KEYS = new Set(Object.values(DETAILS).flatMap(([tags]) => tags.flatMap((list, group) => list.map((i) => `${group}/${i}`))));
 const NONE = Object.freeze({ own: null, pinned: null });
 

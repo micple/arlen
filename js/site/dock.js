@@ -3,6 +3,7 @@ import { announce, appTIn, engine, icon, paintCover, refusalOn, isRehearsing, se
 import { contents } from './contents.js';
 import { createBars } from './now-playing.js';
 import { refocusOnTheWay } from './scroll.js';
+import { turned } from './turn.js';
 
 /** To play.js the dock is one more player of the common library: a refusal meant for it is shown here and on no phone. */
 const DOCK = { library: null };
@@ -80,6 +81,7 @@ export default function mount({ root, t, lang, onLang, prefs }) {
   root.prepend(el); // before the panel, so Tab goes from the button into it
 
   let shown = false;
+  let returning = turned?.focus === 'contents'; // the language was chosen in the sheet, which this button opens: the focus comes back to it
   let book = null;
   let filled = -1;
   function draw(state) {
@@ -124,6 +126,8 @@ export default function mount({ root, t, lang, onLang, prefs }) {
     document.documentElement.classList.toggle('has-dock', shown);
     if (shown) draw(engine.state);
     if (held && !shown) refocusOnTheWay(undefined, el); // never to <body>
+    if (shown && returning && document.activeElement === document.body) button.focus({ preventScroll: true });
+    returning = false;
   }).observe(document.getElementById('cover'));
 
   /* ---- the ground under the dock ---- */

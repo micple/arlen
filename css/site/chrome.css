@@ -191,7 +191,7 @@ html.is-held { overflow: hidden; scrollbar-gutter: stable; }
 /* ---------- the bar in the dock's place (js/site/showcase.js) ---------- */
 
 /* The dock steps aside and this bar lies in its place: same position, size, radius and theme (both are inside #dock).
-   The caption of a running showcase: always in narrow windows, in wide ones when the page has carried it out of sight.
+   Which chapter is showing itself, and "Stop": always in narrow windows, in wide ones when the page has carried its own "Stop" out of sight.
    Any window: a note whose line under the phone is out of sight. With large text it grows, and "Stop" may take a row of its own.
    Only the bar fades; the dock leaves once it is covered and is back before it is uncovered, so nothing shines through. */
 .show-bar {

@@ -23,6 +23,8 @@ const LABELS = {
   running: { en: 'Stop', pl: 'Zatrzymaj pokaz' },
   again: { en: 'Show me again', pl: 'Pokaż jeszcze raz' },
 };
+/** Beside the button once a run has ended or was stopped: the same sentence in every chapter. */
+const INVITE = { en: 'Try it. This phone works like the real app.', pl: 'Wypróbuj. Ten telefon działa jak prawdziwa aplikacja.' };
 const BAR_STOP = { en: 'Stop', pl: 'Zatrzymaj' }; // one line in the slim bar; its accessible name is the whole label
 const VISIBLE = 0.6;
 const DWELL = 600;
@@ -34,10 +36,11 @@ let active = null;
 const listening = () => !isRehearsing() && (engine.state.playing || engine.state.waiting); // also in the silence between two chapters
 
 /* ---- one bar in the dock's place while a showcase runs: always in narrow windows (contract C2; .show-bar in chrome.css),
-   in wide ones from the moment the caption or "Stop" beside the words is not wholly in sight ---- */
+   in wide ones from the moment "Stop" beside the words is not wholly in sight. It names the chapter; the steps are
+   for screen readers only, in the control's own live region (the owner's ruling of 29.12.2026, docs/spec2/COPY3-RULINGS.md) ---- */
 
 const narrow = matchMedia('(max-width: 1023.98px)');
-const LINGER = 1800; // ms the last sentence stays after a full run, so it can be read
+const LINGER = 1800; // ms the invitation stays in the bar after a full run, so it can be read
 let bar = null;
 let lingering = 0;
 let lent = null; // the dock's control that had the focus when the bar covered it; it gets it back
@@ -47,8 +50,7 @@ function buildBar() {
   el.className = 'show-bar';
   el.inert = true;
   const words = document.createElement('p');
-  words.className = 'show-bar__words';
-  words.setAttribute('role', 'status');
+  words.className = 'show-bar__words'; // not a live region: the control's own one speaks, at every width
   const stop = document.createElement('button');
   stop.type = 'button';
   stop.className = 'button button--quiet show-bar__stop';
@@ -284,11 +286,16 @@ function buildControl() {
     button.append(label);
     return label;
   });
+  // Heard, not seen: every step of the run, and the invitation after it.
   const words = document.createElement('p');
-  words.className = 'showcase__caption';
+  words.className = 'showcase__caption visually-hidden';
   words.setAttribute('aria-live', 'polite');
-  root.append(button, words);
-  return { root, button, labels, words };
+  // Seen, not heard: the invitation. Its room is kept while it is not shown.
+  const invite = document.createElement('p');
+  invite.className = 'showcase__invite';
+  invite.setAttribute('aria-hidden', 'true');
+  root.append(button, words, invite);
+  return { root, button, labels, words, invite };
 }
 
 /**
@@ -312,35 +319,34 @@ export function createShowcase({ root, stage }, { run, reset, mount, watch = [],
   let dwell = 0;
   let deciding = 0;
   let byKey = false; // asked for from the keyboard
-  let barred = false; // the bar carries the caption, on any window and to the end of the run, because the page's own has left it
+  let barred = false; // the bar carries "Stop", on any window and to the end of the run, because the page's own has left it
   const acting = (el) => el instanceof Element && !control.root.contains(el) && [stage, ...watch].some((part) => part.contains(el));
 
   const caption = (text = '') => {
     captionText = text;
-    const words = text ? t(text) : '';
-    control.words.textContent = words; // measured with its new words in it
-    if (controller && !barred && outOfSight()) barred = true;
-    const inBar = narrow.matches || barred;
-    if (inBar) control.words.textContent = '';
-    // Until the first sentence, the bar says which chapter is showing itself.
-    if (inBar && controller) showBar(words || t(`${root.id}.title`));
+    control.words.textContent = text ? t(text) : '';
+    if (!controller) return;
+    if (!barred && outOfSight()) barred = true;
+    if (narrow.matches || barred) showBar(t(`${root.id}.title`)); // which chapter is showing itself
   };
   const render = () => {
     for (const label of control.labels) {
       label.textContent = t(LABELS[label.dataset.state]);
       label.toggleAttribute('data-on', label.dataset.state === state);
     }
-    if (controller) caption(captionText);
+    control.invite.textContent = t(INVITE);
+    caption(captionText);
   };
   const setState = (next) => {
     state = next;
+    control.invite.toggleAttribute('data-on', state === 'again');
     for (const label of control.labels) label.toggleAttribute('data-on', label.dataset.state === state);
   };
 
-  /** Would the page's own caption or "Stop" be cut by the window or the dock, `by` px further down the page? */
-  const outOfSight = (by = 0) => !narrow.matches && [control.button, control.words].some((el) => isCut(el, by));
+  /** Would the page's own "Stop" be cut by the window or the dock, `by` px further down the page? */
+  const outOfSight = (by = 0) => !narrow.matches && isCut(control.button, by);
   /**
-   * The page carries the caption or "Stop" away: the bar takes over, before a travel that is known (`by`).
+   * The page carries "Stop" away: the bar takes over, before a travel that is known (`by`).
    * With the focus on "Show me", it moves to "Stop" in the bar, there and in narrow windows.
    */
   function handOver(by = 0) {
@@ -389,8 +395,7 @@ export function createShowcase({ root, stage }, { run, reset, mount, watch = [],
     controller = null;
     if (active === api) active = null;
     setState('again');
-    captionText = '';
-    control.words.textContent = '';
+    caption(INVITE);
     stopped.abort();
     if (then !== 'wait') finish({ keep: then === 'keep' });
     takeBack({ show });
@@ -417,8 +422,8 @@ export function createShowcase({ root, stage }, { run, reset, mount, watch = [],
     autoplayed = true;
     const mine = (controller = new AbortController());
     const { signal } = mine;
-    // A caption arriving from a stopped script must not overwrite the next one's.
-    const tools = { caption: (text) => signal.aborted || caption(text), sleep: (ms) => sleep(ms, signal) };
+    // A caption arriving from a stopped or finished script must not overwrite the invitation or the next one's.
+    const tools = { caption: (text) => { if (controller === mine) caption(text); }, sleep: (ms) => sleep(ms, signal) };
     byKey = key;
     addEventListener('scroll', onScroll, { passive: true });
     setState('running');
@@ -447,10 +452,11 @@ export function createShowcase({ root, stage }, { run, reset, mount, watch = [],
     if (active === api) active = null;
     finish();
     setState('again');
+    caption(INVITE);
     const inBar = narrow.matches || barred;
     takeBack({ show: true });
-    if (inBar && captionText && !lent) {
-      showBar(t(captionText), { running: false });
+    if (inBar && !lent) {
+      showBar(t(INVITE), { running: false });
       lingering = setTimeout(hideBar, LINGER);
     } else hideBar();
     for (const other of all) other.consider();

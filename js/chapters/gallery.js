@@ -1,13 +1,17 @@
 /**
- * Chapter 9, "No book without a cover": the page of one book on the phone, and beside it eight of the app's 104 designs,
+ * Chapter 9, "A beautiful cover for every book": the page of one book on the phone, and beside it eight of the app's 104 designs,
  * each with that book's title and author on it. Pressing one is the same choice as "Change cover" in the app
  * (js/app/covers/store.js), so every phone, the dock and the library show it at once.
  */
 import { covers, createPhone, design, engine, paintCover, setAttr, setText } from '../app/index.js';
+import { inEdition } from '../app/edition.js';
 import { library, NO_FILTERS } from '../app/library/store.js';
 
-const BOOK = 'the-war-of-the-worlds'; // it stands in the library's first row, "Just added"
-const PICKS = ['SF07', 'SF01', 'SE01', 'HO02', 'FA05', 'SF03', 'LP07', 'UN12']; // the first is the one it gets by itself
+const BOOK = 'the-war-of-the-worlds'; // in Polish Fabryka Absolutu. It stands in the first row of its shelf, "Just added"
+const PICKS = inEdition({ // the first is the one it gets by itself
+  en: ['SF07', 'SF01', 'SE01', 'HO02', 'FA05', 'SF03', 'LP07', 'UN12'],
+  pl: ['UN12', 'SF01', 'SE01', 'HO02', 'FA05', 'SF03', 'LP07', 'SF07'],
+});
 const ALONE = new Set(['player', 'library', 'whatnext', 'stats', 'profile']); // screens that open without being told a book
 
 const TEXT = {
@@ -111,7 +115,7 @@ export default function mount(ctx) {
       const s = phone.script(signal);
       try {
         // A shelf or a folder the visitor changed is as at first for as long as this runs.
-        library.set({ shelves: null, folders: true, removing: null, detached: null, leaving: null, shelfId: 'novels', layout: 'grid', ...NO_FILTERS, activeViews: {}, scan: null, checked: false, notice: null });
+        library.set({ shelves: null, folders: true, removing: null, detached: null, leaving: null, shelfId: 'scifi', layout: 'grid', ...NO_FILTERS, activeViews: {}, scan: null, checked: false, notice: null });
         const now = covers.of(book()).design;
         const pick = ['SF03', 'SF01'].find((id) => id !== now);
         showBook();

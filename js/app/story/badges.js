@@ -1,4 +1,5 @@
 /** Pages about badges: the collection, one badge, a riddle, seals, new badges, the introduction, sharing. Reference: docs/spec2/3-queue-stats-you.md, 1.6 to 1.14. */
+import { inEdition } from '../edition.js';
 import { announce, icon } from '../index.js';
 import { goals, sealLink } from './cards.js';
 import { badgeOf, badges, badgeUrl, chapters, load, meter } from './data.js';
@@ -154,7 +155,7 @@ ${followed ? textButton('story-pin', t(s.pin === id ? 'story_unpin' : 'story_pin
   after(ui, { ui: at }) {
     if (at.hunch || at.asked) return;
     at.asked = true;
-    load('hunch').then((fits) => { at.hunch = fits; ui.draw(); }, () => { at.asked = false; });
+    load(inEdition({ en: 'hunch', pl: 'hunch.pl' })).then((fits) => { at.hunch = fits; ui.draw(); }, () => { at.asked = false; });
   },
   acts: {
     'story-hint': (ui, { ui: at }) => { at.hint = !at.hint; ui.draw(); },

@@ -1,5 +1,5 @@
 /**
- * Chapter 14, "Settings, if you want them": the app's Settings screen on the phone, and on the page the list of everything that
+ * Chapter 14, "Fine-tune every detail": the app's Settings screen on the phone, and on the page the list of everything that
  * can be set, each with its value of this moment. Both draw SETTINGS in js/app/screens/settings.js; a row finds its
  * setting on the phone, and the phone is where it is changed.
  */

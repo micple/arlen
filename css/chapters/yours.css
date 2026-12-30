@@ -218,7 +218,7 @@
   /* The words get the width of their longest line, "po swojemu", at the common title size; the rest is the stage's. */
   #yours .chapter__inner { grid-template-columns: calc(var(--text-title) * 5.95) minmax(0, 1fr); }
   #yours .chapter__words { grid-column: 1; }
-  #yours .chapter__showcase { min-height: 83px; } /* the caption stands under the button */
+  @media (max-width: 1365.98px) { #yours .chapter__showcase { min-height: 63px; } } /* the invitation on three lines */
   #yours .chapter__stage {
     grid-column: 2;
     grid-template-columns: auto minmax(0, 1fr);

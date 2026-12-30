@@ -1,5 +1,5 @@
 /* Chapter 13. Words and phone, in the columns of chapters 12 and 14. Phone: .stage-phone in place.css. */
-#badges :is(.chapter__lead, .chapter__aside) { max-width: 32em; }
+#badges .chapter__lead { max-width: 32em; }
 @media (min-width: 1024px) {
   #badges .chapter__inner { grid-template-columns: minmax(0, 1fr) max(var(--phone-least, 300px), (var(--stage-phone) - 32px) * .4746); column-gap: 48px; }
   #badges .chapter__words { grid-column: 1; padding-bottom: 32px; } /* the phone's empty note line: centred on what is seen */

@@ -1,4 +1,7 @@
 /** The catalogue's files (docs/spec2/api-data.md). Asked for when the catalogue opens, each once. */
+import { POLISH_HOSTED } from '../books.pl.js';
+import { EDITION } from '../edition.js';
+
 const files = new Map();
 const here = new Map(); // what has arrived, for drawing without waiting
 
@@ -30,7 +33,8 @@ export function works() {
 }
 /** { work, recording } by the id of a recording, or null while its file is not here. */
 export const find = (id) => { works(); return owners.get(id) ?? null; };
-export const hostedAs = (id) => index()?.hosted[id] ?? null;
+/** The site's book that is this recording, or null: only those can be sampled and downloaded here. Each library has its own. */
+export const hostedAs = (id) => (EDITION === 'pl' ? POLISH_HOSTED : index()?.hosted ?? {})[id] ?? null;
 /** Files with every work of these languages; none chosen: all of them. A language with few titles also shows the English ones. */
 export function filesFor(languages) {
   if (!languages.length) return FILES;

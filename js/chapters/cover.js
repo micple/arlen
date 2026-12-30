@@ -16,9 +16,17 @@
 import {
   announce, covers, createPhone, designUrl, engine, paintCover, BOOKS, CLASSICS, setAttr, togglePlay,
 } from '../app/index.js';
+import { inEdition, keyOf } from '../app/edition.js';
 import { prefs } from '../site/prefs.js';
+import { turned } from '../site/turn.js';
 import { animate, motionValue, spring } from '../../vendor/motion.js';
 
+/** The names on the spines of the Polish books, by the English book whose place each has (books.pl.js). The bindings belong to the place. */
+const POLISH = {
+  'the-war-of-the-worlds': 'Čapek', 'the-time-machine': 'Wells', 'a-christmas-carol': 'Dickens', 'pride-and-prejudice': 'Dołęga-Mostowicz', 'the-call-of-the-wild': 'Conan Doyle',
+  'the-wind-in-the-willows': 'Grahame', 'hound-of-the-baskervilles': 'Conan Doyle', 'treasure-island': 'Stevenson', frankenstein: 'Wilde',
+  'around-the-world-in-eighty-days': 'Verne', 'dr-jekyll-and-mr-hyde': 'Stevenson', 'alice-in-wonderland': 'Carroll',
+};
 /* The order on the shelf, with each binding. */
 const SHELF = [
   { id: 'the-war-of-the-worlds', tone: 'soot', bind: 'rules', height: 1, by: 'Wells' },
@@ -33,7 +41,7 @@ const SHELF = [
   { id: 'around-the-world-in-eighty-days', tone: 'maroon', bind: 'plain', height: 0.93, by: 'Verne' },
   { id: 'dr-jekyll-and-mr-hyde', tone: 'vellum', bind: 'rules', height: 1, by: 'Stevenson' },
   { id: 'alice-in-wonderland', tone: 'bone', bind: 'plain', height: 0.86, by: 'Carroll' },
-].filter(({ id }) => CLASSICS.includes(id));
+].filter(({ id }) => CLASSICS.includes(id)).map((entry) => ({ ...entry, by: inEdition({ en: entry.by, pl: POLISH[entry.id] }) }));
 
 const TEXT = {
   shelf: { en: 'Books on the shelf', pl: 'Książki na półce' },
@@ -70,7 +78,7 @@ const COURSE = 'cubic-bezier(0.32, 0.55, 0.15, 1)'; // the flight, there and bac
 /* A visitor who comes back finds the player as they left it, paused: the engine sees to that. Only a visit with nothing
    stored has the opening. Nothing here starts a book: that is the visitor's own press. */
 const stored = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
-const returning = stored('arlen-site:engine:v1') !== null; // read before this visit saves anything
+const returning = stored(keyOf('arlen-site:engine:v1')) !== null; // read before this visit saves anything
 
 /* A press before this module arrived counts too. */
 let touched = navigator.userActivation?.hasBeenActive ?? false;
@@ -1167,9 +1175,10 @@ function createFlights({ root, reducedMotion, onReducedMotion }, player) {
 
 /* ---------- the opening ---------- */
 
-const quiet = (ctx) => ctx.root.getBoundingClientRect().bottom <= innerHeight * 0.6;
-/** Only a first visit, and only for someone who is looking at the cover and has not touched anything yet. */
-const mayOpen = (ctx) => !returning && !ctx.reducedMotion() && !touched && !document.hidden && location.hash.length <= 1 && !quiet(ctx);
+/** The cover has mostly gone. In a tall window it ends well above the window's edge, so its own height counts there. */
+const quiet = (ctx) => { const { bottom, height } = ctx.root.getBoundingClientRect(); return bottom <= Math.min(innerHeight, height) * 0.6; };
+/** Only a first visit and not the same page in another language, and only for someone who is looking at the cover and has not touched anything yet. */
+const mayOpen = (ctx) => !returning && !turned && !ctx.reducedMotion() && !touched && !document.hidden && location.hash.length <= 1 && !quiet(ctx);
 
 /** The shelf rises and the book flies to the phone, where it waits, paused. Resolves when that is done or the visitor is quicker. */
 async function open(ctx, { player, shelf }) {

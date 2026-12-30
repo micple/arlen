@@ -1,8 +1,9 @@
 /** Chapter 5: the chapter list and bookmarks, with the visitor's own bookmarks kept beside the phone. */
+import { EDITION } from '../app/edition.js';
 import { createPhone, engine, setText, timeLabel } from '../app/index.js';
 import { animate, spring } from '../../vendor/motion.js';
 import { isRestoring } from '../app/rehearsal.js';
-import { phoneReset, setTitled } from './place.js';
+import { phoneReset } from './place.js';
 
 /** A moment worth keeping in each demo book: chapter number and a name. Others get MOMENT. */
 const MOMENTS = {
@@ -23,10 +24,18 @@ const MOMENTS = {
   'kettle-and-compass': [3, 'The recipe for the tea', 'Przepis na herbatę'],
   'the-lantern-hour': [4, 'The knock at the door', 'Pukanie do drzwi'],
 };
+/** The same for the Polish books, by the place each has (books.pl.js). Znachor is not here: its chapters have only numbers. */
+const POLISH = {
+  'treasure-island': [15, 'Pojawia się Ben Gunn'], 'hound-of-the-baskervilles': [15, 'Pies we mgle'], frankenstein: [2, 'Życzenie Doriana'],
+  'alice-in-wonderland': [7, 'Herbatka u Kapelusznika'], 'the-wind-in-the-willows': [6, 'Kret odnajduje swój dom'], 'around-the-world-in-eighty-days': [11, 'Zwiedzanie Nautilusa'],
+  'the-war-of-the-worlds': [2, 'Pokaz karburatora'], 'the-time-machine': [6, 'Morlokowie'], 'dr-jekyll-and-mr-hyde': [2, 'Utterson spotyka pana Hyde’a'],
+  'a-christmas-carol': [1, 'Przychodzi duch Marleya'], 'the-call-of-the-wild': [2, 'Watson poznaje Holmesa'], 'pride-and-prejudice': null,
+};
 const MOMENT = [0, 'Listen to this again', 'Posłuchać jeszcze raz'];
 
 function pickMoment({ bookId, chapterIndex, chapterCount }) {
-  const [chapter, en, pl] = MOMENTS[bookId] ?? MOMENT;
+  const own = EDITION === 'pl' && POLISH[bookId] !== undefined ? POLISH[bookId] && [POLISH[bookId][0], POLISH[bookId][1], POLISH[bookId][1]] : MOMENTS[bookId];
+  const [chapter, en, pl] = own ?? MOMENT;
   if (chapter && chapter !== chapterIndex + 1) return { chapter, name: { en, pl } };
   const at = chapterIndex + 1;
   return { chapter: at + 3 <= chapterCount ? at + 3 : Math.max(1, at - 3), name: { en: MOMENT[1], pl: MOMENT[2] } };
@@ -85,7 +94,6 @@ export default function mount(ctx) {
           await s.wait(1100);
         }
         await s.tap('close');
-        caption({ en: 'Your turn. “Mark” is below the play button.', pl: 'Teraz Ty. „Zakładka” jest pod przyciskiem odtwarzania.' });
         await s.wait(1800);
       } finally {
         s.done();
@@ -108,7 +116,6 @@ function createMarks({ t, onLang, reducedMotion }) {
   const rows = new Map(); // id → { el, mark }
   let shown = null;
   let shownBook = null;
-  let shownTitle = null;
 
   function drawRow({ el, mark }) {
     const [, time, name] = el.firstElementChild.children;
@@ -127,7 +134,6 @@ function createMarks({ t, onLang, reducedMotion }) {
 
   /** The row makes room at once; the others slide from where they are to where they belong. */
   function draw(state) {
-    if (state.title !== shownTitle) drawTitle(); // another book, or the visitor renamed this one
     if (state.bookmarks === shown && state.bookId === shownBook) return;
     const sameBook = state.bookId === shownBook;
     const move = sameBook && !reducedMotion() && !isRestoring(); // after a showcase the list is simply as it was
@@ -182,12 +188,11 @@ function createMarks({ t, onLang, reducedMotion }) {
     }
   }
   function drawTitle() {
-    const { title: name, book } = engine.state;
-    shownTitle = name;
-    setTitled(title, t({ en: 'Bookmarks in “%”', pl: 'Zakładki w książce „%”' }), name, book);
-    empty.textContent = t({ en: 'Bookmarks appear here. Add one on the player.', pl: 'Tu pojawią się zakładki. Dodajesz je w odtwarzaczu.' });
+    title.textContent = t({ en: 'Your bookmarks', pl: 'Twoje zakładki' });
+    empty.textContent = t({ en: 'Your bookmarks will show here. Add the first one on the phone’s player.', pl: 'Tu zobaczysz swoje zakładki. Pierwszą dodasz w odtwarzaczu na telefonie.' });
   }
 
+  drawTitle();
   draw(engine.state);
   engine.subscribe(draw);
   onLang(() => { drawTitle(); for (const row of rows.values()) drawRow(row); });

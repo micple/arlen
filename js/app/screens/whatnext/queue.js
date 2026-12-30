@@ -9,11 +9,12 @@
  *   queue.subscribe(fn) → off
  * A reason is [string key, ...arguments], so every phone says it in its own language. All of it: docs/spec2/api-store.md.
  */
+import { keyOf } from '../../edition.js';
 import { announce, appTIn, engine, registerRehearsable } from '../../index.js';
 import { library, narratorOf, organizer } from '../../library/store.js';
 import { prefs } from '../../../site/prefs.js';
 
-const KEY = 'arlen-site:queue:v1';
+const KEY = keyOf('arlen-site:queue:v1');
 export const QUEUE_LIMIT = 5; // ListeningQueue.kt: SMART_QUEUE_LIMIT
 const RANKED = 8; // SmartQueueScorer.kt: rankSmartQueue's default limit
 const CONFIRMATION_MS = 7000; // AppViewModel.kt

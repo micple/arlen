@@ -3,7 +3,7 @@
  * the genre written in the file, the reader, and the folder a book lies in. Used by store.js and by the search.
  */
 
-/** The genre in the files' own tags, as their maker wrote it: a word of the file, so it is not translated. The carol has none. */
+/** The genre in the files' own tags, as their maker wrote it: a word of the file, so it is not translated. The carol has none. The books without a recording bring theirs along (books.js). */
 const GENRES = {
   'treasure-island': 'Adventure', 'pride-and-prejudice': 'Romance', 'the-war-of-the-worlds': 'Science Fiction', 'hound-of-the-baskervilles': 'Crime',
   frankenstein: 'Horror', 'the-time-machine': 'Sci-Fi', 'dr-jekyll-and-mr-hyde': 'Horror', 'alice-in-wonderland': 'Fantasy', 'the-wind-in-the-willows': 'Fantasy',

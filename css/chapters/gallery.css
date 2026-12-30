@@ -34,7 +34,7 @@
   #gallery .chapter__inner { grid-template-columns: minmax(0, 1fr) max(var(--phone-least, 300px), (var(--stage-phone) - 32px) * .4746); column-gap: 48px; }
   #gallery .chapter__words { grid-column: 1; padding-bottom: 32px; } /* the phone's empty note line: centred on what is seen */
   #gallery .chapter__stage { grid-column: 2; }
-  #gallery :is(.chapter__lead, .chapter__aside) { max-width: 34em; } /* at most 80 characters a line */
+  #gallery .chapter__lead { max-width: 34em; } /* at most 80 characters a line */
 }
 @media (min-width: 1024px) and (max-height: 859.98px) {
   #gallery { --land: 28px; }

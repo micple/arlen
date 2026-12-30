@@ -1,6 +1,6 @@
 /* Chapter 12. The week on the page: seven bars of ink on one line, and their sum as a numeral. Phone: .stage-phone in place.css. */
 /* --week-h is what the page piece measures, so that nothing below moves when it arrives. */
-#stats { --bars: 148px; --number: 80px; --seconds: var(--text-title); --week-h: calc(var(--number) + 4px + 1.3 * var(--text-lead) + var(--bars) + 160px); }
+#stats { --bars: 148px; --number: 80px; --seconds: var(--text-title); --week-h: calc(var(--number) + 4px + 1.3 * var(--text-lead) + var(--bars) + 96px); }
 #stats [data-slot="week"] { container-type: inline-size; min-height: var(--week-h); margin-top: var(--week-gap, var(--gap-text)); }
 
 .week { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; max-width: 640px; }
@@ -33,20 +33,16 @@
 .week__day[data-today] .week__bar > i { background: var(--page-accent-text); }
 .week__day[data-today] .week__letter { font-weight: 700; }
 
-.week__note { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: var(--text-small); line-height: 1.375rem; color: var(--page-muted); }
-.week__note > :last-child { text-wrap: balance; }
-.week__note .bars { flex: none; color: var(--page-accent-text); }
 
-@media (min-width: 1060px), (min-width: 1024px) and (max-height: 939.98px) { /* the numeral beside the bars, the note under it */
+@media (min-width: 1060px), (min-width: 1024px) and (max-height: 939.98px) { /* the numeral beside the bars */
   .week { grid-template: 1fr auto / minmax(0, 5fr) minmax(0, 7fr); gap: 10px clamp(20px, 5cqi, 48px); max-width: 860px; }
   .week__total { align-self: end; }
-  .week__note { align-items: flex-start; }
   .week__chart { grid-area: 1 / 2 / 3; align-self: end; }
 }
 
 /* Beside the phone in a narrow column: the numeral and its name on one line, and bars that leave room for the words. */
 @media (min-width: 700px) and (max-width: 1023.98px) {
-  #stats { --bars: clamp(72px, 100svh - 952px, 148px); --number: 56px; --seconds: 24px; --week-h: calc(var(--bars) + 200px); }
+  #stats { --bars: clamp(72px, 100svh - 952px, 148px); --number: 56px; --seconds: 24px; --week-h: calc(var(--bars) + 144px); }
   .week { row-gap: 12px; }
   .week__total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
   .week__name { margin-top: 0; }
@@ -60,13 +56,12 @@
   #stats .chapter__words { grid-column: 1; padding-bottom: 32px; } /* the phone's empty note line: centred on what is seen */
   #stats .chapter__stage { grid-column: 2; }
   #stats .chapter__lead { max-width: 34em; } /* as few lines as can be, under 80 characters each */
-  #stats .chapter__aside { max-width: 32.5em; }
 }
 @media (min-width: 1024px) and (min-height: 960px) {
   #stats { --number: min(12cqi, 96px); --seconds: min(5cqi, 40px); }
 }
 @media (min-width: 1024px) and (max-width: 1059.98px) and (min-height: 940px) { /* a tablet on end: the phone is wide, the week stands in one column */
-  #stats { --number: 96px; --seconds: 40px; --taken: 990px; --week-h: calc(var(--number) + 4px + 1.3 * var(--text-lead) + var(--bars) + 160px); }
+  #stats { --number: 96px; --seconds: 40px; --taken: 990px; --week-h: calc(var(--number) + 4px + 1.3 * var(--text-lead) + var(--bars) + 96px); }
 }
 @media (min-width: 1024px) and (max-height: 859.98px) {
   #stats { --taken: 700px; --number: 56px; --seconds: 24px; --land: 40px; }

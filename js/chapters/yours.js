@@ -1,5 +1,5 @@
 /**
- * Chapter 8, "Pick a color and language": theme, accent and interface language, on the real page and the real replica.
+ * Chapter 8, "Make Arlen your own": theme, accent and interface language, on the real page and the real replica.
  * The phone stands on the page of its own Settings where the same three are chosen.
  * The choices are the site's own preferences; everything on the page already follows them.
  */

@@ -6,6 +6,7 @@
  * screen comes from the record through the app's own formulas (K/stats/ListeningStats.kt). Notes: docs/spec2/api-stats.md.
  */
 import './stats.strings.js';
+import { inEdition, keyOf } from '../edition.js';
 import { allPhones, announce, BOOKS, engine, icon, onTap, registerRehearsable, registerScreen, render, setAttr, setDisabled, setText, upper } from '../index.js';
 import { hideKeyboard } from '../focus.js';
 import { profile } from '../profile.js';
@@ -13,7 +14,7 @@ import { isRestoring } from '../rehearsal.js';
 import { durationLabel, mountShell, progressBar } from '../library/parts.js';
 import { libraryFor } from '../library/store.js';
 
-const KEY = 'arlen-site:listening:v1';
+const KEY = keyOf('arlen-site:listening:v1');
 const DAY_MS = 86_400_000;
 const STREAK_MINIMUM = 60; // seconds
 const BUCKETS = 20; // per 1×
@@ -119,6 +120,8 @@ function calculate(entries, today, finished) {
 
 const WEEK = [42, 58, 35, 66, 51, 84, 73]; // minutes, Monday first
 const TODAY = 23 * 60 + 48;
+/** The Polish books that were heard are longer. Their owner has as many days with a book, and from the week before last back more time on each of them. */
+const LONGER = inEdition({ en: 1, pl: 1.7 });
 const RUNS = [5, 6, 4, 5, 3, 6, 4]; // days in a row, each run followed by a day without a book. Never seven: that one is for the demonstration
 /** How long the demo library took to hear: every book up to where a first visitor finds it, at its own speed. */
 const HEARD = BOOKS.reduce((sum, { start }) => sum + (start ? start.position / start.speed : 0), 0);
@@ -139,7 +142,7 @@ function history(last, left, today, run = 0) {
   let day = last;
   for (let i = run; left > 0; i++) {
     for (let n = RUNS[i % RUNS.length]; n > 0 && left > 0; n--, day--) {
-      const seconds = Math.min(left, day === today ? TODAY : (WEEK[weekdayOf(day)] + ((day * 5) % 4) * 3) * 60);
+      const seconds = Math.min(left, day === today ? TODAY : (WEEK[weekdayOf(day)] + ((day * 5) % 4) * 3) * 60 * (today - day > 7 ? LONGER : 1));
       entries.push(...session(day, seconds, today));
       left -= seconds;
     }

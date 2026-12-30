@@ -1,10 +1,9 @@
 /**
- * Chapter 12, "Arlen counts your listening hours": the app's Stats tab on the phone, and the same week on the page, in ink.
+ * Chapter 12, "Your listening history": the app's Stats tab on the phone, and the same week on the page, in ink.
  * Both draw one record (js/app/screens/stats.js), which grows only while the shared engine is playing.
  */
 import { appTIn, createPhone, engine, setAttr, setText } from '../app/index.js';
 import { durationWords, listening } from '../app/screens/stats.js';
-import { createBars } from '../site/now-playing.js';
 
 const DEMO = [84, 58, 35, 66, 51, 73, 42].map((minutes) => minutes * 60);
 const DAY = 720; // ms a day of the demonstration takes
@@ -20,7 +19,6 @@ const TEXT = {
   ahead: { en: 'still to come', pl: 'jeszcze przed Tobą' },
   row: { en: '% in a row', pl: '% z rzędu' },
   best: { en: 'best streak %', pl: 'najlepsza seria: %' },
-  note: { en: 'Example numbers. A day counts after one minute of listening.', pl: 'Liczby przykładowe. Dzień liczy się po minucie słuchania.' },
 };
 const SAY = {
   empty: { en: 'A new week begins. Nothing is counted yet.', pl: 'Zaczyna się nowy tydzień. Licznik stoi na zerze.' },
@@ -40,8 +38,7 @@ const MARKUP = `
 <div class="week__chart">
   <p class="week__streak"><b></b> <span></span></p>
   <ul class="week__days">${'<li class="week__day"><span class="visually-hidden"></span><span class="week__bar" aria-hidden="true"><i></i></span><span class="week__letter" aria-hidden="true"></span><span class="week__today" aria-hidden="true"></span></li>'.repeat(7)}</ul>
-</div>
-<p class="week__note"><span></span></p>`;
+</div>`;
 
 export default function mount(ctx) {
   const { root, stage, slot, t, lang } = ctx;
@@ -58,7 +55,6 @@ export default function mount(ctx) {
     const [text, bar, letter, today] = el.children;
     return { el, text, fill: bar.firstElementChild, letter, today };
   });
-  $('note').prepend(createBars({ size: 18 }));
   slot('week').append(panel);
 
   const holder = document.createElement('div');
@@ -117,7 +113,6 @@ export default function mount(ctx) {
     inWeek('narrow').forEach((letter, i) => setText(days[i].letter, letter));
     panel.setAttribute('aria-label', t(TEXT.name));
     setText($('name'), t(TEXT.week));
-    setText($('note').lastElementChild, t(TEXT.note));
     drawn = null;
     draw();
   }

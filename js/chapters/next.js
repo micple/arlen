@@ -1,5 +1,5 @@
 /**
- * Chapter 7, "A queue for later". The phone shows the app's "What next" tab; the page shows the same queue as
+ * Chapter 7, "Line up what to hear next". The phone shows the app's "What next" tab; the page shows the same queue as
  * covers standing in line. Both draw js/app/screens/whatnext/queue.js, so an order changed on one changes on the other.
  */
 import { appTIn, createPhone, engine, markLang, setText } from '../app/index.js';
@@ -83,9 +83,6 @@ export default function mount(ctx) {
         list().scrollTo({ top: phone.el.querySelector('.wn-bar').offsetTop - 8, behavior: ctx.reducedMotion() ? 'instant' : 'smooth' });
         caption({ en: 'And that is how it stays.', pl: 'I tak już zostaje.' });
         await s.wait(2200);
-        // The visitor's own queue comes back now, and this sentence stays beside it.
-        caption({ en: 'Your turn. Add a book or move one.', pl: 'Teraz Ty. Dodaj książkę albo zmień kolejność.' });
-        await s.wait(700);
       } finally {
         s.done();
       }
@@ -126,6 +123,8 @@ function mountLine({ t, lang, onLang, reducedMotion }, box, toFront) {
     const [now] = entries;
     line.toggleAttribute('data-empty', !now);
     const first = now && (now.status ? appTIn(lang(), STATUS[now.status]) : t({ en: 'First in the queue', pl: 'Pierwsza w kolejce' }));
+    // They repeat what the phone shows: with a book in the queue they are only heard.
+    for (const el of [label, reason]) el.classList.toggle('visually-hidden', Boolean(now));
     setText(label, first ?? t({ en: 'The queue is empty.', pl: 'Kolejka jest pusta.' }));
     setText(title, now?.book.title ?? '');
     markLang(title, now?.book);

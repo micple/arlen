@@ -1,7 +1,8 @@
 /**
- * Chapter 3, "Free audiobooks inside". The visitor's own phone, open on the list of free audiobooks. Whatever is downloaded
+ * Chapter 3, "Free and legal audiobooks". The visitor's own phone, open on the list of free audiobooks. Whatever is downloaded
  * by hand stays in the visitor's library; the demonstration downloads one book in a rehearsal, so it is gone again afterwards.
  */
+import { EDITION, inEdition } from '../app/edition.js';
 import { createPhone, engine } from '../app/index.js';
 import { downloadId } from '../app/library/downloads.js';
 import { ALL, library, NO_FILTERS } from '../app/library/store.js';
@@ -10,19 +11,20 @@ import { openCatalog } from '../app/catalog/hooks.js';
 import { downloadsOf } from '../app/catalog/store.js';
 import '../app/screens/library.js';
 
-/* The Call of the Wild: its first recording names the title in the list, the other one lies on this page. */
-const WORK = 'lv:15316';
-const RECORDING = 'lv:4751';
+/* The Call of the Wild: its first recording names the title in the list, the other one lies on this page. In Polish Alicja w Krainie Czarów, which has one recording. */
+const { WORK, RECORDING } = inEdition({
+  en: { WORK: 'lv:15316', RECORDING: 'lv:4751' },
+  pl: { WORK: 'wl:carroll-alicja-w-krainie-czarow', RECORDING: 'wl:carroll-alicja-w-krainie-czarow' },
+});
 const ALONE = new Set(['player', 'library', 'search', 'whatnext', 'stats', 'profile']); // screens that open without being told anything
 
 const SAY = {
   list: { en: 'You pick a book from the list.', pl: 'Wybierasz książkę z listy.' },
-  book: { en: 'Some books have several readers. Choose a voice.', pl: 'Jedna książka może mieć kilku lektorów. Wybierasz głos.' },
+  book: { en: 'Some books have several readers. Choose a voice.', pl: 'Widzisz, kto czyta i jak długo.' },
   sample: { en: 'The sample is playing. This demo is silent.', pl: 'Gra próbka. W tym pokazie jej nie słychać.' },
-  ask: { en: 'First, Arlen asks about Wi-Fi and the folder.', pl: 'Za pierwszym razem Arlen pyta o Wi-Fi i folder.' },
+  ask: { en: 'First, Arlen asks about Wi-\u2060Fi and the folder.', pl: 'Za pierwszym razem Arlen pyta o Wi-\u2060Fi i folder.' },
   eleven: { en: 'Eleven of these recordings really download and play here.', pl: 'Jedenaście nagrań naprawdę tu pobierzesz i włączysz.' },
   ready: { en: 'It is on the phone now. No internet needed.', pl: 'Książka jest już w telefonie. Zagra bez internetu.' },
-  yours: { en: 'Your turn. Play a sample, now with sound.', pl: 'Teraz Ty. Włącz próbkę, już z dźwiękiem.' },
 };
 
 export default function mount(ctx) {
@@ -42,7 +44,7 @@ export default function mount(ctx) {
     engine.pause();
     library.set({ shelves: null, loose: [], leaving: null, removing: null, detached: null, folders: true, shelfId: ALL, ...NO_FILTERS, activeViews: {}, notice: null, importResult: null });
     if (library.downloaded.includes(downloadId(RECORDING))) library.removeDownload(downloadId(RECORDING));
-    queue.set({ languages: ['en'], wifiOnly: true, folder: null, accepted: false, paused: false, jobs: [] });
+    queue.set({ languages: [EDITION], wifiOnly: true, folder: null, accepted: false, paused: false, jobs: [] });
     phone.closeSheet();
     openCatalog(phone);
   }
@@ -83,9 +85,6 @@ export default function mount(ctx) {
         await s.wait(1500);
         await s.tap('catalog-play');
         await s.wait(2600);
-        // The visitor's own list comes back in a moment; this sentence stays beside it.
-        caption(SAY.yours);
-        await s.wait(900);
       } finally {
         s.done();
       }

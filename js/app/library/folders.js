@@ -4,15 +4,35 @@
  */
 import { registerAppLanguage } from '../index.js';
 import { BOOKS, SHELVES } from '../books.js';
+import { EDITION, inEdition } from '../edition.js';
 
-/** Each shelf of the demo library has one folder. */
-export const SHELF_FOLDER = { novels: 'Audiobooks', audiobooks: 'Audiobooks', bedtime: 'Bedtime', italian: 'Italiano', podcasts: 'Podcasts' };
-/** The visitor's own storage: the shared library's folders with their books. */
-export const LIBRARY_FOLDERS = Object.fromEntries(SHELVES.map((shelf) => [SHELF_FOLDER[shelf.id], shelf.bookIds]));
+/** Each shelf of the demo library has one folder. Those of books lie side by side in Audiobooks, as after "a shelf for each subfolder". 'audiobooks' is the first shelf of a new installation. The owner of each library has named them in their own language. */
+export const SHELF_FOLDER = inEdition({
+  en: {
+    adventure: 'Adventure', scifi: 'Science fiction', mystery: 'Mystery and horror', novels: 'Novels', bedtime: 'Bedtime', psychology: 'Psychology',
+    italian: 'Italiano', podcasts: 'Podcasts', audiobooks: 'Audiobooks',
+  },
+  pl: {
+    adventure: 'Przygoda', scifi: 'Fantastyka', mystery: 'Kryminał i groza', novels: 'Powieści', bedtime: 'Na dobranoc', psychology: 'Psychologia',
+    italian: 'Italiano', podcasts: 'Podcasty', audiobooks: 'Audiobooki',
+  },
+});
+/** The folder with those of books in it. */
+export const AUDIOBOOKS = SHELF_FOLDER.audiobooks;
+/** Folders any phone has, named by Android and not by the owner: in English on every phone. */
+const ANDROID = new Set(['Documents', 'Download', 'Movies', 'Music', 'Pictures', 'Screenshots']);
+/** The language a folder's name is written in, for the lang attribute. */
+export const folderLang = (name) => (EDITION === 'en' || ANDROID.has(name) ? 'en' : name === SHELF_FOLDER.italian ? 'it' : EDITION);
+const inAudiobooks = SHELVES.filter((shelf) => shelf.kind === 'books');
+/** The visitor's own storage: the folders at its top, with all their books. */
+export const LIBRARY_FOLDERS = {
+  [AUDIOBOOKS]: inAudiobooks.flatMap((shelf) => shelf.bookIds),
+  ...Object.fromEntries(SHELVES.filter((shelf) => !inAudiobooks.includes(shelf)).map((shelf) => [SHELF_FOLDER[shelf.id], shelf.bookIds])),
+};
 /** Folders of any phone, without audiobooks: Android's chooser (screens/picker.js) lets the visitor choose them too. */
 export const OTHER_FOLDERS = ['Documents', 'Movies', 'Music', 'Pictures', 'Screenshots'];
 /** The folders inside a folder that hold books, for "Import collections"; the chooser shows the same ones. */
-export const SUBFOLDERS = { Audiobooks: { 'H. G. Wells': ['the-war-of-the-worlds'], 'Jack London': ['the-call-of-the-wild'] } };
+export const SUBFOLDERS = { [AUDIOBOOKS]: Object.fromEntries(inAudiobooks.map((shelf) => [SHELF_FOLDER[shelf.id], shelf.bookIds])) };
 
 /**
  * Everything on the phone's storage, below the folders given ({ folder: [book ids] }): name → { parent, folders, files, bookIds }.

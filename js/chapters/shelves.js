@@ -1,5 +1,5 @@
 /**
- * Chapter 1, "Shelves for all your books". On the page stand the visitor's shelves with their books, one row each;
+ * Chapter 1, "Manage dozens, even hundreds of books with ease". On the page stand the visitor's shelves with their books;
  * a row puts its shelf on the phone. The phone's own shelf switcher does the same, and each follows the other
  * through the shared library. A shelf made, renamed or deleted on the phone changes the rows too.
  */
@@ -9,12 +9,11 @@ import '../app/screens/library.js';
 import '../app/screens/search.js';
 import '../app/sheets/shelf-switcher.js';
 
-const GAP = 6; // between two covers, as in shelves.css
-/* How many, in the words the app has for the kind of shelf. */
+/* How many, by the kind of shelf. A title on a shelf of a course is a part with many lessons, one on a shelf of podcasts a whole show. */
 const KINDS = {
   books: { en: ['book', 'books'], pl: { one: 'książka', few: 'książki', many: 'książek' } },
-  courses: { en: ['lesson', 'lessons'], pl: { one: 'lekcja', few: 'lekcje', many: 'lekcji' } },
-  shows: { en: ['episode', 'episodes'], pl: { one: 'odcinek', few: 'odcinki', many: 'odcinków' } },
+  courses: { en: ['part', 'parts'], pl: { one: 'część', few: 'części', many: 'części' } },
+  shows: { en: ['podcast', 'podcasts'], pl: { one: 'podcast', few: 'podcasty', many: 'podcastów' } },
 };
 const polish = new Intl.PluralRules('pl');
 const howMany = (n, kind) => ({ en: `${n} ${KINDS[kind].en[n === 1 ? 0 : 1]}`, pl: `${n} ${KINDS[kind].pl[polish.select(n)]}` });
@@ -40,58 +39,99 @@ export default function mount(ctx) {
   function rowOf(shelf) {
     let row = rows.get(shelf.id);
     if (!row) {
-      const el = document.createElement('button');
-      el.type = 'button';
-      el.className = 'shelf-row';
+      // The button has the name and takes a press anywhere on the shelf; the books beside it can be pushed sideways.
+      const line = document.createElement('div');
+      line.className = 'shelf-line';
+      line.innerHTML = '<button type="button" class="shelf-row"><i class="shelf-row__dot" aria-hidden="true"></i><span class="shelf-row__name"><span class="display"></span> <small></small></span></button><div class="shelf-row__books" role="group"></div>';
+      const [el, books] = line.children;
       el.dataset.shelf = shelf.id;
-      el.innerHTML = '<i class="shelf-row__dot" aria-hidden="true"></i><span class="shelf-row__name"><span class="display"></span> <small></small></span><span class="shelf-row__books" aria-hidden="true"></span>';
-      row = { el, name: el.querySelector('.display'), count: el.querySelector('small'), books: el.lastElementChild, ids: null };
+      row = { line, el, name: el.querySelector('.display'), count: el.querySelector('small'), books, ids: null };
+      books.addEventListener('scroll', () => edges([row]), { passive: true });
+      dragged(books);
       rows.set(shelf.id, row);
       sizes.observe(row.books);
+      coming.observe(line);
     }
     return row;
   }
-  /** True when the row has other covers now: they still have to be fitted. */
   function putBooks(row, ids) {
     const books = ids.map((id) => engine.book(id)); // with the title and the author as the visitor may have changed them
     const now = JSON.stringify(books.map((b) => [b.id, b.title, b.author]));
-    if (row.ids === now) return false;
+    if (row.ids === now) return;
     row.ids = now;
     row.books.replaceChildren(...books.map((book, i) => {
       const el = document.createElement('span');
       el.className = 'shelf-row__book';
       el.style.setProperty('--i', i);
+      el.setAttribute('aria-hidden', 'true');
       el.innerHTML = '<b></b>';
       el.firstChild.textContent = book.title.slice(0, 2).toUpperCase(); // on the app's plain covers, as in its small thumbnails
-      paintCover(el, book, { size: 's' });
       return el;
-    }), Object.assign(document.createElement('span'), { className: 'shelf-row__more' }));
-    return true;
+    }));
+    row.unpainted = books;
+    if (row.near) paintSoon(row);
+    row.books.style.setProperty('--n', Math.max(2, books.length));
   }
-  /** Whole covers only: as many as there is room for, then how many more. All rows are measured before any is written, so the page is laid out once. */
-  function fit(some) {
-    const sized = some.map((row) => { const all = [...row.books.children]; const more = all.pop(); return { all, more, width: row.books.clientWidth, one: all[0]?.offsetWidth }; });
-    for (const { all, more, width, one } of sized) {
-      if (!all.length || !width) continue;
-      const room = Math.floor((width + GAP) / (one + GAP));
-      const shown = all.length <= room ? all.length : Math.max(1, room - 1);
-      all.forEach((el, i) => el.toggleAttribute('data-out', i >= shown));
-      more.textContent = shown < all.length ? `+${all.length - shown}` : '';
+  /* A hundred covers are a lot of drawing: a shelf gets its own when it comes near the window, one shelf a frame, so neither the page's start nor a scroll waits for them. */
+  const queue = new Set();
+  function paintSoon(row) {
+    if (!queue.size) requestAnimationFrame(paintNext);
+    queue.add(row);
+  }
+  function paintNext() {
+    const [row] = queue;
+    queue.delete(row);
+    row.unpainted?.forEach((book, i) => paintCover(row.books.children[i], book, { size: 's' }));
+    row.unpainted = null;
+    edges([row]);
+    if (queue.size) requestAnimationFrame(paintNext);
+  }
+  const coming = new IntersectionObserver((entries) => {
+    for (const row of rows.values()) {
+      const entry = entries.findLast((e) => e.target === row.line);
+      if (!entry) continue;
+      row.near = entry.isIntersecting;
+      if (row.near && row.unpainted) paintSoon(row);
+    }
+  }, { rootMargin: '700px' });
+
+  /** Which ends of a row are cut off: those fade, and only a row that is cut can have the focus. Read from all, then written, so the page is laid out once. */
+  function edges(some) {
+    const seen = some.map(({ books }) => [books, books.scrollLeft, books.scrollWidth - books.clientWidth]);
+    for (const [books, at, most] of seen) {
+      books.toggleAttribute('data-before', at > 2);
+      books.toggleAttribute('data-after', at < most - 2);
+      if (most > 2) books.tabIndex = 0; else books.removeAttribute('tabindex');
     }
   }
-  const sizes = new ResizeObserver((entries) => { const targets = new Set(entries.map((e) => e.target)); fit([...rows.values()].filter((row) => targets.has(row.books))); });
+  /** A mouse pushes the books as a finger does. The press that ends a push does not choose the shelf. */
+  let pushed = false;
+  function dragged(books) {
+    let from = null;
+    books.addEventListener('pointerdown', (e) => { pushed = false; if (e.pointerType === 'mouse' && e.button === 0 && books.tabIndex === 0) from = { x: e.clientX, left: books.scrollLeft }; });
+    books.addEventListener('pointermove', (e) => {
+      if (!from || (!pushed && Math.abs(e.clientX - from.x) < 5)) return;
+      if (!pushed) { pushed = true; books.setPointerCapture(e.pointerId); books.toggleAttribute('data-pushed', true); }
+      books.scrollLeft = from.left - (e.clientX - from.x);
+    });
+    for (const end of ['pointerup', 'pointercancel']) books.addEventListener(end, () => { from = null; books.removeAttribute('data-pushed'); setTimeout(() => { pushed = false; }); }); // its click comes first
+  }
+  const sizes = new ResizeObserver((entries) => {
+    for (const { target, contentRect: { width, height } } of entries) { target.style.setProperty('--w', `${width}px`); target.style.setProperty('--h', `${height}px`); }
+    const targets = new Set(entries.map((e) => e.target));
+    edges([...rows.values()].filter((row) => targets.has(row.books)));
+  });
 
   const follow = () => {
     const shelves = library.allShelves().filter((shelf) => !shelf.system && shelf.id !== library.state.removing?.id);
     const now = library.activeShelf().id;
     const list = shelves.map(rowOf);
     box.toggleAttribute('data-all', now === ALL);
-    if (list.length !== box.children.length || list.some((row, i) => row.el !== box.children[i])) {
+    if (list.length !== box.children.length || list.some((row, i) => row.line !== box.children[i])) {
       const had = box.contains(document.activeElement) && document.activeElement;
-      box.replaceChildren(...list.map((row) => row.el));
-      if (had) (had.isConnected ? had : box.firstElementChild)?.focus({ preventScroll: true });
+      box.replaceChildren(...list.map((row) => row.line));
+      if (had) (had.isConnected ? had : box.querySelector('.shelf-row'))?.focus({ preventScroll: true });
     }
-    const fresh = [];
     shelves.forEach((shelf, i) => {
       const row = list[i];
       const ids = shelf.bookIds.filter((id) => engine.book(id));
@@ -99,12 +139,12 @@ export default function mount(ctx) {
       const count = t(howMany(ids.length, shelf.kind));
       if (row.name.textContent !== name) row.name.textContent = name;
       if (row.count.textContent !== count) row.count.textContent = count;
-      row.el.style.setProperty('--shelf', `var(--app-shelf-${shelf.color})`);
+      row.books.setAttribute('aria-label', `${name}, ${count}`);
+      row.line.style.setProperty('--shelf', `var(--app-shelf-${shelf.color})`);
       const pressed = String(shelf.id === now);
       if (row.el.getAttribute('aria-pressed') !== pressed) row.el.setAttribute('aria-pressed', pressed);
-      if (putBooks(row, ids)) fresh.push(row);
+      putBooks(row, ids);
     });
-    fit(fresh);
   };
   const write = () => {
     box.setAttribute('aria-label', t({ en: 'Shelf on the phone', pl: 'Półka w telefonie' }));
@@ -128,8 +168,8 @@ export default function mount(ctx) {
   });
 
   box.addEventListener('click', (event) => {
-    const row = event.target.closest('[data-shelf]');
-    if (!row) return;
+    const row = event.target.closest('.shelf-line')?.querySelector('[data-shelf]');
+    if (!row || pushed) return;
     phone.closeSheet();
     if (phone.screen !== 'library') phone.show('library');
     library.selectShelf(row.dataset.shelf);
@@ -155,14 +195,14 @@ export default function mount(ctx) {
       try {
         phone.closeSheet();
         phone.show('library');
-        library.set({ shelves: null, loose: [], removing: null, detached: null, leaving: null, folders: true, shelfId: 'novels', layout: 'grid', ...NO_FILTERS, activeViews: {}, scan: null, checked: false, notice: null, importResult: null, query: '', everywhere: false });
-        caption({ en: 'Novels stand on one shelf.', pl: 'Na jednej półce stoją powieści.' });
+        library.set({ shelves: null, loose: [], removing: null, detached: null, leaving: null, folders: true, shelfId: 'scifi', layout: 'grid', ...NO_FILTERS, activeViews: {}, scan: null, checked: false, notice: null, importResult: null, query: '', everywhere: false });
+        caption({ en: 'Science fiction stands on one shelf.', pl: 'Na jednej półce stoi fantastyka.' });
         await s.wait(1300);
-        await choose('bedtime');
+        await choose('psychology');
         caption({ en: 'Another shelf, other books.', pl: 'Inna półka, inne książki.' });
         await s.wait(1500);
         await choose('podcasts');
-        caption({ en: 'Podcasts, one episode under another.', pl: 'Tu stoją podcasty, odcinek pod odcinkiem.' });
+        caption({ en: 'The podcasts have a shelf too.', pl: 'Podcasty też mają swoją półkę.' });
         await s.wait(1700);
         await choose('all');
         caption({ en: 'And here is the whole library.', pl: 'A tu widać całą bibliotekę.' });
@@ -172,9 +212,6 @@ export default function mount(ctx) {
         const row = tiles.find((tile) => tile.offsetTop > tiles[0].offsetTop + 8);
         if (row) list()?.scrollTo({ top: row.offsetTop - list().clientHeight + row.offsetHeight + 12, behavior: ctx.reducedMotion() ? 'instant' : 'smooth' });
         await s.wait(1900);
-        // The visitor's own shelf comes back in a moment; this sentence stays beside it.
-        caption({ en: 'Your turn. Pick a shelf.', pl: 'Teraz Ty. Wybierz półkę.' });
-        await s.wait(600);
       } finally {
         s.done();
       }

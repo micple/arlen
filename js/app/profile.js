@@ -1,7 +1,8 @@
 /** What the "You" tab keeps: the listener's name and yearly goal. Loaded with the first screen that needs it. */
+import { keyOf } from './edition.js';
 import { registerRehearsable } from './rehearsal.js';
 
-const KEY = 'arlen-site:profile:v1';
+const KEY = keyOf('arlen-site:profile:v1');
 export const NAME_MAX = 60; // K/ui/ProfileScreen.kt, ProfileEditor
 export const GOAL_MAX = 999;
 const DEFAULTS = Object.freeze({ name: null, goal: 12 }); // K/data/LibraryEntities.kt:442

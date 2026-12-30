@@ -13,6 +13,7 @@ import {
   announce, balancedColumns, createSlider, engine, icon, langTag, onTap, reducedMotion, registerRehearsable, registerScreen, registerSheet, render,
   setAttr, setDisabled, setText, SKIP_CHOICES, SPEED, speedLabel, speedNumber, TRACK, trackPainter, upper,
 } from '../index.js';
+import { keyOf } from '../edition.js';
 import { APP_LANGUAGES } from '../strings/langs/index.js';
 import { prefs } from '../../site/prefs.js';
 import { loadSettingsLanguage } from './settings.strings.js';
@@ -33,7 +34,7 @@ export const PAGES = {
 
 /* ---------- the store ---------- */
 
-const KEY = 'arlen-site:settings:v1';
+const KEY = keyOf('arlen-site:settings:v1');
 const DEFAULTS = Object.freeze({ scan: true, start: 'book', unwatched: Object.freeze([]) });
 
 function stored() {
@@ -99,7 +100,7 @@ export const SETTINGS = [
     id: 'language', page: 'appearance', name: 'settings_language', def: null, get: () => prefs.get().appLang, set: chooseLanguage,
     text: (t, v) => APP_LANGUAGES.find((l) => l.code === v)?.name ?? t('language_system_default'),
   },
-  { id: 'theme', page: 'appearance', name: 'settings_theme', def: 'system', get: () => prefs.get().theme, set: (theme) => prefs.set({ theme }), text: (t, v) => t(`settings_theme_${v}`) },
+  { id: 'theme', page: 'appearance', name: 'settings_theme', def: 'light', get: () => prefs.get().theme, set: (theme) => prefs.set({ theme }), text: (t, v) => t(`settings_theme_${v}`) },
   {
     id: 'accent', page: 'appearance', name: 'settings_accent_color', def: 'arlen', get: () => prefs.get().accent, set: (accent) => prefs.set({ accent }),
     text: (t, v) => t(ACCENTS.find(([id]) => id === v)[1]),

@@ -1,7 +1,9 @@
 /** The playground behind kit.html. Not part of the public kit. */
 import { prefs } from '../site/prefs.js';
+import { turnPages } from '../site/turn.js';
 import { BOOKS, covers, createPhone, engine, FEATURED, FIXTURES, icon, isAbort, loadFixtureFromUrl, paintBackdrop, paintCover, render } from './index.js';
 import { SCREEN_NAMES } from './registry-names.js';
+import { AUDIOBOOKS } from './library/folders.js';
 import { createLibrary, emptyLibrary } from './library/store.js';
 
 const query = new URLSearchParams(location.search);
@@ -10,6 +12,7 @@ const grid = $('grid');
 
 for (const key of ['theme', 'accent']) if (query.get(key)) prefs.set({ [key]: query.get(key) });
 if (query.get('lang')) prefs.set({ siteLang: query.get('lang') });
+turnPages();
 const fixture = loadFixtureFromUrl();
 const phones = {};
 Object.assign(window, { covers, engine, phones, prefs }); // for the console and for tests
@@ -34,7 +37,7 @@ const SCREENS = {
   'library-list': ['library', { layout: 'list' }],
   empty: ['empty', { library: createLibrary({ folders: false }) }],
   picker: ['picker'],
-  'picker-ask': ['picker', {}, async (phone) => { for (const act of ['folder-audiobooks', 'use-folder']) phone.el.querySelector(`[data-act="${act}"]`).click(); }],
+  'picker-ask': ['picker', {}, async (phone) => { for (const act of [`folder-${AUDIOBOOKS.toLowerCase()}`, 'use-folder']) phone.el.querySelector(`[data-act="${act}"]`).click(); }],
   search: ['search', {}, (phone) => {
     const field = phone.el.querySelector('[data-act="search-field"]');
     field.value = 'the';
@@ -157,7 +160,7 @@ $('lang').value = state.siteLang;
 $('data').value = fixture ?? '';
 $('theme').onchange = (e) => prefs.set({ theme: e.target.value });
 $('accent').onchange = (e) => prefs.set({ accent: e.target.value });
-$('lang').onchange = (e) => prefs.set({ siteLang: e.target.value });
+$('lang').onchange = (e) => prefs.set({ siteLang: e.target.value }); // the other language has another library: the page is loaded again
 const setWidth = (w) => grid.style.setProperty('--kit-w', `${w}px`);
 $('width').onchange = (e) => setWidth(e.target.value);
 if (query.get('width')) { $('width').value = query.get('width'); setWidth(query.get('width')); }

@@ -6,10 +6,11 @@
  * a minute, and the badges below follow from it. Nothing is earned here. What the visitor changes (a seal, a volume, riddles, settings)
  * is stored as `arlen-site:story:v1`. A phone with a library of its own shows a new listener, and its changes are not stored.
  */
+import { inEdition, keyOf } from '../edition.js';
 import { BOOKS, engine, registerRehearsable } from '../index.js';
 import { libraryFor } from '../library/store.js';
 
-const KEY = 'arlen-site:story:v1';
+const KEY = keyOf('arlen-site:story:v1');
 export const MODES = ['full', 'brief', 'quiet', 'hidden'];
 export const FOLLOW_MAX = 3;
 export const TITLE_MAX = 80;
@@ -35,18 +36,35 @@ export function levelAt(points) {
 
 /* ---------- the prepared listener ---------- */
 
-/** Badge, points, days since it was earned, the volume it stands in. Every one follows from the books below; see docs/spec2/api-badges.md. */
-const EARNED = [
-  [1, 10, 29, 1], [2, 25, 28, 1], [34, 50, 25, 1], [13, 25, 24, 1],
-  [7, 25, 22, 2], [26, 50, 22, 2], [25, 50, 21, 2], [24, 25, 20, 2], [3, 50, 18, 2], [14, 50, 11, 2], [20, 50, 10, 2],
-  [39, 50, 7, 3], [28, 10, 2, 3],
-];
+/**
+ * Badge, points, days since it was earned, the volume it stands in. Every one follows from the books below; see docs/spec2/api-badges.md.
+ * The Polish owner has heard four readers and not five, but five genres: badge 21 instead of 20.
+ */
+const EARNED = inEdition({
+  en: [
+    [1, 10, 29, 1], [2, 25, 28, 1], [34, 50, 25, 1], [13, 25, 24, 1],
+    [7, 25, 22, 2], [26, 50, 22, 2], [25, 50, 21, 2], [24, 25, 20, 2], [3, 50, 18, 2], [14, 50, 11, 2], [20, 50, 10, 2],
+    [39, 50, 7, 3], [28, 10, 2, 3],
+  ],
+  pl: [
+    [1, 10, 29, 1], [2, 25, 28, 1], [34, 50, 27, 1], [13, 25, 26, 1],
+    [7, 25, 24, 2], [26, 50, 24, 2], [25, 50, 23, 2], [24, 25, 22, 2], [3, 50, 22, 2], [14, 50, 19, 2], [21, 50, 10, 3],
+    [39, 50, 9, 3], [28, 10, 2, 3],
+  ],
+});
 const SEALED = [[41, 100, 13]];
 const NEW = [28]; // claimed but not looked at yet; a closed seal is always new
 /** Books heard to the end, days ago, the volume. */
-const FINISHED = [['alice-in-wonderland', 24, 1], ['dr-jekyll-and-mr-hyde', 20, 2], ['frankenstein', 11, 2], ['hound-of-the-baskervilles', 6, 3]];
+const FINISHED = inEdition({
+  en: [['alice-in-wonderland', 24, 1], ['dr-jekyll-and-mr-hyde', 20, 2], ['frankenstein', 11, 2], ['hound-of-the-baskervilles', 6, 3]],
+  // Here 'frankenstein' is Portret Doriana Graya (books.pl.js). Frankenstein itself is the book of the badge under the seal.
+  pl: [['alice-in-wonderland', 26, 1], ['dr-jekyll-and-mr-hyde', 24, 2], ['frankenstein', 19, 2], ['pl-frankenstein', 12, 3], ['hound-of-the-baskervilles', 8, 3]],
+});
 /** What each finished volume holds, in minutes; the last one holds the rest. `best`: its longest streak. */
-const VOLUMES = { 1: { wall: 226, content: 215, best: 3, genre: 'Fantasy' }, 2: { wall: 688, content: 695, best: 6, genre: 'Horror' }, 3: { best: 6, genre: 'Crime' } };
+const VOLUMES = inEdition({
+  en: { 1: { wall: 226, content: 215, best: 3, genre: 'Fantasy' }, 2: { wall: 688, content: 695, best: 6, genre: 'Horror' }, 3: { best: 6, genre: 'Crime' } },
+  pl: { 1: { wall: 198, content: 190, best: 3, genre: 'Fantastyka' }, 2: { wall: 762, content: 770, best: 6, genre: 'Klasyka' }, 3: { best: 6, genre: 'Kryminał' } },
+});
 /** All that the example says was heard, in seconds: of the recordings, and by the clock (as stats.js counts it). */
 export const HEARD = BOOKS.reduce((sum, { start }) => sum + (start?.position ?? 0), 0);
 const HEARD_WALL = BOOKS.reduce((sum, { start }) => sum + (start ? start.position / start.speed : 0), 0);

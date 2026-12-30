@@ -4,6 +4,7 @@
  * Its lists of folders, genres, authors and tags (LibraryFacetFilters.kt) and the other sheets it leads to come in its place and give it back.
  */
 import '../library/filter.strings.js';
+import { EDITION } from '../edition.js';
 import { announce, heartIcons, icon, markLang, onTap, registerSheet, render, setAttr, setDisabled, setText } from '../index.js';
 import { hideKeyboard } from '../focus.js';
 import { styles } from '../styles.js';
@@ -212,7 +213,7 @@ registerSheet('filter-facets', {
       const text = one ? folderText(t, key) : label || t('unknown_author');
       setText(row.children[1], text);
       if (kind === 'authors') markLang(row.children[1], bookBy(lib, key));
-      else if (kind !== 'tags') setAttr(row.children[1], 'lang', 'en'); // a word of the files
+      else if (kind !== 'tags') setAttr(row.children[1], 'lang', EDITION); // a word of the files
       setText(row.children[2], String(count));
       onTap(row, () => {
         if (one) { picked.clear(); picked.add(key); } else if (!picked.delete(key)) picked.add(key);

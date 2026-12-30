@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js" data-theme="light" data-theme-choice="system" data-accent="arlen">
+<html lang="en" class="no-js" data-theme="light" data-theme-choice="light" data-accent="arlen">
 <head>
   <meta charset="utf-8">
   <meta name="google-site-verification" content="UqQoHaqgAO7i1Q_hD33Zvaf-Zu0SOung9R6Sy7aCVAo">
@@ -9,7 +9,8 @@
     (function (d) {
       var p = {}, pick = function (v, list, or) { return list.indexOf(v) < 0 ? or : v; };
       try { p = JSON.parse(localStorage.getItem('arlen-site:prefs:v1')) || {}; } catch (e) {}
-      var theme = pick(p.theme, ['light', 'dark'], 'system');
+      // Light, unless the visitor chose otherwise. Before version 2 'system' was stored for everyone, chosen or not. The address decides for this visit only.
+      var theme = (/[?&]theme=(light|dark)(&|$)/.exec(location.search) || [])[1] || (p.theme === 'system' && p.v !== 2 ? 'light' : pick(p.theme, ['system', 'dark'], 'light'));
       var asked = (/[?&]lang=(en|pl)(&|$)/.exec(location.search) || [])[1];
       var lang = asked || pick(p.siteLang, ['en', 'pl'], /^pl/i.test(navigator.language) ? 'pl' : 'en');
       d.classList.remove('no-js');
@@ -37,6 +38,7 @@
   <meta name="description" content="Arlen is an audiobook player for Android. It puts your books on shelves, remembers where you stopped, counts your listening hours and has free audiobooks&nbsp;inside." data-i18n-attr="content:meta.description">
   <meta name="theme-color" content="#DF3918">
   <meta name="arlen-audio-base" content="audio/">
+  <meta name="arlen-audio-base-pl" content="https://micple.github.io/arlen-audio-pl/">
   <link rel="icon" href="assets/brand/arlen-icon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/brand/arlen-icon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/brand/arlen-icon-512.png">
@@ -48,7 +50,7 @@
   <meta property="og:image" content="https://micple.github.io/arlen/assets/share/arlen-1200x630.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A red book cover with the words “Arlen plays the audiobooks you already own.”, the Arlen player on a phone, and a shelf of audiobook covers.">
+  <meta property="og:image:alt" content="A red book cover with the words “Listen to audiobooks your way”, the Arlen player on a phone, and a shelf of audiobook covers.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -103,6 +105,10 @@
       <div class="wrap cover__bar">
         <p class="brand"><svg class="brand__mark" viewBox="28 28 404 404" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M60 311 185 68Q194 49 214 49H246Q266 49 275 68L400 311C338 274 265 325 231 393L230 395L229 393C195 325 122 274 60 311ZM193 260H267A21 21 0 0 1 284.11 293.17L247.11 345.17A21 21 0 0 1 212.89 345.17L175.89 293.17A21 21 0 0 1 193 260ZM172 156a14 14 0 0 1 28 0v64a14 14 0 0 1 -28 0ZM216 96a14 14 0 0 1 28 0v124a14 14 0 0 1 -28 0ZM260 156a14 14 0 0 1 28 0v64a14 14 0 0 1 -28 0Z"/><path d="M62 323C114 293 187 319 230 395 182 335 104 320 45 358ZM398 323C346 293 273 319 230 395 278 335 356 320 415 358ZM60 367C114 335 183 350 230 395Q135 345 45 401ZM400 367C346 335 277 350 230 395Q325 345 415 401Z"/></svg><span class="visually-hidden">Arlen</span></p>
         <a class="cover__company" href="o-firmie.html?lang=en" data-i18n="company.about" data-i18n-attr="href:company.url">About us</a>
+        <button class="theme-switch js-only" type="button" data-theme-switch aria-pressed="false" aria-label="Dark theme" title="Dark theme" data-i18n-attr="aria-label:theme.dark;title:theme.dark">
+          <svg class="theme-switch__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 1 1 9.8 3.5a8 8 0 0 0 10.7 10.7Z"/></svg>
+          <svg class="theme-switch__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
         <nav class="lang js-only" aria-label="Language" data-i18n-attr="aria-label:lang.label">
           <a class="lang__link" href="?lang=en" lang="en" hreflang="en" data-set-lang="en" aria-current="true">English</a>
           <a class="lang__link" href="?lang=pl" lang="pl" hreflang="pl" data-set-lang="pl">Polski</a>
@@ -110,7 +116,7 @@
       </div>
       <div class="wrap cover__main">
         <div class="cover__words">
-          <h1 class="cover__title display" id="cover-title" tabindex="-1" data-i18n="cover.title">Arlen plays the audiobooks you already&nbsp;own.</h1>
+          <h1 class="cover__title display" id="cover-title" tabindex="-1" data-i18n="cover.title">Listen to&nbsp;audiobooks your&nbsp;way</h1>
           <p class="cover__lead" data-i18n="cover.lead">An audiobook player for Android. Point it at a&nbsp;folder, and Arlen puts the books on shelves, adds any missing covers and remembers where you stopped. If you have no audiobooks yet, there are free ones&nbsp;inside.</p>
           <div class="cover__action">
             <a class="button cover__get" hidden data-store-link data-i18n="store.get">Get it on Google&nbsp;Play</a>
@@ -132,11 +138,10 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="shelves.label">Chapter&nbsp;1</p>
-          <h2 class="chapter__title display" id="shelves-title" tabindex="-1" data-i18n="shelves.title">Shelves for all your&nbsp;books</h2>
+          <h2 class="chapter__title display" id="shelves-title" tabindex="-1" data-i18n="shelves.title">Manage dozens, even hundreds of&nbsp;books with&nbsp;ease</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="shelves.lead">Each shelf holds a&nbsp;collection of its own, with novels here, bedtime stories there and an Italian course next to them. One book can stand on several at once, which no bookcase can&nbsp;do.</p>
-          <p class="chapter__aside" data-i18n="shelves.aside">Podcasts fit too, if the episodes are saved on your phone. Arlen does not download&nbsp;them.</p>
+          <p class="chapter__lead" data-i18n="shelves.lead">Split your library your way: science fiction on one shelf, mysteries on another, the Italian course and the podcasts beside them. One book can stand on several shelves at&nbsp;once.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <div data-slot="shelf-names"></div>
@@ -152,11 +157,11 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="folder.label">Chapter&nbsp;2</p>
-          <h2 class="chapter__title display" id="folder-title" tabindex="-1" data-i18n="folder.title">Choose a&nbsp;folder</h2>
+          <h2 class="chapter__title display" id="folder-title" tabindex="-1" data-i18n="folder.title">Choose a&nbsp;folder, Arlen does the&nbsp;rest</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="folder.lead">Arlen goes through the folder, subfolders too, and puts the audiobooks on shelves. A&nbsp;book chopped into 27&nbsp;files stands there as&nbsp;one.</p>
-          <p class="chapter__aside" data-i18n="folder.aside">The files stay where they were. Arlen plays MP3, M4A, M4B, OPUS, FLAC and&nbsp;OGG.</p>
+          <p class="chapter__lead" data-i18n="folder.lead">Arlen looks through the folder and everything inside it, finds the audiobooks and puts them on shelves by&nbsp;itself.</p>
+          <p class="chapter__aside" data-i18n="folder.aside">Arlen plays MP3, M4A, M4B, OPUS, FLAC and OGG files. Your files stay where they&nbsp;were.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <a class="skip skip--phone button js-only" href="#free" data-i18n="skip.3">Skip this phone: chapter&nbsp;3</a>
@@ -171,11 +176,11 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="free.label">Chapter&nbsp;3</p>
-          <h2 class="chapter__title display" id="free-title" tabindex="-1" data-i18n="free.title">Free audiobooks inside</h2>
+          <h2 class="chapter__title display" id="free-title" tabindex="-1" data-i18n="free.title">Free and legal audiobooks</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="free.lead">In Arlen you can download books from two open libraries, LibriVox and Wolne Lektury. Listen to half a&nbsp;minute first, because you will be spending hours with that&nbsp;voice.</p>
-          <p class="chapter__aside" data-i18n="free.aside">You can listen offline to any book on your phone. Arlen downloads free audiobooks over Wi-Fi unless you choose&nbsp;otherwise.</p>
+          <p class="chapter__lead" data-i18n="free.lead">Arlen comes with classics from two open libraries, LibriVox and Wolne Lektury, legal and free. Play a&nbsp;sample and download the book you&nbsp;like.</p>
+          <p class="chapter__aside" data-i18n="free.aside">Save it on your phone and listen&nbsp;offline.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <a class="skip skip--phone button js-only" href="#place" data-i18n="skip.4">Skip this phone: chapter&nbsp;4</a>
@@ -190,11 +195,11 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="place.label">Chapter&nbsp;4</p>
-          <h2 class="chapter__title display" id="place-title" tabindex="-1" data-i18n="place.title">Back to the same&nbsp;sentence</h2>
+          <h2 class="chapter__title display" id="place-title" tabindex="-1" data-i18n="place.title">Come back to the same&nbsp;moment</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="place.lead">Press play after a&nbsp;month, and the book carries on from where it stopped. You can have three going at once and not get lost in any of&nbsp;them.</p>
-          <p class="chapter__aside" data-i18n="place.aside">When somebody talks over a&nbsp;line, skip back 10, 15, 30 or 60&nbsp;seconds. After a&nbsp;break Arlen can rewind a&nbsp;few seconds by itself, once you turn on “Rewind after a&nbsp;break”.</p>
+          <p class="chapter__lead" data-i18n="place.lead">Arlen keeps your place in every book. Come back after an hour or after a&nbsp;few weeks and carry on from the very same&nbsp;second.</p>
+          <p class="chapter__aside" data-i18n="place.aside">Missed something? One tap takes the recording back a&nbsp;moment, another skips&nbsp;ahead.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <a class="skip skip--phone button js-only" href="#chapters" data-i18n="skip.5">Skip this phone: chapter&nbsp;5</a>
@@ -209,11 +214,10 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="chapters.label">Chapter&nbsp;5</p>
-          <h2 class="chapter__title display" id="chapters-title" tabindex="-1" data-i18n="chapters.title">Chapters and&nbsp;bookmarks</h2>
+          <h2 class="chapter__title display" id="chapters-title" tabindex="-1" data-i18n="chapters.title">Mark your favorite passage</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="chapters.lead">One tap, and the bookmark is in the book. Call it “Ben Gunn appears”, and a&nbsp;year from now you can go straight to that&nbsp;scene.</p>
-          <p class="chapter__aside" data-i18n="chapters.aside">You can also go straight to a&nbsp;chapter from the list. The names come from M4B and M4A files, and for other books Arlen makes a&nbsp;list from the audio&nbsp;files.</p>
+          <p class="chapter__lead" data-i18n="chapters.lead">One tap and the book has a&nbsp;bookmark. Name it your way and come back to a&nbsp;favorite or important passage whenever you&nbsp;like.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <a class="skip skip--phone button js-only" href="#pace" data-i18n="skip.6">Skip this phone: chapter&nbsp;6</a>
@@ -228,10 +232,10 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="pace.label">Chapter&nbsp;6</p>
-          <h2 class="chapter__title display" id="pace-title" tabindex="-1" data-i18n="pace.title">Listen slower or&nbsp;faster</h2>
+          <h2 class="chapter__title display" id="pace-title" tabindex="-1" data-i18n="pace.title">Change the playback&nbsp;speed</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="pace.lead">When a&nbsp;narrator drags, speed up, as much as three times, and when one races, slow down, even to half. Set it once, and the book&nbsp;remembers.</p>
+          <p class="chapter__lead" data-i18n="pace.lead">Narrator too slow? Speed the recording up, even to three times. Too fast? Slow it down by half. Arlen remembers the speed for each book&nbsp;separately.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <a class="skip skip--phone button js-only" href="#next" data-i18n="skip.7">Skip this phone: chapter&nbsp;7</a>
@@ -246,11 +250,11 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="next.label">Chapter&nbsp;7</p>
-          <h2 class="chapter__title display" id="next-title" tabindex="-1" data-i18n="next.title">A&nbsp;queue for&nbsp;later</h2>
+          <h2 class="chapter__title display" id="next-title" tabindex="-1" data-i18n="next.title">Line up what to hear&nbsp;next</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="next.lead">On the “What&nbsp;next” tab you line books up, so there is no hunting for another one when the last chapter ends at midnight. Arlen leaves the order&nbsp;alone.</p>
-          <p class="chapter__aside" data-i18n="next.aside">When you run out of ideas, Arlen suggests a&nbsp;few books you already have. Each one comes with the reason it was&nbsp;picked.</p>
+          <p class="chapter__lead" data-i18n="next.lead">Put your books in the order you want to hear them. When one ends, the next is already waiting, and you never have to wonder what to&nbsp;play.</p>
+          <p class="chapter__aside" data-i18n="next.aside">Out of ideas? Arlen suggests which book from your library to pick&nbsp;up.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <div data-slot="queue"></div>
@@ -266,11 +270,10 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="yours.label">Chapter&nbsp;8</p>
-          <h2 class="chapter__title display" id="yours-title" tabindex="-1" data-i18n="yours.title">Colors and languages</h2>
+          <h2 class="chapter__title display" id="yours-title" tabindex="-1" data-i18n="yours.title">Make Arlen your&nbsp;own</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="yours.lead">A&nbsp;dark screen is good in bed, a&nbsp;light one on the balcony, and there are five colors to go with them. The app knows 52&nbsp;languages, even&nbsp;Maltese.</p>
-          <p class="chapter__aside js-only" data-i18n="yours.aside">Try it now. The theme and color change this whole page, the language only the app on the&nbsp;phone.</p>
+          <p class="chapter__lead" data-i18n="yours.lead">Pick the theme and the color you like, and the language you are most at home in. There are 52&nbsp;languages to choose&nbsp;from.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <a class="skip skip--phone button js-only" href="#gallery" data-i18n="skip.9">Skip this phone: chapter&nbsp;9</a>
@@ -285,11 +288,10 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="gallery.label">Chapter&nbsp;9</p>
-          <h2 class="chapter__title display" id="gallery-title" tabindex="-1" data-i18n="gallery.title">No book without a&nbsp;cover</h2>
+          <h2 class="chapter__title display" id="gallery-title" tabindex="-1" data-i18n="gallery.title">A&nbsp;beautiful cover for every&nbsp;book</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="gallery.lead">A&nbsp;book without a&nbsp;cover gets one of 104&nbsp;designs, with the title and author already on it. If you do not like it, take another from the gallery or use a&nbsp;picture of your&nbsp;own.</p>
-          <p class="chapter__aside" data-i18n="gallery.aside">All the designs are in the app, so changing a&nbsp;cover needs no internet. The files stay as they&nbsp;were.</p>
+          <p class="chapter__lead" data-i18n="gallery.lead">A&nbsp;book without a&nbsp;cover usually gets a&nbsp;gray box. We made 104&nbsp;covers so that your library looks beautiful. Arlen picks one by itself, and you can choose another or use your own&nbsp;picture.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <div data-slot="designs"></div>
@@ -305,11 +307,10 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="road.label">Chapter&nbsp;10</p>
-          <h2 class="chapter__title display" id="road-title" tabindex="-1" data-i18n="road.title">Only big buttons in the&nbsp;car</h2>
+          <h2 class="chapter__title display" id="road-title" tabindex="-1" data-i18n="road.title">Listen and drive&nbsp;safely</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="road.lead">Car mode is one huge button to play, two for skipping, and the title in large type. There is nothing small to aim for on a&nbsp;bumpy&nbsp;road.</p>
-          <p class="chapter__aside" data-i18n="road.aside">This is your phone’s screen, not the car’s. Choose your car on the “You” tab, and Car mode opens when its Bluetooth connects, as long as Arlen is open with a&nbsp;book in the&nbsp;player.</p>
+          <p class="chapter__lead" data-i18n="road.lead">In car mode the screen keeps only what you need on the road. The buttons are large enough to hit at once, without taking your mind off&nbsp;driving.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <a class="skip skip--phone button js-only" href="#night" data-i18n="skip.11">Skip this phone: chapter&nbsp;11</a>
@@ -328,11 +329,11 @@
           <h2 class="chapter__title display" id="night-title" tabindex="-1" data-i18n="night.title">Fall asleep to a&nbsp;book</h2>
         </div>
           <div class="chapter__text">
-            <p class="chapter__lead" data-i18n="night.lead">Set the sleep timer, say for fifteen minutes, and put the phone down. The voice fades over the last 30&nbsp;seconds, and then the book stops instead of playing till&nbsp;morning.</p>
+            <p class="chapter__lead" data-i18n="night.lead">Set the sleep timer, say for fifteen minutes, and put the phone down. The voice slowly fades and the book stops by&nbsp;itself.</p>
             <div class="chapter__showcase" data-showcase></div>
           </div>
         </div>
-        <p class="chapter__aside" data-i18n="night.aside">If you are still awake, one tap adds 15&nbsp;minutes. In the morning you can go back to where the timer&nbsp;started.</p>
+        <p class="chapter__aside" data-i18n="night.aside">Want to listen a&nbsp;little longer? One tap adds time. You can also set it so that a&nbsp;shake of the phone is&nbsp;enough.</p>
         <a class="skip skip--phone button js-only" href="#stats" data-i18n="skip.12">Skip this phone: chapter&nbsp;12</a>
       </div>
       <div class="chapter__stage chapter__stage--phone" data-stage></div>
@@ -345,11 +346,10 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="stats.label">Chapter&nbsp;12</p>
-          <h2 class="chapter__title display" id="stats-title" tabindex="-1" data-i18n="stats.title">Arlen counts your listening&nbsp;hours</h2>
+          <h2 class="chapter__title display" id="stats-title" tabindex="-1" data-i18n="stats.title">Your listening history</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="stats.lead">Even fifteen minutes on the bus count. On the “Stats” tab you see how the hours add up this week and this year, and how many books you have&nbsp;finished.</p>
-          <p class="chapter__aside" data-i18n="stats.aside">Time on pause does not count. You can set a&nbsp;goal for the year, even a&nbsp;single&nbsp;book.</p>
+          <p class="chapter__lead" data-i18n="stats.lead">Arlen keeps track of when and how much you listen. Open the statistics to see how your week with books went, how many hours are behind you and how many books you have&nbsp;finished.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <div data-slot="week"></div>
@@ -365,11 +365,10 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="badges.label">Chapter&nbsp;13</p>
-          <h2 class="chapter__title display" id="badges-title" tabindex="-1" data-i18n="badges.title">A&nbsp;hundred badges, half&nbsp;secret</h2>
+          <h2 class="chapter__title display" id="badges-title" tabindex="-1" data-i18n="badges.title">Earn points, levels and&nbsp;ranks</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="badges.lead">Fifty turn up along the way, for everyday listening and finished books. The other fifty are hidden in well-known books, and a&nbsp;riddle leads to each&nbsp;one.</p>
-          <p class="chapter__aside" data-i18n="badges.aside">It all stays on your phone, with no account and no rankings. If badges are not your thing, you can hide&nbsp;them.</p>
+          <p class="chapter__lead" data-i18n="badges.lead">Turn reading into a&nbsp;game. You listen and collect points, climb through levels and ranks, and find hidden rewards along the&nbsp;way. Reach legend&nbsp;status!</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <a class="skip skip--phone button js-only" href="#settings" data-i18n="skip.14">Skip this phone: chapter&nbsp;14</a>
@@ -384,11 +383,10 @@
       <div class="chapter__words">
         <div class="chapter__head">
           <p class="chapter__label" data-i18n="settings.label">Chapter&nbsp;14</p>
-          <h2 class="chapter__title display" id="settings-title" tabindex="-1" data-i18n="settings.title">Settings, if you want&nbsp;them</h2>
+          <h2 class="chapter__title display" id="settings-title" tabindex="-1" data-i18n="settings.title">Fine-&#8288;tune every&nbsp;detail</h2>
         </div>
         <div class="chapter__text">
-          <p class="chapter__lead" data-i18n="settings.lead">Here you can change things like how far a&nbsp;skip goes and what you see when the app opens. You can also leave all of it&nbsp;alone.</p>
-          <p class="chapter__aside" data-i18n="settings.aside">Settings have six pages, and every change works at once. Arlen looks for new books each time you open it, unless you prefer to do that by&nbsp;hand.</p>
+          <p class="chapter__lead" data-i18n="settings.lead">Arlen is comfortable from the first minute, and you never have to set anything. But if you like things your way, the settings let you adjust almost every&nbsp;detail.</p>
           <div class="chapter__showcase" data-showcase></div>
         </div>
         <div data-slot="setup"></div>
@@ -401,7 +399,7 @@
 
     <section class="features" id="features" aria-labelledby="features-title">
       <div class="wrap">
-        <h2 class="features__title display" id="features-title" tabindex="-1" data-i18n="features.title">What Arlen&nbsp;does</h2>
+        <h2 class="features__title display" id="features-title" tabindex="-1" data-i18n="features.title">Feature index</h2>
         <div class="features__groups">
           <div class="features__group">
             <h3 class="features__name display" id="features-library" data-i18n="features.library">Your library</h3>
@@ -482,17 +480,15 @@
         <img class="back__icon" src="assets/brand/arlen-icon.svg" width="96" height="96" loading="lazy" alt="The Arlen app icon" data-i18n-attr="alt:back.icon">
         <h2 class="back__title display" id="back-title" tabindex="-1" data-i18n="back.title">Arlen for Android</h2>
         <p class="back__get"><a class="button" hidden data-store-link data-i18n="store.get">Get it on Google&nbsp;Play</a><span data-store-soon data-i18n="store.soon">Coming soon to Google&nbsp;Play</span></p>
-        <p class="back__note" data-i18n="back.needs">You need a&nbsp;phone with Android&nbsp;6 or newer. You do not need an&nbsp;account.</p>
+        <p class="back__note" data-i18n="back.needs">This is a&nbsp;beta. You need a&nbsp;phone with Android&nbsp;6 or newer. You do not need an&nbsp;account.</p>
       </div>
       <section class="publisher" aria-labelledby="publisher-title">
         <h3 class="display" id="publisher-title">Arlen Audio</h3>
-        <p data-i18n="company.publisher">Arlen is developed by Michał Plewczyński Ideo in Kobyłka, Poland.</p>
         <p class="back__links" data-links>
           <a href="o-firmie.html?lang=en" data-i18n="company.contact" data-i18n-attr="href:company.url">Company details and contact</a>
           <a href="mailto:majestyai9@gmail.com" data-contact>majestyai9@gmail.com</a>
         </p>
       </section>
-      <p class="colophon" data-i18n="colophon.type">Set in Fraunces, Inter and JetBrains Mono, like the app itself. The books are classics, read by LibriVox volunteers. The texts and the recordings are in the public domain. The covers come from the app. The podcasts and the Italian course are made&nbsp;up.</p>
     </div>
   </footer>
 
@@ -505,11 +501,11 @@
 "meta.description": "Arlen to odtwarzacz audiobooków na Androida. Ustawia książki z\u00a0telefonu na półkach, pamięta, gdzie przerwiesz, liczy godziny słuchania i\u00a0ma w\u00a0środku darmowe\u00a0audiobooki.",
 "skip": "Przejdź do rozdziału\u00a01",
 "lang.label": "Język",
+"theme.dark": "Ciemny motyw",
 "company.url": "o-firmie.html?lang=pl",
 "company.about": "O firmie",
 "company.contact": "Dane firmy i kontakt",
-"company.publisher": "Aplikację Arlen tworzy firma Michał Plewczyński Ideo z\u00a0Kobyłki.",
-"cover.title": "Arlen odtwarza audiobooki, które już\u00a0masz.",
+"cover.title": "Słuchaj audiobooków po\u00a0swojemu",
 "cover.lead": "Odtwarzacz na telefony z\u00a0Androidem. Wskazujesz folder, a\u00a0Arlen ustawia książki na półkach, dobiera brakujące okładki i\u00a0pamięta, gdzie przerwiesz. A\u00a0jeśli nie masz jeszcze audiobooków, w\u00a0środku są\u00a0darmowe.",
 "cover.action": "Zobacz, jak działa",
 "cover.invite": "Włącz i\u00a0posłuchaj.",
@@ -522,35 +518,31 @@
 "yours.label": "Rozdział\u00a08",
 "road.label": "Rozdział\u00a010",
 "night.label": "Rozdział\u00a011",
-"folder.title": "Wystarczy wskazać\u00a0folder",
-"folder.lead": "Arlen przejrzy folder razem z\u00a0podfolderami i\u00a0ustawi audiobooki na półkach. Książka pocięta na 27\u00a0plików stanie tam jako\u00a0jedna.",
-"folder.aside": "Pliki zostają tam, gdzie były. Arlen odtwarza MP3, M4A, M4B, OPUS, FLAC i\u00a0OGG.",
+"folder.title": "Wskaż folder, resztę zrobi\u00a0Arlen",
+"folder.lead": "Arlen przejrzy folder razem z\u00a0podfolderami, znajdzie w\u00a0nim audiobooki i\u00a0sam ustawi je na\u00a0półkach.",
+"folder.aside": "Arlen odtwarza pliki MP3, M4A, M4B, OPUS, FLAC i\u00a0OGG. Twoje pliki zostają tam, gdzie\u00a0były.",
 "free.label": "Rozdział\u00a03",
-"free.title": "Audiobooki za\u00a0darmo",
-"free.lead": "W\u00a0Arlenie pobierzesz książki z\u00a0dwóch otwartych bibliotek, LibriVox i\u00a0Wolnych Lektur. Najpierw posłuchaj pół minuty, bo z\u00a0lektorem spędzisz potem wiele\u00a0godzin.",
-"free.aside": "Książek zapisanych w\u00a0telefonie słuchasz bez internetu. Darmowe audiobooki Arlen pobiera przez Wi-Fi, chyba że wybierzesz\u00a0inaczej.",
-"place.title": "Wracasz do tego samego\u00a0zdania",
-"place.lead": "Włączasz książkę po miesiącu, a\u00a0ona gra dalej od miejsca, w\u00a0którym stanęła. Możesz mieć trzy zaczęte naraz i\u00a0w\u00a0żadnej się nie\u00a0pogubisz.",
-"place.aside": "Gdy ktoś Cię zagada, cofniesz się o\u00a010, 15, 30 albo 60\u00a0sekund. Po przerwie Arlen może sam cofnąć książkę o\u00a0kilka sekund, jeśli włączysz „Cofnij po\u00a0przerwie”.",
-"chapters.title": "Rozdziały i\u00a0zakładki",
-"chapters.lead": "Dotykasz raz i\u00a0zakładka jest w\u00a0książce. Nazwij ją „Pojawia się Ben Gunn”, a\u00a0za rok znajdziesz tę scenę od\u00a0ręki.",
-"chapters.aside": "Do rozdziału przechodzisz prosto ze spisu. Nazwy pochodzą z\u00a0plików M4B i\u00a0M4A, a\u00a0dla innych książek Arlen układa spis z\u00a0plików\u00a0audio.",
-"pace.title": "Słuchasz wolniej albo\u00a0szybciej",
-"pace.lead": "Gdy lektor cedzi słowa, przyspieszysz go choćby trzykrotnie, a\u00a0gdy pędzi, zwolnisz nawet o\u00a0połowę. Ustawiasz raz, a\u00a0książka\u00a0pamięta.",
-"shelves.title": "Układasz książki na\u00a0półkach",
-"shelves.lead": "Na każdej półce trzymasz inną kolekcję, tu powieści, tam bajki na dobranoc, a\u00a0obok kurs włoskiego. Jedna książka może stać na kilku naraz, czego zwykły regał nie\u00a0potrafi.",
-"yours.title": "Wybierasz kolor i\u00a0język",
-"yours.lead": "Ciemny ekran przyda się w\u00a0łóżku, jasny na balkonie, a\u00a0kolorów jest pięć. Aplikacja zna 52\u00a0języki, nawet\u00a0maltański.",
-"yours.aside": "Wypróbuj od razu. Motyw i\u00a0kolor zmienią całą stronę, a\u00a0język tylko aplikację w\u00a0telefonie.",
-"road.title": "W\u00a0aucie tylko duże\u00a0przyciski",
-"road.lead": "Tryb samochodowy to jeden wielki przycisk, dwa do przewijania i\u00a0tytuł dużymi literami. Nie ma tu nic drobnego, w\u00a0co trzeba celować na\u00a0wybojach.",
-"road.aside": "To ekran telefonu, nie samochodu. Tryb włączy się, gdy telefon połączy się z\u00a0autem wybranym na ekranie „Ty”, byle Arlen był wtedy otwarty, z\u00a0książką w\u00a0odtwarzaczu.",
-"night.title": "Zasypiasz z\u00a0książką",
-"night.lead": "Ustawiasz wyłącznik czasowy, powiedzmy na kwadrans, i\u00a0odkładasz telefon. Przez ostatnie 30\u00a0sekund głos powoli cichnie, a\u00a0potem książka się zatrzymuje, zamiast grać do\u00a0rana.",
-"night.aside": "Jeśli dalej nie śpisz, jednym dotknięciem dodasz 15\u00a0minut. A\u00a0rano możesz wrócić do miejsca, w\u00a0którym zaczęło się\u00a0odliczanie.",
+"free.title": "Darmowe i\u00a0legalne audiobooki",
+"free.lead": "W\u00a0Arlenie znajdziesz klasykę z\u00a0otwartych bibliotek LibriVox i\u00a0Wolne Lektury, legalnie i\u00a0za darmo. Posłuchaj próbki i\u00a0pobierz książkę, która Ci się\u00a0spodoba.",
+"free.aside": "Zapisz na telefonie i\u00a0słuchaj\u00a0offline.",
+"place.title": "Wróć do tego samego momentu",
+"place.lead": "Arlen zapisuje miejsce w\u00a0każdej książce. Wracasz po godzinie albo po kilku tygodniach i\u00a0słuchasz dalej dokładnie od tej samej\u00a0sekundy.",
+"place.aside": "Coś Ci umknęło? Jednym dotknięciem cofniesz nagranie o\u00a0chwilę albo przewiniesz je do\u00a0przodu.",
+"chapters.title": "Zaznacz ulubiony fragment",
+"chapters.lead": "Jedno dotknięcie i\u00a0w\u00a0książce jest zakładka. Nazwij ją po swojemu, a\u00a0do ulubionego albo ważnego fragmentu wrócisz, kiedy\u00a0zechcesz.",
+"pace.title": "Zmieniaj prędkość odtwarzania",
+"pace.lead": "Lektor czyta za wolno? Przyspiesz nagranie nawet trzykrotnie. Za szybko? Zwolnij je o\u00a0połowę. Arlen zapamięta tempo osobno dla każdej\u00a0książki.",
+"shelves.title": "Łatwe zarządzanie dziesiątkami, a\u00a0nawet setkami\u00a0książek",
+"shelves.lead": "Podziel bibliotekę po swojemu: fantastyka na jednej półce, kryminały na drugiej, a\u00a0obok kurs włoskiego i\u00a0podcasty. Jedna książka może stać na kilku półkach\u00a0naraz.",
+"yours.title": "Urządź Arlena po\u00a0swojemu",
+"yours.lead": "Wybierz motyw i\u00a0kolor, które lubisz, oraz język, w\u00a0którym czujesz się najlepiej. Do wyboru są 52\u00a0języki.",
+"road.title": "Słuchaj i\u00a0jedź bezpiecznie",
+"road.lead": "W\u00a0trybie samochodowym na ekranie zostaje tylko to, co potrzebne w\u00a0drodze. W\u00a0duże przyciski trafisz od razu, bez odrywania uwagi od\u00a0jazdy.",
+"night.title": "Zaśnij z\u00a0książką",
+"night.lead": "Ustaw wyłącznik czasowy, na przykład na kwadrans, i\u00a0odłóż telefon. Głos powoli ucichnie, a\u00a0książka zatrzyma się\u00a0sama.",
+"night.aside": "Chcesz posłuchać dłużej? Dodaj czas jednym dotknięciem. Możesz też ustawić, żeby wystarczyło potrząsnąć\u00a0telefonem.",
 "back.title": "Arlen na Androida",
-"back.needs": "Potrzebny jest telefon z\u00a0Androidem\u00a06 lub nowszym. W\u00a0Arlenie nie zakładasz\u00a0konta.",
-"colophon.type": "Kroje pisma to Fraunces, Inter i\u00a0JetBrains Mono, te same co w\u00a0aplikacji. Książki to klasyka, którą po angielsku czytają wolontariusze LibriVox. Teksty i\u00a0nagrania należą do domeny publicznej. Okładki pochodzą z\u00a0aplikacji. Podcasty i\u00a0kurs włoskiego są\u00a0zmyślone.",
+"back.needs": "To wersja\u00a0beta. Potrzebny jest telefon z\u00a0Androidem\u00a06 lub nowszym. W\u00a0Arlenie nie zakładasz\u00a0konta.",
 "skip.contents": "Otwórz spis treści",
 "back.icon": "Ikona aplikacji Arlen",
 "ref.1": "rozdział\u00a01",
@@ -577,21 +569,17 @@
 "skip.end": "Pomiń ten telefon: funkcje",
 "store.get": "Pobierz z\u00a0Google\u00a0Play",
 "store.soon": "Wkrótce w\u00a0Google\u00a0Play",
-"shelves.aside": "Podcasty też się zmieszczą, jeśli masz odcinki zapisane w\u00a0telefonie. Arlen ich nie\u00a0pobiera.",
-"next.title": "Kolejka książek na\u00a0potem",
-"next.lead": "Na ekranie „Co\u00a0dalej” ustawiasz książki w\u00a0kolejce, żeby po ostatnim rozdziale nie szukać następnej po nocy. Arlen niczego tam nie\u00a0przestawia.",
-"next.aside": "Gdy brakuje Ci pomysłu, Arlen podsunie kilka książek, które już masz. Przy każdej napisze, dlaczego akurat\u00a0ta.",
-"stats.title": "Arlen liczy, ile\u00a0słuchasz",
-"stats.lead": "Liczy się nawet kwadrans w\u00a0autobusie. Na ekranie „Statystyki” zobaczysz, ile godzin uzbierało się w\u00a0tym tygodniu i\u00a0w\u00a0tym roku, a\u00a0ile książek masz już za\u00a0sobą.",
-"stats.aside": "Pauzy się nie liczą. Na cały rok możesz wyznaczyć sobie cel, choćby jedną\u00a0książkę.",
+"next.title": "Ustaw kolejkę słuchania",
+"next.lead": "Ułóż książki w\u00a0kolejności, w\u00a0jakiej chcesz ich słuchać. Gdy jedna się skończy, następna już czeka i\u00a0nie musisz się zastanawiać, co\u00a0włączyć.",
+"next.aside": "Brakuje Ci pomysłu? Arlen podpowie, po którą książkę z\u00a0Twojej biblioteki\u00a0sięgnąć.",
+"stats.title": "Twoja historia słuchania",
+"stats.lead": "Arlen zapisuje, kiedy i\u00a0ile słuchasz. Zajrzyj do statystyk i\u00a0zobacz, jak minął Ci tydzień z\u00a0książkami, ile godzin masz już za sobą i\u00a0ile książek udało się\u00a0skończyć.",
 "gallery.label": "Rozdział\u00a09",
-"gallery.title": "Żadna książka bez\u00a0okładki",
-"gallery.lead": "Książka bez okładki dostaje jedną ze 104\u00a0gotowych, od razu z\u00a0tytułem i\u00a0autorem. A\u00a0jeśli Ci się nie spodoba, weźmiesz inną z\u00a0galerii albo wstawisz własne\u00a0zdjęcie.",
-"gallery.aside": "Wszystkie wzory są w\u00a0aplikacji, więc okładkę zmienisz także bez internetu. Pliki zostają takie, jakie\u00a0były.",
+"gallery.title": "Piękna okładka dla każdej\u00a0książki",
+"gallery.lead": "Książka bez okładki zwykle dostaje szary prostokąt. My przygotowaliśmy 104\u00a0okładki, żeby Twoja biblioteka wyglądała pięknie. Arlen dobierze jedną sam, a\u00a0Ty możesz wybrać inną albo wstawić własne\u00a0zdjęcie.",
 "badges.label": "Rozdział\u00a013",
-"badges.title": "Sto odznak, połowa\u00a0tajna",
-"badges.lead": "Pięćdziesiąt wpada po drodze, za zwykłe słuchanie i\u00a0skończone książki. Drugie pięćdziesiąt kryje się w\u00a0znanych tytułach, a\u00a0do każdej z\u00a0nich prowadzi\u00a0zagadka.",
-"badges.aside": "Wszystko zostaje w\u00a0telefonie, bez konta i\u00a0bez rankingów. Jeśli odznaki Cię nie bawią, możesz je\u00a0ukryć.",
+"badges.title": "Zdobywaj punkty, poziomy i\u00a0rangi",
+"badges.lead": "Zmień czytanie w\u00a0grę. Słuchasz i\u00a0zbierasz punkty, awansujesz na kolejne poziomy i\u00a0rangi, a\u00a0po drodze odkrywasz ukryte nagrody. Osiągnij status\u00a0legendy!",
 "skip.12": "Pomiń ten telefon: rozdział\u00a012",
 "skip.13": "Pomiń ten telefon: rozdział\u00a013",
 "skip.14": "Pomiń ten telefon: rozdział\u00a014",
@@ -601,10 +589,9 @@
 "ref.13": "rozdział\u00a013",
 "ref.14": "rozdział\u00a014",
 "skip.11": "Pomiń ten telefon: rozdział\u00a011",
-"settings.title": "Ustawienia dla\u00a0chętnych",
-"settings.lead": "Zmienisz tu na przykład, o\u00a0ile sekund przewijasz i\u00a0co widać po otwarciu aplikacji. Możesz też nigdy tu nie\u00a0zajrzeć.",
-"settings.aside": "Ustawienia mają sześć stron, a\u00a0każda zmiana działa od razu. Nowych książek Arlen szuka przy każdym otwarciu, chyba że wolisz robić to\u00a0ręcznie.",
-"features.title": "Co potrafi\u00a0Arlen",
+"settings.title": "Dopasuj każdy szczegół",
+"settings.lead": "Arlen jest wygodny od pierwszej minuty i\u00a0niczego nie musisz w\u00a0nim ustawiać. A\u00a0jeśli lubisz mieć wszystko po swojemu, w\u00a0ustawieniach dopasujesz niemal każdy\u00a0szczegół.",
+"features.title": "Spis funkcji",
 "features.library": "Biblioteka",
 "feature.shelves": "Półki",
 "feature.shelves.line": "Każda ma swoją nazwę, kolor i\u00a0foldery.",
@@ -738,6 +725,26 @@
       // The browser looked for the chapter in the address while the page was not laid out yet.
       var target = location.hash.length > 1 && d.getElementById(location.hash.slice(1));
       if (target) target.scrollIntoView();
+    })(document);
+  </script>
+  <script>
+    // The same page in the other language: the visitor stays where they were. js/site/turn.js has left the place here.
+    (function (d) {
+      var turned = null;
+      try {
+        turned = JSON.parse(sessionStorage.getItem('arlen-site:turn:v1'));
+        sessionStorage.removeItem('arlen-site:turn:v1');
+      } catch (e) {}
+      if (!turned || turned.lang !== d.documentElement.lang) return;
+      window.arlenTurned = turned;
+      window.arlenPlace = function (at) {
+        var part = d.querySelectorAll('.cover, .chapter, .features, .back')[at.i];
+        if (!part) return;
+        var box = part.getBoundingClientRect();
+        scrollTo({ top: box.top + scrollY + at.inside * box.height, behavior: 'instant' });
+      };
+      d.documentElement.classList.remove('cover-first');
+      window.arlenPlace(turned);
     })(document);
   </script>
 </body>

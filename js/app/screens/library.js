@@ -6,6 +6,7 @@
  * phone.show('library', { library })                  a store from js/app/library/store.js
  */
 import '../library/strings.js';
+import { keyOf } from '../edition.js';
 import { announce, engine, hasScreen, heartIcons, icon, markLang, messageLine, onTap, paintBackdrop, registerScreen, render, setAttr, setText, tagLabel, timeLabel, upper } from '../index.js';
 import { authorOf, bookPress, bookProgress, bookRow, cover, durationLabel, follow, isPlayingHere, line, mountShell, pillMarkup, playBook, progressBar, radioGroup, readerLine, replaceMoved, wirePill } from '../library/parts.js';
 import { openSavedMenu, summaryOf } from '../library/filters.js';
@@ -21,7 +22,7 @@ const loadCatalogue = () => (catalogue ??= import('../catalog/hooks.js').catch((
 /** It loads only when there can be something to show: the catalogue was opened on this page, or an earlier visit left something. The first page asks for nothing of it. */
 function catalogueUsed(lib) {
   if (hasScreen('catalog') || lib.downloaded.length) return true;
-  try { return localStorage.getItem('arlen-site:catalog:v1') !== null; } catch { return false; }
+  try { return localStorage.getItem(keyOf('arlen-site:catalog:v1')) !== null; } catch { return false; }
 }
 
 const circle = (act, glyph, label, { ref = '', title = false, edge = false, size = 20 } = {}) => `<button type="button" class="ap-btn ap-circle${edge ? '' : ' ap-plain'}" data-act="${act}"${ref && ` data-ref="${ref}"`} aria-label="${label}"${title ? ` title="${label}"` : ''}>${icon(glyph, size)}</button>`;
@@ -105,7 +106,8 @@ registerScreen('library', {
         // It stops above a whole row of the header, never in the middle of one.
         const stops = [ui.top, ui.row, ui.quick, ui.tools, first].map((el) => el.offsetTop - 8);
         const all = more.at(-1) ?? first;
-        if (all.offsetTop + all.offsetHeight > ui.scroll.clientHeight) top = stops.find((y) => y >= need) ?? stops.at(-1);
+        const most = ui.scroll.scrollHeight - ui.scroll.clientHeight; // a short shelf does not reach every stop
+        if (all.offsetTop + all.offsetHeight > ui.scroll.clientHeight) top = stops.find((y) => y >= need && y <= most) ?? stops.findLast((y) => y <= most) ?? 0;
       }
       ui.scroll.scrollTo({ top, behavior: 'instant' });
       rested = ui.scroll.scrollTop;

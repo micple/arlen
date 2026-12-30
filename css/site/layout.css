@@ -39,12 +39,16 @@
   scroll-margin-top: calc(48px - var(--chapter-top));
 }
 
-/* Alternating paper colours belong to the book, never to the phones inside it.
+/* The papers of the book. Neighbouring chapters never share one, and by night no chapter keeps the app's own
+   navy, so a phone never stands on its own colour. By day: cream, sand, sage, sky, lilac. By night: oxblood,
+   bronze, forest, ink blue, aubergine. Every text colour of the page, with any of the five accents, keeps 4.5:1
+   on each of them (measured 29.12.2026). The papers belong to the book, never to the phones inside it.
    The corner of the bookmark stays in the space already reserved above the spread. */
-:is(#folder, #pace, #stats) { --page-bg: var(--_light, #FAE6CA) var(--_dark, #312330); }
-:is(#place, #road) { --page-bg: var(--_light, #DFEBF3) var(--_dark, #1B2B43); }
-:is(#yours, #settings) { --page-bg: var(--_light, #EAE4F2) var(--_dark, #28243F); }
-:is(#free, #next, #badges) { --page-bg: var(--_light, #E2EFE4) var(--_dark, #182E32); }
+:is(#shelves, #chapters, #gallery) { --page-bg: var(--_light, var(--app-bg)) var(--_dark, #431F1D); }
+:is(#folder, #pace, #stats) { --page-bg: var(--_light, #FCE9C6) var(--_dark, #3F2D12); }
+:is(#free, #next, #badges) { --page-bg: var(--_light, #DFF3E2) var(--_dark, #173526); }
+:is(#place, #road) { --page-bg: var(--_light, #E0EFFB) var(--_dark, #16324D); }
+:is(#yours, #settings) { --page-bg: var(--_light, #EFE7FB) var(--_dark, #352448); }
 
 .chapter, .features {
   box-shadow: inset 0 1px color-mix(in srgb, var(--page-ink) 14%, transparent);
@@ -88,6 +92,15 @@
   font-size: var(--text-title);
   line-height: 1.07; /* at least 2 px of paper between a descender and the letters below it (S4) */
 }
+/* The longest title, „Łatwe zarządzanie dziesiątkami, a nawet setkami książek”: a step smaller than the others, so that it takes four lines
+   on a phone („Łatwe zarządzanie”, 9.21em, is the widest; .84 = 7.87 / 9.37) and three from 1024 px, and the shelves under it end above the dock. */
+#shelves .chapter__title { font-size: min(2.125rem, var(--fit) * .84); }
+@media (min-width: 820px) { #shelves .chapter__title { font-size: min(3.125rem, var(--fit) * .84); } }
+@media (min-width: 1024px) { #shelves .chapter__title { font-size: 50px; } }
+@media (min-width: 1200px) { #shelves .chapter__title { font-size: 52px; } }
+@media (min-width: 1280px) { #shelves .chapter__title { font-size: 56px; } }
+@media (min-width: 1360px) { #shelves .chapter__title { font-size: 64px; } }
+@media (min-width: 1500px) and (max-height: 890px) { #shelves .chapter__title { font-size: 56px; } } /* a low window */
 .chapter__text { margin-top: var(--gap-text); }
 .chapter__lead {
   max-width: 30em;
@@ -104,8 +117,7 @@
 :is(.chapter__aside, #yours .chapter__lead, #stats .chapter__lead) { text-wrap: balance; }
 @media (min-width: 1024px) { .chapter__lead { text-wrap: balance; } }
 /* Polish paragraphs that stood a pixel from taking a line less and did so between the arrivals of their two font files: these break alike whichever comes first. */
-@media (max-width: 699.98px) { :lang(pl) #stats .chapter__aside { margin-inline-end: -8px; } }
-@media (max-width: 375.98px) { :lang(pl) :is(#stats .chapter__lead, #road .chapter__aside) { padding-inline-end: 8px; } }
+@media (max-width: 375.98px) { :lang(pl) #stats .chapter__lead { padding-inline-end: 8px; } }
 /* A word longer than its line breaks: only ever with the browser's text size raised. */
 :is(.chapter__words, .chapter__stage, .features, .back) { overflow-wrap: break-word; }
 [data-phone] { overflow-wrap: normal; }
@@ -133,27 +145,35 @@
 .showcase {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: start;
   gap: 12px 20px;
 }
 /* All labels share one grid cell, so the button keeps the width of the longest. */
 .showcase__button { display: inline-grid; justify-items: center; }
 .showcase__label { grid-area: 1 / 1; visibility: hidden; }
 .showcase__label[data-on] { visibility: visible; }
-.showcase__caption {
-  flex: 1 1 14em;
-  min-height: 1.5em;
+/* The steps of a run are only for screen readers (.showcase__caption.visually-hidden). After it, one invitation beside the
+   button. It keeps its room while it is not shown, so the row never changes its height. */
+.showcase__invite {
+  flex: 1 1 7em;
+  display: grid;
+  align-items: center; /* one line or two stand level with the button, three begin at its top */
+  min-height: 48px;
   max-width: 26em;
   color: var(--page-muted);
   font-size: var(--text-small);
-  font-variant-numeric: lining-nums;
-  line-height: 1.5;
+  line-height: 1.4;
+  text-wrap: balance;
+  visibility: hidden;
 }
-
-/* Narrow windows: the caption is in the bar that takes the dock's place (.show-bar in chrome.css). */
+.showcase__invite[data-on] { visibility: visible; }
+/* Narrow columns: a slimmer button, so that the invitation stands beside it in three short lines. */
 @media (max-width: 1023.98px) {
-  .showcase__caption { display: none; }
+  .chapter__showcase { min-height: 63px; }
+  .showcase { column-gap: 14px; }
+  .showcase .button { padding-inline: 16px; }
 }
+@media (max-width: 367.98px) { :lang(pl) .chapter__showcase { min-height: 108px; } } /* here it stands under the button */
 
 /* Words and page controls beside the phone, the shorter of the two centred against the taller (contract R6). */
 @media (min-width: 700px) {
@@ -165,7 +185,6 @@
   .chapter .chapter__words, .chapter .chapter__stage { align-self: start; }
 }
 @media (min-width: 1024px) {
-  #pace .chapter__showcase { min-height: 83px; } /* centred: the caption stands under the button */
   .chapter__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) var(--gap); }
   .chapter__words, .chapter__stage, .chapter__still { grid-column: 1 / -1; }
   /* Every phone hangs from the same line, the top of its chapter, also beside words taller than itself. */

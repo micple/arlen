@@ -12,6 +12,7 @@
  */
 import './start.strings.js';
 import { prefs } from '../../site/prefs.js';
+import { folderLang } from '../library/folders.js';
 import { libraryFor } from '../library/store.js';
 import { announce, appTIn, icon, onTap, registerScreen, render, setText } from '../index.js';
 import { styles } from '../styles.js';
@@ -64,7 +65,7 @@ registerScreen('picker', {
       if (name) path.push(name); else path.pop();
       folder = path.at(-1) ?? null;
       draw();
-      announce({ text: folder ?? t('sys_storage'), lang: folder ? 'en' : siteLang }); // the focus goes to a button that does not say where we are
+      announce({ text: folder ?? t('sys_storage'), lang: folder ? folderLang(folder) : siteLang }); // the focus goes to a button that does not say where we are
       if (had) (ui.foot.querySelector('button') ?? ui.back).focus({ preventScroll: true });
     }
 
@@ -82,7 +83,7 @@ registerScreen('picker', {
         row.className = 'sys-row';
         row.innerHTML = `${icon('folder', 24)}<span></span>`;
         row.lastElementChild.textContent = name;
-        row.lastElementChild.lang = 'en';
+        row.lastElementChild.lang = folderLang(name);
         row.type = 'button';
         row.dataset.act = `folder-${name.toLowerCase()}`;
         onTap(row, () => enter(name));

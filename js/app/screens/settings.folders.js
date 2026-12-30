@@ -5,6 +5,7 @@
  */
 import '../library/strings.js';
 import { engine, icon, langTag, messageLine, onTap, registerScreen, render, setAttr, setDisabled, setText } from '../index.js';
+import { folderLang } from '../library/folders.js';
 import { libraryFor } from '../library/store.js';
 import { styles } from '../styles.js';
 import { esc, folderWatch, onSettings, SETTINGS } from './settings.js';
@@ -63,7 +64,7 @@ registerScreen('sources', {
       const card = (f, i) => {
         const on = open.has(f.name);
         return `<div class="se-card sf-folder" data-folder="${esc(f.name)}" role="group" aria-labelledby="sf-name-${i}">
-<button type="button" class="sf-fold" data-act="unfold-folder" aria-expanded="${on}"><span><span class="ap-t-title-medium" id="sf-name-${i}" lang="en">${esc(f.name)}</span><span class="sf-count" data-count></span><span class="sf-path ap-clamp-2" dir="ltr">${esc(ROOT + lib.pathOf(f.name).replaceAll(' › ', '/'))}</span></span>${icon('chevron-right', 24)}</button>
+<button type="button" class="sf-fold" data-act="unfold-folder" aria-expanded="${on}"><span><span class="ap-t-title-medium" id="sf-name-${i}" lang="${folderLang(f.name)}">${esc(f.name)}</span><span class="sf-count" data-count></span><span class="sf-path ap-clamp-2" dir="ltr">${esc(ROOT + lib.pathOf(f.name).replaceAll(' › ', '/'))}</span></span>${icon('chevron-right', 24)}</button>
 <p class="sf-busy" data-busy hidden><b></b><span></span></p>
 ${on ? `<div class="sf-more"><p>${esc(t('sources_local_files', size(f.bytes)))}</p><p>${esc(t('sources_last_sync', moment))}</p><p class="sf-result" data-result></p>
 ${leaving ? '' : `<p class="se-off" data-off hidden>${esc(t('sources_summary', t('scan_on_open'), t('audio_status_off')))}</p>

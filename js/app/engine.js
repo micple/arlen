@@ -6,9 +6,10 @@
  */
 import { prefs } from '../site/prefs.js';
 import { BOOKS, featuredFor, SHELVES } from './books.js';
+import { EDITION, keyOf } from './edition.js';
 import { registerRehearsable } from './rehearsal.js';
 
-const KEY = 'arlen-site:engine:v1';
+const KEY = keyOf('arlen-site:engine:v1');
 const FADE_SECONDS = 30;
 const MESSAGE_MS = 7000;
 const ERROR_MS = 12000;
@@ -129,6 +130,8 @@ function readEntry(book, own, entry) {
   if (typeof entry.favorite === 'boolean') own.favorite = entry.favorite;
   own.playedAt = Number.isSafeInteger(entry.playedAt) && entry.playedAt >= 0 ? entry.playedAt : own.playedAt;
 }
+/** The name of an example bookmark that an earlier visit has saved without one: then they had none. A visitor can rename or delete one, never leave it nameless. */
+const exampleName = ({ id, bookId }) => featuredFor().bookmarks.find((b) => b.id === id && b.bookId === bookId)?.label ?? null;
 /** The saved bookmarks of the books that are here. */
 function readMarks(saved) {
   const seen = new Set();
@@ -139,7 +142,7 @@ function readMarks(saved) {
     seen.add(b.id);
     marks.push(Object.freeze({
       id: b.id, bookId: b.bookId, position: clamp(b.position, 0, book.duration),
-      label: typeof b.label === 'string' && b.label.trim() ? b.label.slice(0, BOOKMARK_NAME_MAX) : null,
+      label: typeof b.label === 'string' && b.label.trim() ? b.label.slice(0, BOOKMARK_NAME_MAX) : exampleName(b),
       createdAt: num(b.createdAt, 0),
     }));
   }
@@ -277,9 +280,9 @@ let sound = null; // sound.js, once it is here
 let asked = false; // it is on its way
 let synced = null; // { url, position }: the place the recording was last known to be at
 
-/** Where the recordings are, or null: then there is no sound. `?audio=` is for tests, on this site only. */
+/** Where the recordings of this library are, or null: then there is no sound. `?audio=` is for tests, on this site only. */
 function findBase() {
-  const meta = document.querySelector('meta[name="arlen-audio-base"]')?.content;
+  const meta = document.querySelector(`meta[name="arlen-audio-base${EDITION === 'pl' ? '-pl' : ''}"]`)?.content;
   if (!meta) return null;
   try {
     const page = new URL(location.href);

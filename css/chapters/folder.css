@@ -1,7 +1,7 @@
 /* Chapter 2. A wide diagram: the title runs across, lead and aside sit in two columns, and below them,
    the full width, a folder's files on the left and the phone on the right. */
 #folder {
-  --files-h: 466px;
+  --files-h: 470px;
   --stage-min: calc(var(--files-h) + 40px + var(--stage-phone) + 64px);
 }
 
@@ -51,7 +51,9 @@
   .files__line { column-gap: 10px; }
   .files__is { font-size: .9375rem; }
 }
-@media (min-width: 360px) and (max-width: 371.98px) { #folder { --files-h: 474px; } } /* here one more name takes a second line */
+/* Here one more name takes a second line. */
+@media (max-width: 335.98px) { #folder { --files-h: 474px; } }
+@media (min-width: 360px) and (max-width: 379.98px) { :lang(pl) #folder { --files-h: 498px; } }
 
 @media (min-width: 640px) {
   #folder { --files-h: 650px; }

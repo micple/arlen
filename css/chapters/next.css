@@ -32,7 +32,6 @@
 .queue-line__title { margin-top: 4px; font-size: var(--name); line-height: 1.12; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: -.14em; padding-bottom: .14em; /* a descender on the last line */ }
 .queue-line__title:empty, .queue-line__more:empty { display: none; }
 .queue-line__reason, .queue-line__more { margin-top: 6px; color: var(--page-muted); font-size: var(--text-small); font-variant-numeric: lining-nums; line-height: 1.35; }
-.queue-line__more { margin-top: 0; }
 
 @media (min-width: 700px) and (max-width: 1023.98px) {
   #next { --big: 116px; --small: .55; --row: 12px; --name: 1.25rem; }

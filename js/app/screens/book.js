@@ -4,6 +4,7 @@
  * Also registers the sheet 'new-category'. Notes for others: docs/spec2/api-book.md.
  */
 import './book.strings.js';
+import { keyOf } from '../edition.js';
 import {
   registerScreen, registerSheet, registerRehearsable, engine, icon, onTap, render, setAttr, setDisabled, setText, timeLabel, speedNumber, langTag, paintBackdrop, paintCover,
   announce, heartIcons, markLang, messageLine, tagLabel,
@@ -25,7 +26,7 @@ const SOURCES = { lv: 'LibriVox', wl: 'Wolne Lektury' };
 
 const KINDS = { books: 'story_book', courses: 'story_course', shows: 'story_show' };
 const recordingTypes = (() => {
-  const KEY = 'arlen-site:book-kinds:v1';
+  const KEY = keyOf('arlen-site:book-kinds:v1');
   const clean = (raw) => Object.fromEntries(Object.entries(raw && typeof raw === 'object' ? raw : {}).filter(([, kind]) => Object.hasOwn(KINDS, kind)));
   let own = {}; // of the common library, saved
   let held = false;

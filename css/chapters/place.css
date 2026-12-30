@@ -29,6 +29,7 @@
   opacity: 0; pointer-events: none; transition: opacity var(--dur-medium) var(--ease-out);
 }
 .place__later[data-on] { opacity: 1; transition-duration: var(--dur-story); }
+.stage-phone:has([data-frame="bare"]) > .place__later { border-radius: 28px; } /* the corners of a phone without its bezel */
 
 .place__skips { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
 /* The place of the two 46px rows until they arrive: their gap and margin, and the margin of the button after them. */

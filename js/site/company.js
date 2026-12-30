@@ -1,7 +1,9 @@
 import { t, onLang } from './i18n.js';
 import config from '../../site.config.js';
+import { initThemeSwitch } from './theme-switch.js';
 
 document.documentElement.classList.remove('no-js');
+initThemeSwitch();
 const email = document.querySelector('[data-contact]');
 const button = document.querySelector('.mail button');
 const status = document.querySelector('.mail [role="status"]');

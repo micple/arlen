@@ -144,7 +144,32 @@ button { -webkit-user-select: none; user-select: none; }
   .lang__link:not([aria-current="true"]):hover { text-decoration: underline; text-decoration-color: currentColor; }
 }
 
+/* Light or dark, beside the language switch: the icon is the theme that a press gives. */
+.theme-switch {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--kiln);
+  color: var(--vellum);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-small) var(--ease-out);
+}
+.theme-switch:active { transform: scale(0.97); }
+@media (max-width: 359.98px) { .lang { margin-left: auto; } } /* here the languages take a second row, under the button */
+.theme-switch > svg { grid-area: 1 / 1; transition: opacity var(--dur-small) var(--ease-out), transform var(--dur-small) var(--ease-out); }
+:root:not([data-theme="dark"]) .theme-switch__sun { opacity: 0; transform: rotate(-60deg); }
+:root[data-theme="dark"] .theme-switch__moon { opacity: 0; transform: rotate(60deg); }
+@media (hover: hover) and (pointer: fine) {
+  .theme-switch:hover { background: color-mix(in srgb, var(--kiln) 86%, var(--vellum)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button { transition-property: background-color, color; }
-  .button:active, .lang__link:active { transform: none; }
+  .button:active, .lang__link:active, .theme-switch:active { transform: none; }
+  .theme-switch > svg { transition: none; }
 }

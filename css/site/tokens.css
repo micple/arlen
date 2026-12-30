@@ -9,17 +9,17 @@
 }
 @font-face {
   font-family: "Fraunces Text Fallback"; font-style: italic; font-weight: 100 900;
-  src: local("Georgia Italic"); size-adjust: 98%; ascent-override: 99.9%; descent-override: 26%; line-gap-override: 0%;
+  src: local("Georgia Italic"); size-adjust: 97%; ascent-override: 100.9%; descent-override: 26.2%; line-gap-override: 0%;
 }
-/* Both values keep the line count of every aside, but for one of chapter 12 in English at 768. English holds from
-   97.0 to 99.2 %, Polish from 98.0 to 98.4 %: after a change of words run tools/reports/foundation/foundation-fallback-sweep.mjs. */
+/* Both values keep the line count of every aside (texts of 29.12.2026). Polish holds from 97.4 to 97.8 %,
+   English from 96.6 to 99.2 %: after a change of words run tools/reports/foundation/foundation-fallback-sweep.mjs. */
 @font-face {
   font-family: "Fraunces Text Fallback PL"; font-style: normal; font-weight: 100 900;
   src: local("Georgia"); size-adjust: 105%; ascent-override: 93.1%; descent-override: 24.3%; line-gap-override: 0%;
 }
 @font-face {
   font-family: "Fraunces Text Fallback PL"; font-style: italic; font-weight: 100 900;
-  src: local("Georgia Italic"); size-adjust: 98.2%; ascent-override: 99.6%; descent-override: 25.9%; line-gap-override: 0%;
+  src: local("Georgia Italic"); size-adjust: 97.6%; ascent-override: 100.3%; descent-override: 26.1%; line-gap-override: 0%;
 }
 @font-face {
   font-family: "Fraunces Display Fallback"; font-weight: 100 900;
@@ -46,7 +46,7 @@
 
   /* One scale. Text: 12 13 14 15 16 17 18 19 20 22 24 26 28 32. Display: 36 38 40 44 48 50 56 60 64 68 72 76 80.
      A size changes in steps at a breakpoint, never a fraction of a pixel at a time, so no two sizes on a page are nearly alike.
-     --fit is the largest size at which the longest unbreakable piece of a title (7.87em, "and bookmarks") stands in the column:
+     --fit is the largest size at which the longest unbreakable piece of a title (7.87em, "and bookmarks") stands in the column (measured on earlier titles; those of 29.12.2026 break into shorter ones):
      with the browser's own text size raised, titles grow up to it and never past the edge. */
   --fit: calc((100vw - 2 * var(--margin)) / 7.87);
   --text-cover: clamp(3rem, min(9vw, 13svh), 8.5rem);

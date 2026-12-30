@@ -6,11 +6,12 @@
  *   createLibrary({ shelves, … })  a separate one, for a chapter with a different library
  *   libraryFor(phone, opts)       the one a phone uses. opts: { library } or { shelfId, bookIds, layout }
  */
+import { inEdition, keyOf } from '../edition.js';
 import { announce, appTIn, BOOKS, engine, registerRehearsable, tagLabel } from '../index.js';
 import { prefs } from '../../site/prefs.js';
 import { cleanDownload, downloadedBook, downloadId, isDownloadId } from './downloads.js';
 import { folderOptions, genreKey, genreOf, genreTerms, keysAt } from './facts.js';
-import { LIBRARY_FOLDERS, OTHER_FOLDERS, SHELF_FOLDER, treeOf } from './folders.js';
+import { AUDIOBOOKS, LIBRARY_FOLDERS, OTHER_FOLDERS, SHELF_FOLDER, treeOf } from './folders.js';
 import { createImport } from './import-draft.js';
 import './model.strings.js';
 import { cleanName, ORGANIZER_NAME_MAX, sameName } from './names.js';
@@ -22,7 +23,7 @@ export { cleanName, ORGANIZER_NAME_MAX };
 export const ALL = 'all';
 export const RECENT = 'recent';
 export const DOWNLOADS = 'downloads';
-const KEY = 'arlen-site:library:v1';
+const KEY = keyOf('arlen-site:library:v1');
 const CHECK_MS = 1100;
 const RESULT_MS = 10000; // the app shows the outcome of a manual check for ten seconds
 const RECENT_SEARCHES = 8;
@@ -34,8 +35,11 @@ const JUST_ADDED = ['the-war-of-the-worlds', 'italiano-2', 'the-call-of-the-wild
 /** One voice for the page, however many phones show this library; silent during a showcase. */
 const say = (key, ...args) => announce(appTIn(prefs.get().siteLang, key, ...args));
 
-/** What Android's folder chooser holds in this preview: the books each folder leads to. The other folders have none. */
-const FOLDER_BOOKS = { Audiobooks: ['the-war-of-the-worlds', 'frankenstein', 'around-the-world-in-eighty-days', 'the-call-of-the-wild'] };
+/** What Android's folder chooser holds on a phone set up a moment ago: the books each folder leads to, on two shelves' folders (SUBFOLDERS). The other folders have none. */
+const FOLDER_BOOKS = { [AUDIOBOOKS]: inEdition({
+  en: ['the-war-of-the-worlds', 'frankenstein', 'around-the-world-in-eighty-days', 'the-call-of-the-wild'],
+  pl: ['the-war-of-the-worlds', 'the-time-machine', 'around-the-world-in-eighty-days', 'treasure-island'],
+}) };
 /** A shelf's six colours (Shelves.kt), with the app's words for them. shelf.color is the place in this list. */
 export const SHELF_COLORS = [['#F5A524', 'settings_accent_amber'], ['#E25D3A', 'queue_color_orange'], ['#7A9B7A', 'settings_accent_sage'], ['#8B7CD9', 'queue_color_violet'], ['#D95F8A', 'settings_accent_rose'], ['#6B8FC9', 'settings_accent_blue']];
 const COLORS = SHELF_COLORS.length;
@@ -143,7 +147,7 @@ export function createLibrary({
     let after = s.shelves?.filter((x) => x.id !== s.removing?.id);
     let alone = s.removing ? orphans(after) : s.loose;
     if (s.leaving) { after = (after ?? editable()).map((x) => without(x, s.leaving.name)); alone = alone.filter((x) => x !== s.leaving.name); }
-    try { localStorage.setItem(KEY, JSON.stringify({ shelfId: shelf, layout: how, recents: words, shelves: after, loose: alone, pieces: s.pieces, rules: rulesIn(s), views: s.views.filter((x) => x.shelfId !== s.removing?.id), activeViews: s.activeViews, fresh: s.fresh, added: s.added, downloads: s.downloads, importTipSeen: s.importTipSeen })); } catch { /* not remembered, still works */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ titles: BOOKS.length, shelfId: shelf, layout: how, recents: words, shelves: after, loose: alone, pieces: s.pieces, rules: rulesIn(s), views: s.views.filter((x) => x.shelfId !== s.removing?.id), activeViews: s.activeViews, fresh: s.fresh, added: s.added, downloads: s.downloads, importTipSeen: s.importTipSeen })); } catch { /* not remembered, still works */ }
   }
   function set(patch) {
     // { tag } is the short way to "every book with this tag" (the book screen): nothing else narrows the shelf then.
@@ -461,7 +465,7 @@ export function createLibrary({
   /* ---- the folders it is read from ---- */
 
   /** A shelf from before folders had names has one of the demo's, or as many as it counted. */
-  const namesOf = (x) => x.from ?? ((x.folders ?? 1) ? [SHELF_FOLDER[x.id] ?? 'Audiobooks'] : []);
+  const namesOf = (x) => x.from ?? ((x.folders ?? 1) ? [SHELF_FOLDER[x.id] ?? AUDIOBOOKS] : []);
   const withFolders = (x, from, bookIds) => ({ ...x, from, folders: from.length, bookIds });
   /** The shelf without that folder: a book that another of its folders has too stays. */
   function without(x, name) {
@@ -472,7 +476,7 @@ export function createLibrary({
     return withFolders(x, from, x.bookIds.filter((id) => rest.includes(id) || !gone.includes(id)));
   }
   const tree = treeOf(storage);
-  const above = (name) => tree.get(name)?.parent ?? (s.pieces[name] && !tree.has(name) ? 'Audiobooks' : null);
+  const above = (name) => tree.get(name)?.parent ?? (s.pieces[name] && !tree.has(name) ? AUDIOBOOKS : null);
   const isInside = (name, folder) => { for (let up = above(name); up; up = above(up)) if (up === folder) return true; return false; };
   /** A folder inside one that the library reads already, or around one: the app does not read the same files twice. */
   const overlaps = (name) => allFolders().some((x) => isInside(name, x) || isInside(x, name));
@@ -800,14 +804,14 @@ export function createLibrary({
     get downloaded() { return downloaded(); },
     /** Days since a book joined, or null for one that was there from the start. */
     daysHere: (id) => (s.added[id] ? (Date.now() - s.added[id]) / 86400000 : null),
-    /** For search: { folder: 'Audiobooks › Jack London' | null, genre: 'Sci-Fi' | null, genreWords } */
+    /** For search: { folder: 'Science fiction › The War of the Worlds' | null, genre: 'Sci-Fi' | null, genreWords } */
     detailsOf(book) {
       const genre = genreOf(book);
       return { folder: placeOf(book)?.path.replaceAll('/', ' › ') ?? null, genre: genreKey(genre) ? genre : null, genreWords: genreKey(genre) ? genreTerms(genre) : '' };
     },
     /** The book goes with a folder that is being disconnected: for twenty seconds it can neither be played nor opened. */
     isLeaving,
-    /** Where a folder is on the phone's storage, as the app writes it: 'Audiobooks › H. G. Wells'. */
+    /** Where a folder is on the phone's storage, as the app writes it: 'Audiobooks › Adventure'. */
     pathOf(name) {
       const path = [];
       for (let at = name; at; at = above(at)) if (tree.has(at)) path.unshift(at);
@@ -944,6 +948,8 @@ export function createLibrary({
 }
 
 const saved = stored();
+/* Shelves written down when the example had fewer titles would hide the others. The example's own stand there instead. */
+if (Array.isArray(saved.shelves) && saved.titles !== BOOKS.length) for (const key of ['shelves', 'loose', 'pieces', 'shelfId']) delete saved[key];
 const pairs = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? Object.entries(value) : []);
 const strings = (list) => (Array.isArray(list) ? list.filter((q) => typeof q === 'string' && q.trim() && q.length <= SEARCH_MAX).slice(0, RECENT_SEARCHES) : []);
 /** Parts of a folder that was imported collection by collection, with the books they hold. */
@@ -1010,7 +1016,7 @@ function localLibrary({ shelfId, bookIds, layout }) {
     const ids = bookIds.filter((id) => known.has(id) || engine.state.books.some((b) => b.id === id));
     const own = engine.state.shelves;
     const id = shelfId ?? own[0]?.id ?? 'audiobooks';
-    const base = own.find((x) => x.id === id) ?? { id, name: 'Audiobooks', color: 1, kind: 'books' };
+    const base = own.find((x) => x.id === id) ?? { id, name: AUDIOBOOKS, color: 1, kind: 'books' };
     shelves = own.length ? own.map((x) => (x.id === id ? { ...x, bookIds: ids } : x)) : [{ ...base, bookIds: ids }];
   }
   return createLibrary({ shelves, storage: LIBRARY_FOLDERS, shelfId: shelfId ?? null, layout: layout ?? library.state.layout, justAdded: JUST_ADDED });
@@ -1151,7 +1157,7 @@ function createOrganizer(key) {
     },
   };
 }
-export const organizer = createOrganizer('arlen-site:organizer:v1');
+export const organizer = createOrganizer(keyOf('arlen-site:organizer:v1'));
 
 { // Filters from storage that ask for an author or a tag nobody has would show an empty shelf. A saved filter may: the visitor sees which one it is.
   const { authors, tags, views } = library.state;

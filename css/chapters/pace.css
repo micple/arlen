@@ -49,17 +49,16 @@
 /* One window: the words and all the controls beside the phone, above the dock. */
 @media (min-width: 1024px) {
   /* The number has what the window leaves: --taken is everything else in the column, the dock and 16px of air on both sides. */
-  #pace { --stage-min: var(--stage-phone); --panel-h: 0px; --taken: 730px; --lift: 8px; }
+  #pace { --stage-min: var(--stage-phone); --panel-h: 0px; --taken: 750px; --lift: 8px; } /* a title of two lines is in it */
   #pace .chapter__inner { padding-bottom: var(--lift); } /* as in chapter 4: a little above the middle, clear of the dock */
   #pace .chapter__words { grid-column: 1 / 7; padding-bottom: 32px; } /* the phone's empty note line: centred on what is seen */
   #pace .chapter__stage { grid-column: 7 / -1; }
-  html #pace .chapter__showcase { min-height: 48px; }
   #pace .pace__panel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 12px; margin: var(--gap-aside) 0 0; }
   .pace__number, .pace__left, .pace__choices { grid-column: 1 / -1; }
-  .pace__number { --number: max(72px, min(min(100cqi, 720px) / 3.5, (100svh - var(--taken)) / 0.92)); margin-block: -0.12em; font-size: var(--number); }
+  .pace__number { --number: max(var(--least, 72px), min(min(100cqi, 720px) / 3.5, (100svh - var(--taken)) / 0.92)); margin-block: -0.12em; font-size: var(--number); }
   /* The panel's place until it arrives: the words are centred, so without it they would jump up. */
   .js #pace:not(.is-ready) .chapter__text { container-type: inline-size; }
-  .js #pace:not(.is-ready) .chapter__text::after { --number: max(72px, min(min(100cqi, 720px) / 3.5, (100svh - var(--taken)) / 0.92)); content: ""; display: block; height: calc(0.92 * var(--number) + 174px); margin-top: var(--gap-aside); }
+  .js #pace:not(.is-ready) .chapter__text::after { --number: max(var(--least, 72px), min(min(100cqi, 720px) / 3.5, (100svh - var(--taken)) / 0.92)); content: ""; display: block; height: calc(0.92 * var(--number) + 174px); margin-top: var(--gap-aside); }
   .pace__cells { justify-content: flex-start; }
   .pace__left { display: flex; align-items: baseline; gap: 10px; min-height: 2.875rem; margin-top: 6px; text-align: start; }
   .pace__left .clock { flex: none; font-size: 1.75rem; }
@@ -72,25 +71,29 @@
   .pace__choices .button { font-size: min(var(--text-ui), 4cqi); }
 }
 @media (min-width: 1024px) and (max-height: 859.98px) {
-  #pace { --taken: 646px; --lift: 20px; }
+  #pace { --taken: 660px; --least: 64px; --lift: 20px; }
   #pace .chapter__words { grid-column: 1 / 8; }
   #pace .chapter__stage { grid-column: 8 / -1; }
   #pace .chapter__lead { max-width: 36.8em; } /* longer lines, fewer of them: at most 80 characters */
 }
 @media (min-width: 1200px) and (max-height: 859.98px) {
-  #pace { --taken: 638px; }
+  #pace { --taken: 670px; }
 }
-@media (min-width: 1200px) and (max-width: 1339.98px) and (max-height: 859.98px) { /* the Polish lead in three lines, which the number needs at 720px */
-  #pace { --taken: 629px; }
+@media (min-width: 1200px) and (max-width: 1339.98px) and (max-height: 859.98px) { /* the lead in few lines, which the number needs at 720px */
+  #pace { --taken: 660px; }
   #pace .chapter__words { grid-column: 1 / 9; }
   #pace .chapter__stage { grid-column: 9 / -1; }
 }
-/* The English title at its largest needs 650px for one line: the head has seven columns, everything under it keeps the width of six.
+@media (min-width: 1400px) and (max-height: 859.98px) { #pace { --taken: 688px; } }
+@media (min-width: 1400px) and (min-height: 800px) and (max-height: 859.98px) { #pace { --taken: 730px; } } /* here the lead is larger */
+@media (min-width: 1440px) and (min-height: 860px) { #pace { --taken: 754px; } }
+@media (min-width: 1520px) and (min-height: 860px) { #pace { --taken: 766px; } } /* the largest title */
+/* „Zmieniaj prędkość” needs 650px for one line at 72px: the head has seven columns, everything under it keeps the width of six.
    The phone stands in the middle of its own six, past the seventh. */
-@media (min-width: 1440px) and (min-height: 860px) {
+@media (min-width: 1200px) and (min-height: 860px) {
   #pace :is(.chapter__words, .chapter__stage) { grid-row: 1; }
   #pace .chapter__words { grid-column: 1 / 8; }
-  #pace .chapter__text { max-width: 624px; }
+  #pace .chapter__text { max-width: min(624px, (100% - 6 * var(--gap)) * 6 / 7 + 5 * var(--gap)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pace__strip { transition: none; }

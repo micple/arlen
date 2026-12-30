@@ -486,7 +486,14 @@
 
 /* ---------- home screen ---------- */
 
-.ap-view[data-screen="launcher"] { background: linear-gradient(180deg, #2A1D16, #4A2A1D 62%, #6B3A26); color: #F5F0E8; }
+/* The phone's own picture, the same on both themes. A short screen cuts off its sky, and at 76% also a little of its foot:
+   the names of the apps stay over the dark hill and the sun stays under the date. The gradient is there until the picture has
+   loaded, and its last colour goes on where the picture's foot ends. */
+.ap-view[data-screen="launcher"] {
+  color: #F5F0E8;
+  background: url("../../assets/art/home-wallpaper.svg") center 76% / cover no-repeat,
+    linear-gradient(#101629, #2A2550 32%, #7A3B5E 50%, #E0683F 61.5%, #151A33 0 80%, #101429 0);
+}
 .ap-home { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 56px 16px 28px; }
 .ap-home-clock { text-align: center; }
 .ap-home-clock p:first-child { font-size: 64px; line-height: 72px; font-weight: 300; font-variant-numeric: tabular-nums; }

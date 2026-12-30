@@ -3,6 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // The theme before the first paint, as in index.html. js/site/prefs.js takes over from here.
+    (function (d) {
+      var p = {};
+      try { p = JSON.parse(localStorage.getItem('arlen-site:prefs:v1')) || {}; } catch (e) {}
+      var theme = (/[?&]theme=(light|dark)(&|$)/.exec(location.search) || [])[1] || p.theme;
+      if (theme === 'system') theme = p.v === 2 && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (theme === 'dark') d.setAttribute('data-theme', 'dark');
+    })(document.documentElement);
+  </script>
   <title data-i18n="meta.title">About us and contact | Arlen Audio</title>
   <meta name="description" content="Meet the developer of Arlen, an audiobook player for Android. Company details and contact for Michał Plewczyński Ideo." data-i18n-attr="content:meta.description">
   <meta name="theme-color" content="#BC230D">
@@ -29,6 +39,10 @@
       <a class="home display" href="./?lang=en" aria-label="Arlen home" data-i18n-attr="href:home.url;aria-label:home.label">
         <img src="assets/brand/arlen-icon.svg" height="44" width="44" alt="">Arlen
       </a>
+      <button class="theme-switch js-only" type="button" data-theme-switch aria-pressed="false" aria-label="Dark theme" title="Dark theme" data-i18n-attr="aria-label:theme.dark;title:theme.dark">
+        <svg class="theme-switch__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 1 1 9.8 3.5a8 8 0 0 0 10.7 10.7Z"/></svg>
+        <svg class="theme-switch__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
       <nav class="lang js-only" aria-label="Language" data-i18n-attr="aria-label:lang.label">
         <a class="lang__link" href="?lang=en" lang="en" hreflang="en" data-set-lang="en" aria-current="true">English</a>
         <a class="lang__link" href="?lang=pl" lang="pl" hreflang="pl" data-set-lang="pl">Polski</a>
@@ -74,6 +88,258 @@
         <p class="help" data-i18n="help">If something went wrong, tell us what happened and include your phone model and Android version.</p>
       </section>
     </div>
+    <!-- recordings: written by tools/audio/pl/credits.mjs, do not edit here -->
+    <section class="recordings" id="nagrania" aria-labelledby="recordings">
+      <h2 class="display" id="recordings" data-i18n="rec.title">Recordings</h2>
+      <p data-i18n="rec.lead">You can listen to these audiobooks on the phones shown on the Arlen page.</p>
+      <div class="credits" data-credits="pl">
+        <div class="credits__head">
+          <div>
+            <h3 class="display" data-i18n="rec.pl.title">In Polish, from Wolne Lektury</h3>
+            <p><span data-i18n="rec.pl.from">Every book on this list comes from</span> <a href="https://wolnelektury.pl/" lang="pl" hreflang="pl">Wolne&nbsp;Lektury</a>. <span data-i18n="rec.pl.titles">Each title links to the book’s page there.</span></p>
+          </div>
+          <a href="https://wolnelektury.pl/" class="credits__logo" hreflang="pl"><img src="assets/brand/wolne-lektury.svg" width="230" height="44" alt="Wolne Lektury, the library’s website" data-i18n-attr="alt:rec.logo"></a>
+        </div>
+        <ul>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/wyspa-skarbow/" hreflang="pl">Wyspa skarbów</a></h4>
+            <p class="credits__author">Robert Louis Stevenson</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd lang="pl">Józef Birkenmajer</dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Wiktor Korzeniewski</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Adam Bień</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="http://creativecommons.org/licenses/by-sa/3.0/deed.pl" lang="pl" hreflang="pl" rel="license">CC&nbsp;BY-SA&nbsp;3.0</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Audiobook nagrany w&nbsp;ramach projektu Słuchamy Polski finansowanego przez Senat RP.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/20-000-mil-podmorskiej-zeglugi/" hreflang="pl">20&nbsp;000&nbsp;mil podmorskiej żeglugi</a></h4>
+            <p class="credits__author">Jules Gabriel Verne</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd data-i18n="rec.unknown">unknown</dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Mateusz Weber</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Dominik Lehman</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="http://artlibre.org/licence/lal/pl/" lang="pl" hreflang="pl" rel="license">Licencja Wolnej Sztuki 1.3</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków: Priorytet 4 Udostępnienie publikacji w&nbsp;formatach cyfrowych w&nbsp;ramach Narodowego Programu Rozwoju Czytelnictwa.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/wells-wehikul-czasu/" hreflang="pl">Wehikuł czasu</a></h4>
+            <p class="credits__author">Herbert George Wells</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd lang="pl">Feliks Wermiński</dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Wiktor Korzeniewski</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Adam Bień</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" lang="pl" hreflang="pl" rel="license">CC&nbsp;BY-SA&nbsp;4.0</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków Państwowego Funduszu Rehabilitacji Osób Niepełnosprawnych.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/capek-fabryka-absolutu/" hreflang="pl">Fabryka Absolutu</a></h4>
+            <p class="credits__author">Karel Čapek</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd lang="pl">Paweł Hulka-Laskowski</dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Jan Staszczyk</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Jan Staszczyk</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" lang="pl" hreflang="pl" rel="license">CC&nbsp;BY-SA&nbsp;4.0</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków Państwowego Funduszu Rehabilitacji Osób Niepełnosprawnych.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/pies-baskervilleow/" hreflang="pl">Pies Baskerville’ów</a></h4>
+            <p class="credits__author">Arthur Conan Doyle</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd lang="pl">Eugenia Żmijewska</dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Robert Koszucki</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Rafał Poławski</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" lang="pl" hreflang="pl" rel="license">CC&nbsp;BY-SA&nbsp;4.0</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków Państwowego Funduszu Rehabilitacji Osób Niepełnosprawnych.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/stevenson-dr-jekyll-i-mr-hyde/" hreflang="pl">Doktor Jekyll i&nbsp;pan Hyde</a></h4>
+            <p class="credits__author">Robert Louis Stevenson</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd lang="pl">Bertold Merwin</dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Jan Staszczyk</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Jan Staszczyk</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="http://artlibre.org/licence/lal/pl/" lang="pl" hreflang="pl" rel="license">Licencja Wolnej Sztuki 1.3</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków Ministra Kultury i&nbsp;Dziedzictwa Narodowego pochodzących z&nbsp;Funduszu Promocji Kultury, państwowego funduszu celowego.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/doyle-studium-w-szkarlacie/" hreflang="pl">Studium w&nbsp;szkarłacie</a></h4>
+            <p class="credits__author">Arthur Conan Doyle</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd lang="pl">E. S.</dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Robert Koszucki</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Rafał Poławski ArtRepublica</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="http://artlibre.org/licence/lal/pl/" lang="pl" hreflang="pl" rel="license">Licencja Wolnej Sztuki 1.3</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków Ministra Kultury i&nbsp;Dziedzictwa Narodowego pochodzących z&nbsp;Funduszu Promocji Kultury, państwowego funduszu celowego.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/znachor/" hreflang="pl">Znachor</a></h4>
+            <p class="credits__author">Tadeusz Dołęga-Mostowicz</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Wiktor Korzeniewski</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Adam Bień</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" lang="pl" hreflang="pl" rel="license">CC&nbsp;BY-SA&nbsp;4.0</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków Państwowego Funduszu Rehabilitacji Osób Niepełnosprawnych.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/wilde-portret-doriana-graya/" hreflang="pl">Portret Doriana Graya</a></h4>
+            <p class="credits__author">Oscar Wilde</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd lang="pl">Kazimierz Czachowski</dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Joanna Domańska</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Adam Bień</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" lang="pl" hreflang="pl" rel="license">CC&nbsp;BY-SA&nbsp;4.0</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków Państwowego Funduszu Rehabilitacji Osób Niepełnosprawnych.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/carroll-alicja-w-krainie-czarow/" hreflang="pl">Alicja w&nbsp;Krainie Czarów</a></h4>
+            <p class="credits__author">Lewis Carroll</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd lang="pl">Jarek Westermark</dd><dd><span data-i18n="rec.textLicence">Translation licence:</span> <a href="http://artlibre.org/licence/lal/pl/" lang="pl" hreflang="pl" rel="license">Licencja Wolnej Sztuki 1.3</a></dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Joanna Domańska</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Adam Bień</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" lang="pl" hreflang="pl" rel="license">CC&nbsp;BY-SA&nbsp;4.0</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków Państwowego Funduszu Rehabilitacji Osób Niepełnosprawnych.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/o-czym-szumia-wierzby/" hreflang="pl">O&nbsp;czym szumią wierzby</a></h4>
+            <p class="credits__author">Kenneth Grahame</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd lang="pl">Zofia Baumanowa, Maria Godlewska</dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Paulina Chruściel</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Rafał Poławski</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl" lang="pl" hreflang="pl" rel="license">CC&nbsp;BY-SA&nbsp;4.0</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków Państwowego Funduszu Rehabilitacji Osób Niepełnosprawnych.</p>
+          </li>
+          <li>
+            <h4 lang="pl"><a href="https://wolnelektury.pl/katalog/lektura/dickens-opowiesc-wigilijna/" hreflang="pl">Opowieść wigilijna</a></h4>
+            <p class="credits__author">Charles Dickens</p>
+            <dl>
+              <div><dt data-i18n="rec.translator">Translator</dt><dd data-i18n="rec.unknown">unknown</dd></div>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="pl">Jan Staszczyk</dd></div>
+              <div><dt data-i18n="rec.director">Director</dt><dd lang="pl">Jan Staszczyk</dd></div>
+              <div><dt data-i18n="rec.licence">Licence</dt><dd><a href="http://artlibre.org/licence/lal/pl/" lang="pl" hreflang="pl" rel="license">Licencja Wolnej Sztuki 1.3</a></dd></div>
+            </dl>
+            <p class="credits__funder" lang="pl">Dofinansowano ze środków Ministra Kultury i&nbsp;Dziedzictwa Narodowego pochodzących z&nbsp;Funduszu Promocji Kultury, państwowego funduszu celowego.</p>
+          </li>
+        </ul>
+        <div class="credits__notes">
+          <div>
+            <h4 data-i18n="rec.changes.title">What we changed in the files</h4>
+            <p data-i18n="rec.changes.all">Michał Plewczyński Ideo converted all the recordings to mono MP3 at 24&nbsp;kbps and evened out their loudness.</p>
+            <p><span data-i18n="rec.changes.announcements">The library’s announcements now play at the same level as the reading in</span> <cite lang="pl">Wyspa skarbów</cite>, <cite lang="pl">20&nbsp;000&nbsp;mil podmorskiej żeglugi</cite>, <cite lang="pl">Wehikuł czasu</cite>, <cite lang="pl">Znachor</cite>, <cite lang="pl">Portret Doriana Graya</cite>, <cite lang="pl">Alicja w&nbsp;Krainie Czarów</cite>, <cite lang="pl">O&nbsp;czym szumią wierzby</cite> <span data-i18n="rec.and">and</span> <cite lang="pl">Opowieść wigilijna</cite>.</p>
+            <p><span data-i18n="rec.changes.split">We divided</span> <cite lang="pl">Wyspa skarbów</cite> <span data-i18n="rec.changes.split.end">into its chapters.</span> <span data-i18n="rec.changes.moved">We also moved the announcements to the start and the end of</span> <cite lang="pl">Wehikuł czasu</cite>.</p>
+          </div>
+          <div>
+            <h4 data-i18n="rec.terms.title">Licences</h4>
+            <p data-i18n="rec.terms.same">We share the processed files under the same licences as the originals, without any copy protection.</p>
+            <p><span data-i18n="rec.terms.cc">CC&nbsp;BY-SA stands for Creative Commons Attribution-ShareAlike.</span> <span lang="pl">Licencja Wolnej Sztuki</span> <span data-i18n="rec.terms.lal">is the Free Art License.</span></p>
+            <p data-i18n="rec.terms.endorse">The library, the readers and the funders do not endorse Arlen.</p>
+          </div>
+        </div>
+      </div>
+      <div class="credits" data-credits="en">
+        <h3 class="display" data-i18n="rec.en.title">In English, from LibriVox</h3>
+        <p><span data-i18n="rec.en.from">These books were read by volunteers of</span> <a href="https://librivox.org/" lang="en" hreflang="en">LibriVox</a>. <span data-i18n="rec.en.free">The recordings are in the public domain.</span></p>
+        <ul>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/treasure-island-by-robert-louis-stevenson-5/" hreflang="en">Treasure Island</a></h4>
+            <p class="credits__author">Robert Louis Stevenson</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Kara Shallenberg</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/pride-and-prejudice-by-jane-austen-2/" hreflang="en">Pride and Prejudice</a></h4>
+            <p class="credits__author">Jane Austen</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Karen Savage</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/the-hound-of-the-baskervilles-by-arthur-conan-doyle/" hreflang="en">The Hound of the Baskervilles</a></h4>
+            <p class="credits__author">Arthur Conan Doyle</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Laurie Anne Walden</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/frankenstein-or-the-modern-prometheus-1818-by-mary-wollstonecraft-shelley/" hreflang="en">Frankenstein</a></h4>
+            <p class="credits__author">Mary Shelley</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Cori Samuel</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/the-time-machine-v3-by-h-g-wells/" hreflang="en">The Time Machine</a></h4>
+            <p class="credits__author">H. G. Wells</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Mark Nelson</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/alices-adventures-in-wonderland-by-lewis-carroll-3/" hreflang="en">Alice’s Adventures in Wonderland</a></h4>
+            <p class="credits__author">Lewis Carroll</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Peter Yearsley</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/the-wind-in-the-willows-by-kenneth-grahame-solo/" hreflang="en">The Wind in the Willows</a></h4>
+            <p class="credits__author">Kenneth Grahame</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Adrian Praetzellis</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/around-the-world-in-80-days-by-jules-verne-2/" hreflang="en">Around the World in Eighty Days</a></h4>
+            <p class="credits__author">Jules Verne</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Mark F. Smith</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/war-of-the-worlds-solo-by-h-g-wells/" hreflang="en">The War of the Worlds</a></h4>
+            <p class="credits__author">H. G. Wells</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Rebecca Dittman</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/the-strange-case-of-dr-jekyll-and-mr-hyde-by-robert-louis-stevenson-2/" hreflang="en">Strange Case of Dr Jekyll and Mr Hyde</a></h4>
+            <p class="credits__author">Robert Louis Stevenson</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Kristin Hughes</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/a-christmas-carol-by-charles-dickens-2/" hreflang="en">A Christmas Carol</a></h4>
+            <p class="credits__author">Charles Dickens</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Glen Hallstrom</dd></div>
+            </dl>
+          </li>
+          <li>
+            <h4 lang="en"><a href="https://librivox.org/the-call-of-the-wild-by-jack-london-3/" hreflang="en">The Call of the Wild</a></h4>
+            <p class="credits__author">Jack London</p>
+            <dl>
+              <div><dt data-i18n="rec.reader">Reader</dt><dd lang="en">Mark F. Smith</dd></div>
+            </dl>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- /recordings -->
   </main>
   <footer class="wrap">
     <a class="return" href="./?lang=en" data-i18n-attr="href:home.url">
@@ -89,6 +355,7 @@
     "home.url": "./?lang=pl",
     "home.label": "Arlen, strona główna",
     "lang.label": "Język",
+    "theme.dark": "Ciemny motyw",
     "about": "O firmie",
     "intro": "Arlen to odtwarzacz audiobooków na Androida. Tworzy go firma Michał Plewczyński Ideo, która w\u00a0Google Play używa nazwy Arlen\u00a0Audio.",
     "company": "Dane firmy",
@@ -103,6 +370,33 @@
     "write": "Masz pytanie o\u00a0Arlen albo pomysł na nową funkcję? Napisz bezpośrednio do twórcy aplikacji.",
     "copy": "Kopiuj adres e-mail",
     "help": "Zgłaszasz błąd? Opisz krótko, co się stało. Podaj też model telefonu i\u00a0wersję Androida.",
+    "rec.title": "Nagrania",
+    "rec.lead": "Tych audiobooków można posłuchać w\u00a0telefonach pokazanych na stronie Arlen.",
+    "rec.pl.title": "Po polsku, z\u00a0Wolnych Lektur",
+    "rec.pl.from": "Każda książka z\u00a0tej listy pochodzi z\u00a0serwisu",
+    "rec.pl.titles": "Tytuł prowadzi do strony książki w\u00a0tym serwisie.",
+    "rec.logo": "Wolne Lektury, strona biblioteki",
+    "rec.translator": "Przekład",
+    "rec.unknown": "nieznany",
+    "rec.textLicence": "Licencja przekładu:",
+    "rec.reader": "Czyta",
+    "rec.director": "Reżyseria",
+    "rec.licence": "Licencja",
+    "rec.changes.title": "Co zmieniliśmy w\u00a0plikach",
+    "rec.changes.all": "Firma Michał Plewczyński Ideo zapisała wszystkie nagrania w\u00a0formacie MP3\u00a0mono 24\u00a0kb/s i\u00a0wyrównała ich głośność.",
+    "rec.changes.announcements": "Zapowiedzi biblioteki mają teraz taką samą głośność jak czytanie w\u00a0książkach:",
+    "rec.and": "i",
+    "rec.changes.split": "Podzieliliśmy na rozdziały książkę",
+    "rec.changes.split.end": "według podziału w\u00a0tekście.",
+    "rec.changes.moved": "Zapowiedzi przenieśliśmy na początek i\u00a0na koniec książki",
+    "rec.terms.title": "Licencje",
+    "rec.terms.same": "Przetworzone pliki udostępniamy na tych samych licencjach co oryginały, bez zabezpieczeń przed kopiowaniem.",
+    "rec.terms.cc": "Skrót CC\u00a0BY-SA oznacza licencję Creative Commons Uznanie autorstwa-Na tych samych warunkach.",
+    "rec.terms.lal": "to po angielsku Free Art License.",
+    "rec.terms.endorse": "Biblioteka, lektorzy i\u00a0instytucje finansujące nagrania nie promują Arlena.",
+    "rec.en.title": "Po angielsku, z\u00a0LibriVox",
+    "rec.en.from": "Te książki przeczytali wolontariusze serwisu",
+    "rec.en.free": "Nagrania należą do domeny publicznej.",
     "home": "Wróć na stronę Arlen"
   }
   </script>

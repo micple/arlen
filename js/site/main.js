@@ -5,6 +5,7 @@ import { initBack } from './back.js';
 import { breathe, initChapters, shared } from './chapters.js';
 import { initScroll } from './scroll.js';
 import { initThemeColor } from './theme-color.js';
+import { initThemeSwitch } from './theme-switch.js';
 
 /** Contrast themes (forced colours) have two stylesheets of their own: asked for only where one is on, now or later. */
 const contrast = matchMedia('(forced-colors: active)');
@@ -49,6 +50,7 @@ async function drawTheRest() {
 initScroll();
 initBack();
 initThemeColor();
+initThemeSwitch();
 addEventListener('keydown', () => import('./focus-guard.js').catch(() => {}), { once: true, capture: true, passive: true });
 // One piece of work per task: the words are on screen first, then the replicas arrive.
 await breathe();

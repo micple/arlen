@@ -1,4 +1,4 @@
-/* Back cover: the app's icon, one statement, the store button, what the phone needs, the colophon. */
+/* Back cover: the app's icon, one statement, the store button, what the phone needs, the company's link and address. */
 .back {
   --chapter-top: clamp(80px, 10vw, 144px);
   padding-block: var(--chapter-top) calc(clamp(40px, 5vw, 72px) + var(--dock-space) + env(safe-area-inset-bottom, 0px));
@@ -16,18 +16,17 @@
 .back__note { max-width: 28em; margin-top: 28px; font-size: 1.5rem; line-height: 1.45; } /* 24 px: large text, safe on the lighter red */
 .publisher {
   margin-top: clamp(40px, 5vw, 72px);
-  padding-block: 32px 24px;
-  border-block: 1px solid rgb(255 242 223 / .4);
+  padding-top: 32px;
+  border-top: 1px solid rgb(255 242 223 / .4);
 }
 .publisher h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 12px; }
 .back__links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; font: 600 1rem / 1.5 var(--font-player); }
 .back__links a { display: inline-flex; align-items: center; min-height: 44px; }
 .back__links:empty { display: none; }
-.colophon { max-width: 36em; margin-top: 28px; font-size: var(--text-small); }
 
 @media (min-width: 700px) {
   .back__head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 32px; }
   .back__icon { margin: 6px 0 0; }
   .back__head > :not(.back__icon) { grid-column: 2; }
-  .publisher, .colophon { margin-left: 128px; } /* under the statement: the icon and its gap */
+  .publisher { margin-left: 128px; } /* under the statement: the icon and its gap */
 }

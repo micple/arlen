@@ -13,13 +13,13 @@ const SLOWEST = 6; // the last 30 seconds take five
 const TEXT = {
   morning: { en: 'Morning', pl: 'Rano' },
   idle: { en: 'Choose a time on the phone.', pl: 'Wybierz czas na\u00a0telefonie.' },
-  idleLine: { en: 'The three bars are the narrator’s voice.', pl: 'Te trzy paski to głos lektora.' },
   left: { en: 'left on the sleep timer', pl: 'do końca odliczania' },
   fading: { en: 'The voice is fading.', pl: 'Głos powoli cichnie.' },
   chapter: { en: 'until the chapter ends. The book stops there.', pl: 'do końca rozdziału. Tam książka się zatrzyma.' },
   fast: { en: 'Speed up time', pl: 'Przyspiesz czas' },
   slow: { en: 'Back to real time', pl: 'Wróć do zwykłego tempa' },
   shake: { en: 'Shake the phone', pl: 'Potrząśnij telefonem' },
+  // Only announced, never written on the page.
   isFast: { en: 'Time runs faster in this demonstration.', pl: 'W tym pokazie czas płynie szybciej.' },
   noTimer: { en: 'Set a time on the phone first.', pl: 'Najpierw ustaw czas na telefonie.' },
   notChapter: { en: 'A shake works with a set time, not with the end of a chapter.', pl: 'Potrząśnięcie działa, gdy wybierzesz czas, a nie koniec rozdziału.' },
@@ -146,9 +146,9 @@ export default function mount(ctx) {
       line(s.chapterTitle);
     } else if (view === 'idle') {
       write(ui.say, t(TEXT.idle));
-      line(t(TEXT.idleLine));
+      line('');
     } else line('');
-    write(ui.note, note ? note() : fast ? t(TEXT.isFast) : '');
+    write(ui.note, note ? note() : '');
     ui.fast.toggleAttribute('data-fast', fast);
   }
   function showClock(seconds) {

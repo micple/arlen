@@ -1,9 +1,11 @@
 /**
- * Chapter 2, "Show it your audiobook folder". Left: what is in the folder. Right: the app on its first day, without any books.
+ * Chapter 2, "Choose a folder, Arlen does the rest". Left: what is in the folder. Right: the app on its first day, without any books.
  * Importing the folder, by hand or in the showcase, turns the files into books: copies of the file names travel into the
  * covers and land on the app's own tiles. The files themselves stay listed.
  */
+import { EDITION, inEdition } from '../app/edition.js';
 import { BOOKS, createPhone, engine } from '../app/index.js';
+import { AUDIOBOOKS, SHELF_FOLDER } from '../app/library/folders.js';
 import { cover } from '../app/library/parts.js';
 import { emptyLibrary } from '../app/library/store.js';
 import '../app/screens/welcome.js';
@@ -17,13 +19,18 @@ const SPREAD = 260; // the last of the many files leaves this much after the fir
 
 /** The files keep the names they came with; what the app shows is read from the engine. */
 const book = (id) => BOOKS.find((b) => b.id === id);
-const parts = book('the-war-of-the-worlds');
+const parts = book('the-war-of-the-worlds'); // in Polish Fabryka Absolutu
 const AFTER = [170, 260, 330, 380]; // ms: when each cover sets off, in the order in which they stand in the app
 
 const FOLDER = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 const file = (id, ext) => `<li class="files__line" data-found="${id}"><span class="files__name" data-file="${id}" lang="${book(id).lang}">${book(id).title}<i>.${ext}</i></span><span class="files__is" data-one></span></li>`;
 
-const en = ' lang="en"'; // folder names are what they are, also on the Polish page
+const own = ` lang="${EDITION}"`; // folder names are the owner's own words
+/** The two folders inside, by the id of their shelves, with the books they hold besides the one of many files. */
+const [ONE, TWO] = inEdition({
+  en: [['adventure', 'around-the-world-in-eighty-days', 'the-call-of-the-wild'], ['scifi', 'frankenstein']],
+  pl: [['adventure', 'around-the-world-in-eighty-days', 'treasure-island'], ['scifi', 'the-time-machine']],
+});
 
 export default function mount(ctx) {
   const { stage, t } = ctx;
@@ -31,14 +38,14 @@ export default function mount(ctx) {
   stage.innerHTML = `
 <div class="files" data-state="idle">
   <ul data-label>
-    <li><span class="files__folder is-root"${en}>${FOLDER}Audiobooks</span>
+    <li><span class="files__folder is-root"${own}>${FOLDER}${AUDIOBOOKS}</span>
       <ul>
-        ${file('frankenstein', 'm4b')}
-        ${file('around-the-world-in-eighty-days', 'm4a')}
-        <li><span class="files__folder"${en}>${FOLDER}Jack London</span>
-          <ul>${file('the-call-of-the-wild', 'm4b')}</ul></li>
-        <li><span class="files__folder"${en}>${FOLDER}H. G. Wells</span>
-          <ul><li data-found="${parts.id}"><span class="files__line"><span class="files__folder"${en}>${FOLDER}${parts.title}</span><span class="files__is"><span class="files__many" data-many></span><span data-one></span></span></span>
+        <li><span class="files__folder"${own}>${FOLDER}${SHELF_FOLDER[ONE[0]]}</span>
+          <ul>${file(ONE[1], 'm4a')}
+            ${file(ONE[2], 'm4b')}</ul></li>
+        <li><span class="files__folder"${own}>${FOLDER}${SHELF_FOLDER[TWO[0]]}</span>
+          <ul>${file(TWO[1], 'm4b')}
+            <li data-found="${parts.id}"><span class="files__line"><span class="files__folder"${own}>${FOLDER}${parts.title}</span><span class="files__is"><span class="files__many" data-many></span><span data-one></span></span></span>
             <p class="visually-hidden" data-range></p>
             <div class="files__parts" aria-hidden="true">${parts.fileNames.map((name) => `<span data-file="${parts.id}"><span class="files__stem">${name.slice(0, -2)}</span>${name.slice(-2)}<i>.mp3</i></span>`).join('')}</div>
             <p class="files__more" aria-hidden="true" data-more></p></li></ul></li>
@@ -52,13 +59,13 @@ export default function mount(ctx) {
   const sky = stage.querySelector('.folder__flight');
   const again = stage.querySelector('[data-again]');
 
-  const count = parts.fileCount; // the lead of this chapter in index.html (folder.lead, en and pl) says 27: another book here, another number there
+  const count = parts.fileCount; // 27 in English, 30 in Polish
   const write = () => {
     const each = (selector, text) => { for (const el of stage.querySelectorAll(selector)) el.textContent = t(text); };
     files.firstElementChild.setAttribute('aria-label', t({ en: 'What is in the folder', pl: 'Zawartość folderu' }));
     each('[data-one]', { en: 'one book', pl: 'jedna książka' });
     each('[data-many]', { en: `${count} files,\u00a0`, pl: `${count} plików,\u00a0` });
-    const [first, last] = [parts.fileNames[0], parts.fileNames.at(-1)].map((name) => `<span${en}>${name}.mp3</span>`);
+    const [first, last] = [parts.fileNames[0], parts.fileNames.at(-1)].map((name) => `<span${own}>${name}.mp3</span>`);
     stage.querySelector('[data-range]').innerHTML = t({ en: `${count} files, from ${first} to ${last}`, pl: `${count} plików, od ${first} do ${last}` });
     each('[data-more]', { en: `and ${count - 3} more files`, pl: `i jeszcze ${count - 3} ${new Intl.PluralRules('pl').select(count - 3) === 'few' ? 'pliki' : 'plików'}` });
     again.innerHTML = `<span>${t({ en: 'Start again<span class="folder__more"> with an empty library</span>', pl: 'Zacznij od nowa<span class="folder__more">, z pustą biblioteką</span>' })}</span>`; // one box: the button is a flex container
@@ -223,9 +230,7 @@ export default function mount(ctx) {
     phone.show('welcome', { library: lib, force: true });
     mark();
   }
-  let say = null; // the last run's caption line
   again.addEventListener('click', () => {
-    say?.(''); // "27 files became one book" is no longer what is on screen
     begin();
     phone.el.querySelector('[data-act="tour-primary"]')?.focus({ preventScroll: true }); // the button that had it is gone
   });
@@ -244,7 +249,6 @@ export default function mount(ctx) {
   ctx.showcase({
     async run(signal, { caption }) {
       const s = phone.script(signal);
-      say = caption;
       before = { state: lib.snapshot(), screen: phone.screen };
       signal.addEventListener('abort', settle, { once: true });
       try {
@@ -257,7 +261,7 @@ export default function mount(ctx) {
         await s.tap('choose-folder');
         caption({ en: 'Android asks which folder Arlen may read.', pl: 'Android pyta, do którego folderu Arlen może zaglądać.' });
         await s.wait(600);
-        await s.tap('folder-audiobooks');
+        await s.tap(`folder-${AUDIOBOOKS.toLowerCase()}`);
         await s.wait(700);
         await s.tap('use-folder');
         await s.wait(700);
